@@ -1,0 +1,19 @@
+{
+ "lahde": "Bagge, P. 1995: Emergence and upstream flight of lotic mayflies and caddisflies (Ephemeroptera and Trichoptera) in a lake outlet, central Finland. Entomologica Fennica 6: 91–97. Table 5.",
+ "huom": "Aikuisten saalis pyyntijaksoittain 1983: S = kosken rakopyydykset, L = järven kelluvat kuoriutumispyydykset. Pyynti 24.5.–28.9.1983, joten ennen 24.5. ja 28.9. jälkeen ei ole tietoa. Rakopyydykset pyysivät Hydropsychea ja päivänkorentoja huonosti (Bagge 1995). Taulukon viiva ja tyhjä solu = 0. Luettu PDF:n sivun 5 kuvasta 7.12.2026.",
+ "jaksot": [
+  ["1983-05-24", "1983-06-06"], ["1983-06-06", "1983-06-22"], ["1983-06-22", "1983-07-06"], ["1983-07-06", "1983-07-22"],
+  ["1983-07-22", "1983-08-18"], ["1983-08-18", "1983-08-30"], ["1983-08-30", "1983-09-14"], ["1983-09-14", "1983-09-28"]
+ ],
+ "lajit": [
+  { "laji": "Baetis rhodani", "lajiId": "L8", "saaliit": { "L": [120, 435, 467, 45, 181, 12, 9, 4] } },
+  { "laji": "Brachycentrus subnubilus", "lajiId": "L45", "saaliit": { "S": [905, 912, 29, 0, 1, 0, 0, 0], "L": [5679, 6212, 11, 1, 0, 0, 0, 0] } },
+  { "laji": "Ceratopsyche nevae", "lajiId": "L35", "saaliit": { "S": [0, 7, 4, 0, 2, 0, 0, 0], "L": [0, 1, 2, 0, 0, 0, 0, 0] } },
+  { "laji": "Hydropsyche contubernalis", "lajiId": "L35", "saaliit": { "S": [0, 0, 27, 36, 15, 5, 0, 0], "L": [0, 3, 0, 1, 18, 2, 0, 0] } },
+  { "laji": "Hydropsyche pellucidula", "lajiId": "L35", "saaliit": { "S": [0, 2, 7, 16, 7, 0, 0, 0], "L": [0, 0, 0, 0, 11, 0, 0, 0] } },
+  { "laji": "Hydropsyche siltalai", "lajiId": "L35", "saaliit": { "S": [0, 0, 15, 0, 7, 0, 0, 0], "L": [0, 0, 0, 0, 5, 1, 0, 0] } },
+  { "laji": "Neureclipsis bimaculata", "lajiId": "L37", "saaliit": { "S": [0, 4, 351, 58, 526, 104, 14, 3], "L": [0, 0, 7, 25, 400, 22, 29, 2] } },
+  { "laji": "Rhyacophila nubila", "lajiId": "L34", "saaliit": { "S": [0, 0, 15, 8, 45, 111, 20, 94], "L": [0, 1, 0, 0, 16, 8, 9, 22] } },
+  { "laji": "Halesus digitatus", "lajiId": "L42", "saaliit": { "S": [0, 0, 0, 0, 0, 0, 0, 27], "L": [0, 0, 0, 0, 0, 0, 0, 1] } }
+ ]
+}

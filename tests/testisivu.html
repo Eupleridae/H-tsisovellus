@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hätsisovellus – testiaineiston haku</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #14161a); --ink: light-dark(#1b1d21, #e8e6e1); --muted: light-dark(#5d6168, #a3a7ad); --line: light-dark(#dedad2, #2c3036); --ok: light-dark(#1d6b3a, #6fd398); --bad: light-dark(#a3261b, #ff8f80); --accent: light-dark(#0f5d73, #6cc4dc); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 26px; line-height: 1.15; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .rivi { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  button { font: inherit; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); font-weight: 600; }
+  button.toissij { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .45; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  #tila { font-weight: 600; margin: 8px 0; }
+  .scroll { overflow-x: auto; }
+  code { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Testiaineiston haku</h1>
+  <p>Hakee testikohteille ilman vuorokausikeskilämpötilan Open-Meteosta (ERA5-historia) ja veden pintalämpötilan SYKE:n hydrologiarajapinnasta. Lopuksi lataa yksi JSON-tiedosto ja liitä se Clauden keskusteluun; Claude vie sen repoon kansioon <code>tests/fixtures/</code>.</p>
+  <div class="rivi">
+    <button id="hae">Hae aineisto</button>
+    <button id="lataa" class="toissij" disabled>Lataa JSON</button>
+    <button id="kopioi" class="toissij" disabled>Kopioi JSON</button>
+  </div>
+  <div id="tila">Valmiina.</div>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Kohde</th><th>Ilma (Open-Meteo)</th><th>Vesi (SYKE)</th></tr></thead>
+      <tbody id="taulu"></tbody>
+    </table>
+  </div>
+</main>
+<script type="module">
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const dms = (s) => Number(s.slice(0, 2)) + Number(s.slice(2, 4)) / 60 + Number(s.slice(4, 6)) / 3600;
+  const odota = (ms) => new Promise((r) => setTimeout(r, ms));
+  let tulos = null;
+
+  async function haeJson(url, yrityksia = 3) {
+    for (let i = 0; i < yrityksia; i++) {
+      try {
+        const r = await fetch(url);
+        if (r.status === 429) { await odota(15000); continue; }
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return await r.json();
+      } catch (e) {
+        if (i === yrityksia - 1) throw e;
+        await odota(2000);
+      }
+    }
+    throw new Error('liian monta pyyntöä (429)');
+  }
+
+  function solu(id, sarake, html) {
+    const tr = $(`r-${id}`);
+    tr.children[sarake].innerHTML = html;
+  }
+
+  async function hae() {
+    $('hae').disabled = true;
+    const konf = await haeJson('fixtures/kohteet.json');
+    $('taulu').innerHTML = konf.kohteet.map((k) => `<tr id="r-${esc(k.id)}"><td>${esc(k.nimi)}</td><td>odottaa</td><td>${k.sykeVesi ? 'odottaa' : '–'}</td></tr>`).join('');
+    tulos = { meta: { haettu: new Date().toISOString(), ilmaLahde: 'Open-Meteo Historical Weather API (archive-api.open-meteo.com), daily temperature_2m_mean, timezone Europe/Helsinki', vesiLahde: 'SYKE hydrologiarajapinta 1.1, LampoPintavesi', selain: navigator.userAgent }, ilma: {}, vesi: {}, virheet: [] };
+    for (const k of konf.kohteet) {
+      const jakso = k.ilmaJakso ?? konf.ilmaJakso;
+      $('tila').textContent = `Ilma: ${k.nimi}…`;
+      const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${dms(k.lat).toFixed(4)}&longitude=${dms(k.lon).toFixed(4)}&start_date=${jakso.alku}&end_date=${jakso.loppu}&daily=temperature_2m_mean&timezone=Europe%2FHelsinki`;
+      try {
+        const j = await haeJson(url);
+        const t = j.daily.time;
+        const v = j.daily.temperature_2m_mean;
+        const puuttuu = v.filter((x) => x == null).length;
+        tulos.ilma[k.id] = { alku: t[0], loppu: t[t.length - 1], lat: j.latitude, lon: j.longitude, korkeus: j.elevation, arvot: v };
+        solu(k.id, 1, `<span class="ok">${t.length} vrk</span><br>${esc(t[0])} – ${esc(t[t.length - 1])}${puuttuu ? `<br><span class="bad">${puuttuu} puuttuu</span>` : ''}`);
+      } catch (e) {
+        tulos.virheet.push({ kohde: k.id, lahde: 'open-meteo', virhe: String(e) });
+        solu(k.id, 1, `<span class="bad">${esc(e.message)}</span>`);
+      }
+      await odota(1200);
+    }
+    for (const k of konf.kohteet.filter((x) => x.sykeVesi)) {
+      const rivit = {};
+      const vuosittain = [];
+      for (const y of k.vuodet) {
+        $('tila').textContent = `Vesi: ${k.nimi} ${y}…`;
+        const url = `https://rajapinnat.ymparisto.fi/api/Hydrologiarajapinta/1.1/odata/LampoPintavesi?$filter=${encodeURIComponent(`Paikka_Id eq ${k.sykeVesi} and year(Aika) eq ${y}`)}&$top=500`;
+        try {
+          const j = await haeJson(url);
+          for (const r of j.value) rivit[r.Aika.slice(0, 10)] = Number(r.Arvo);
+          vuosittain.push(`${y}: ${j.value.length}`);
+        } catch (e) {
+          tulos.virheet.push({ kohde: k.id, lahde: 'syke', vuosi: y, virhe: String(e) });
+          vuosittain.push(`<span class="bad">${y}: ${esc(e.message)}</span>`);
+        }
+        await odota(300);
+      }
+      tulos.vesi[k.id] = { sykePaikka: k.sykeVesi, arvot: rivit };
+      solu(k.id, 2, vuosittain.join('<br>'));
+    }
+    const koko = JSON.stringify(tulos).length;
+    $('tila').innerHTML = tulos.virheet.length
+      ? `<span class="bad">Valmis, ${tulos.virheet.length} virhettä.</span> Tiedosto ${Math.round(koko / 1024)} kt. Lataa silti: Claude näkee virheet tiedostosta.`
+      : `<span class="ok">Valmis.</span> Tiedosto ${Math.round(koko / 1024)} kt.`;
+    $('lataa').disabled = false;
+    $('kopioi').disabled = false;
+    $('hae').disabled = false;
+  }
+
+  $('hae').addEventListener('click', () => hae().catch((e) => { $('tila').innerHTML = `<span class="bad">${esc(e.message)}</span>`; $('hae').disabled = false; }));
+  $('lataa').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(tulos)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `testiaineisto-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+  $('kopioi').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify(tulos)); $('tila').textContent = 'Kopioitu leikepöydälle.'; }
+    catch { $('tila').textContent = 'Kopiointi ei onnistunut: käytä Lataa JSON.'; }
+  });
+}
+</script>
+</body>
+</html>
