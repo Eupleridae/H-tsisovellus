@@ -1,0 +1,318 @@
+{
+ "meta": {
+  "lahde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
+  "revisio": 100,
+  "luettu": "2026-12-07"
+ },
+ "vesi": [
+  {
+   "alue": "E-Suomi",
+   "tyyppi": "pieni_jarvi",
+   "epavarmuus": "±1 °C",
+   "varmuus": "kohtalainen",
+   "testivirhe": "0,83 (molemmat)",
+   "testitapa": "LOSO",
+   "lahdeRivi": 9,
+   "a": 1.825,
+   "b": 0.908,
+   "k": 0.217,
+   "s": 2.325,
+   "Tw0": 0
+  },
+  {
+   "alue": "E-Suomi",
+   "tyyppi": "iso_jarvi",
+   "epavarmuus": "±1,5 °C",
+   "varmuus": "kohtalainen",
+   "testivirhe": "1,18–1,81",
+   "testitapa": "LOSO",
+   "lahdeRivi": 10,
+   "a": 1.779,
+   "b": 0.97,
+   "k": 0.142,
+   "s": 0.837,
+   "Tw0": 4
+  },
+  {
+   "alue": "E-Suomi",
+   "tyyppi": "koski",
+   "epavarmuus": "±1,5 °C",
+   "varmuus": "kohtalainen",
+   "testivirhe": "1,19",
+   "testitapa": "parametrit muista kohteista",
+   "lahdeRivi": 11
+  },
+  {
+   "alue": "pohjoinen",
+   "tyyppi": "pieni_jarvi",
+   "epavarmuus": "±2 °C",
+   "varmuus": "heikko",
+   "testivirhe": "0,65–0,90 (LOYO); 1,82 (LOSO)",
+   "testitapa": "LOYO ja LOSO",
+   "lahdeRivi": 12,
+   "a": 2.064,
+   "b": 0.815,
+   "k": 0.109,
+   "s": 2.015,
+   "Tw0": 0.69
+  },
+  {
+   "alue": "pohjoinen",
+   "tyyppi": "iso_jarvi",
+   "epavarmuus": "±2 °C",
+   "varmuus": "heikko",
+   "testivirhe": "0,75–1,28 (LOYO); 1,88 (LOSO)",
+   "testitapa": "LOYO ja LOSO",
+   "lahdeRivi": 13,
+   "a": 2.348,
+   "b": 0.818,
+   "k": 0.064,
+   "s": 0.375,
+   "Tw0": 2.75
+  },
+  {
+   "alue": "kaikki",
+   "tyyppi": "pieni_joki",
+   "epavarmuus": "±1,5 °C",
+   "varmuus": "heikko",
+   "testivirhe": "0,54–0,70",
+   "testitapa": "LOYO",
+   "lahdeRivi": 14,
+   "a": 1.71,
+   "b": 0.881,
+   "k": 0.104,
+   "s": 2.826,
+   "Tw0": 0
+  }
+ ],
+ "jaa": [
+  {
+   "alue": "E-Suomi",
+   "tyyppi": "iso_jarvi",
+   "c": 0.75,
+   "d": 125,
+   "epavarmuus": "±3 vrk",
+   "varmuus": "kohtalainen",
+   "lahdeRivi": 18
+  },
+  {
+   "alue": "kaikki",
+   "tyyppi": "pieni_jarvi",
+   "c": 1.25,
+   "d": 70,
+   "epavarmuus": "±5 vrk",
+   "varmuus": "kohtalainen",
+   "lahdeRivi": 19
+  },
+  {
+   "alue": "pohjoinen",
+   "tyyppi": "iso_jarvi",
+   "c": 1,
+   "d": 185,
+   "epavarmuus": "±7 vrk",
+   "varmuus": "heikko",
+   "lahdeRivi": 20
+  }
+ ],
+ "jaidenlahtoHavainnot": [
+  {
+   "jarvi": "Näsijärvi (Tampere)",
+   "tyyppi": "iso, E-Suomi",
+   "havainnot": {
+    "2021": "2021-04-21",
+    "2022": "2022-05-09",
+    "2023": "2023-04-28",
+    "2024": "2024-04-30"
+   }
+  },
+  {
+   "jarvi": "Päijänne (Sysmä)",
+   "tyyppi": "iso, E-Suomi",
+   "havainnot": {
+    "2021": "2021-04-18",
+    "2022": "2022-05-02",
+    "2023": "2023-04-26",
+    "2024": "2024-04-30"
+   }
+  },
+  {
+   "jarvi": "Vesijärvi (Lahti)",
+   "tyyppi": "iso, E-Suomi",
+   "havainnot": {
+    "2021": "2021-04-20",
+    "2022": "2022-05-06",
+    "2023": "2023-04-24",
+    "2024": "2024-04-30"
+   }
+  },
+  {
+   "jarvi": "Längelmävesi (Kaivanto)",
+   "tyyppi": "iso, E-Suomi",
+   "havainnot": {
+    "2021": "2021-04-22",
+    "2022": "2022-05-07",
+    "2023": "2023-04-26",
+    "2024": "2024-05-01"
+   }
+  },
+  {
+   "jarvi": "Tuusulanjärvi",
+   "tyyppi": "pieni",
+   "havainnot": {
+    "2021": "2021-04-10",
+    "2022": "2022-05-02",
+    "2023": "2023-04-18",
+    "2024": "2024-04-14"
+   }
+  },
+  {
+   "jarvi": "Kuivajärvi (Tammela)",
+   "tyyppi": "pieni",
+   "havainnot": {
+    "2021": "2021-04-10",
+    "2022": "2022-05-03",
+    "2023": "2023-04-21",
+    "2024": "2024-04-18"
+   }
+  },
+  {
+   "jarvi": "Kevojärvi (Utsjoki)",
+   "tyyppi": "pieni, pohjoinen",
+   "havainnot": {
+    "2021": "2021-05-29",
+    "2022": "2022-05-25",
+    "2023": "2023-05-21",
+    "2024": "2024-05-26"
+   }
+  },
+  {
+   "jarvi": "Kilpisjärvi",
+   "tyyppi": "iso, pohjoinen",
+   "havainnot": {
+    "2021": "2021-06-16",
+    "2022": "2022-06-12",
+    "2023": "2023-06-13",
+    "2024": "2024-06-07"
+   }
+  }
+ ],
+ "testikohteet": [
+  {
+   "kohde": "Näsijärvi, Kyrönlahti",
+   "kaytto": "vesi (iso järvi)",
+   "sykePaikka": "1694",
+   "fmiAsema": "Tampere Härmälä",
+   "pintaAla": "suurjärvi",
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Päijänne, Päijätsalo",
+   "kaytto": "vesi (iso järvi)",
+   "sykePaikka": "3094",
+   "fmiAsema": "Heinola Asemantaus",
+   "pintaAla": "suurjärvi",
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Ala-Rieveli",
+   "kaytto": "vesi (iso järvi)",
+   "sykePaikka": "2602",
+   "fmiAsema": "Heinola Asemantaus",
+   "pintaAla": 13,
+   "keskisyvyys": 11.3,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Kilpisjärvi",
+   "kaytto": "vesi ja jää (iso järvi, pohjoinen)",
+   "sykePaikka": "1708 / 349",
+   "fmiAsema": "Enontekiö Kilpisjärvi kyläkeskus",
+   "pintaAla": 37.1,
+   "keskisyvyys": 19.5,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Tuusulanjärvi",
+   "kaytto": "vesi ja jää (pieni järvi)",
+   "sykePaikka": "2648 / 3289",
+   "fmiAsema": "Helsinki-Vantaa lentoasema",
+   "pintaAla": 5.9,
+   "keskisyvyys": 3.2,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Kuivajärvi (Tammela)",
+   "kaytto": "vesi ja jää (pieni järvi)",
+   "sykePaikka": "2606 / 3290",
+   "fmiAsema": "Jokioinen Ilmala",
+   "pintaAla": 8.2,
+   "keskisyvyys": 2.2,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Kevojärvi (Utsjoki)",
+   "kaytto": "vesi ja jää (pieni järvi, pohjoinen)",
+   "sykePaikka": "1711 / 3295",
+   "fmiAsema": "Utsjoki Kevo",
+   "pintaAla": 1,
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Pielisjoki, Joensuu",
+   "kaytto": "vesi (laskujoki)",
+   "sykePaikka": "1660",
+   "fmiAsema": "Joensuu Linnunlahti",
+   "pintaAla": null,
+   "keskisyvyys": null,
+   "vuodet": "2023–2024"
+  },
+  {
+   "kohde": "Oulankajoki",
+   "kaytto": "vesi (joki)",
+   "sykePaikka": "1717",
+   "fmiAsema": "Kuusamo Kiutaköngäs",
+   "pintaAla": null,
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Näsijärvi, Tampere",
+   "kaytto": "jää (iso järvi)",
+   "sykePaikka": "322",
+   "fmiAsema": "Tampere Härmälä",
+   "pintaAla": "suurjärvi",
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Päijänne, Sysmä",
+   "kaytto": "jää (iso järvi)",
+   "sykePaikka": "286",
+   "fmiAsema": "Heinola Asemantaus",
+   "pintaAla": "suurjärvi",
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Vesijärvi, Lahti",
+   "kaytto": "jää (iso järvi)",
+   "sykePaikka": "287",
+   "fmiAsema": "Heinola Asemantaus",
+   "pintaAla": null,
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  },
+  {
+   "kohde": "Längelmävesi, Kaivanto",
+   "kaytto": "jää (iso järvi)",
+   "sykePaikka": "306",
+   "fmiAsema": "Tampere Härmälä",
+   "pintaAla": null,
+   "keskisyvyys": null,
+   "vuodet": "2021–2024"
+  }
+ ]
+}

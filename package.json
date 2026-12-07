@@ -1,0 +1,10 @@
+{
+  "name": "hatsisovellus",
+  "private": true,
+  "type": "module",
+  "description": "Taimenen ravintokohteiden aikaikkunat (PWA). Ei npm-riippuvuuksia.",
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
