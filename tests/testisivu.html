@@ -28,6 +28,7 @@
 <main>
   <h1>Testiaineiston haku</h1>
   <p>Hakee testikohteille ilman vuorokausikeskilämpötilan Open-Meteosta (ERA5-historia) ja veden pintalämpötilan SYKE:n hydrologiarajapinnasta. Lopuksi lataa yksi JSON-tiedosto ja liitä se Clauden keskusteluun; Claude vie sen repoon kansioon <code>tests/fixtures/</code>.</p>
+  <p>Yksittäisen kohteen voi hakea uudelleen lisäämällä osoitteen perään <code>?vain=</code> ja kohteen tunnisteen, esim. <code>?vain=jyvaskyla</code>.</p>
   <div class="rivi">
     <button id="hae">Hae aineisto</button>
     <button id="lataa" class="toissij" disabled>Lataa JSON</button>
@@ -49,19 +50,21 @@
   const odota = (ms) => new Promise((r) => setTimeout(r, ms));
   let tulos = null;
 
-  async function haeJson(url, yrityksia = 3) {
+  // Open-Meteo laskee pitkän aikavälin haun useaksi pyynnöksi. Pyyntörajan ylittyessä vastaus voi näkyä
+  // selaimessa pelkkänä verkkovirheenä (Failed to fetch), joten virheen jälkeen odotetaan pitkään.
+  async function haeJson(url, yrityksia = 4) {
     for (let i = 0; i < yrityksia; i++) {
       try {
         const r = await fetch(url);
-        if (r.status === 429) { await odota(15000); continue; }
+        if (r.status === 429) throw new Error('HTTP 429 (pyyntöraja)');
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return await r.json();
       } catch (e) {
         if (i === yrityksia - 1) throw e;
-        await odota(2000);
+        $('tila').textContent = `Virhe (${e.message}), yritetään uudelleen ${30 * (i + 1)} s kuluttua…`;
+        await odota(30000 * (i + 1));
       }
     }
-    throw new Error('liian monta pyyntöä (429)');
   }
 
   function solu(id, sarake, html) {
@@ -72,8 +75,13 @@
   async function hae() {
     $('hae').disabled = true;
     const konf = await haeJson('fixtures/kohteet.json');
+    const vain = new URLSearchParams(location.search).get('vain');
+    if (vain) {
+      konf.kohteet = konf.kohteet.filter((k) => k.id === vain);
+      if (!konf.kohteet.length) throw new Error(`Kohdetta ${vain} ei ole`);
+    }
     $('taulu').innerHTML = konf.kohteet.map((k) => `<tr id="r-${esc(k.id)}"><td>${esc(k.nimi)}</td><td>odottaa</td><td>${k.sykeVesi ? 'odottaa' : '–'}</td></tr>`).join('');
-    tulos = { meta: { haettu: new Date().toISOString(), ilmaLahde: 'Open-Meteo Historical Weather API (archive-api.open-meteo.com), daily temperature_2m_mean, timezone Europe/Helsinki', vesiLahde: 'SYKE hydrologiarajapinta 1.1, LampoPintavesi', selain: navigator.userAgent }, ilma: {}, vesi: {}, virheet: [] };
+    tulos = { meta: { haettu: new Date().toISOString(), vain: vain || null, ilmaLahde: 'Open-Meteo Historical Weather API (archive-api.open-meteo.com), daily temperature_2m_mean, timezone Europe/Helsinki', vesiLahde: 'SYKE hydrologiarajapinta 1.1, LampoPintavesi', selain: navigator.userAgent }, ilma: {}, vesi: {}, virheet: [] };
     for (const k of konf.kohteet) {
       const jakso = k.ilmaJakso ?? konf.ilmaJakso;
       $('tila').textContent = `Ilma: ${k.nimi}…`;
@@ -89,7 +97,7 @@
         tulos.virheet.push({ kohde: k.id, lahde: 'open-meteo', virhe: String(e) });
         solu(k.id, 1, `<span class="bad">${esc(e.message)}</span>`);
       }
-      await odota(1200);
+      await odota(6000);
     }
     for (const k of konf.kohteet.filter((x) => x.sykeVesi)) {
       const rivit = {};
@@ -124,7 +132,7 @@
     const blob = new Blob([JSON.stringify(tulos)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `testiaineisto-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `testiaineisto-${tulos.meta.vain ? `${tulos.meta.vain}-` : ''}${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

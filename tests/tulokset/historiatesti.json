@@ -1,0 +1,106 @@
+{
+ "kohde": "Siikakoski (Konneveden lasku)",
+ "viitepaikka": "Siikakoski (Konneveden lasku) (alustava: Jyväskylän sarja puuttuu)",
+ "tapahtumat": {
+  "jaidenlahto1983": "1983-04-30",
+  "jaidenlahtoKeskim": {
+   "pv": 126,
+   "vuosia": 30
+  },
+  "lamposumma1983_30_6": 757,
+  "lamposummaKeskim_30_6": 684
+ },
+ "rivit": [
+  {
+   "laji": "L8 Baetis rhodani, B. vernus, B. subalpinus (ikkuna 1)",
+   "saanto": "lämpösumma",
+   "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"07-10\"}",
+   "ennuste": "1983-05-26 – 1983-07-06",
+   "havaittu": "1983-05-24…1983-06-06 – 1983-07-06…1983-07-22",
+   "alkuPoikkeama": 0,
+   "alkuSensuroitu": true,
+   "loppuPoikkeama": 0,
+   "loppuSensuroitu": false,
+   "riippumaton": false,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L8 Baetis rhodani, B. vernus, B. subalpinus (ikkuna 2)",
+   "saanto": "lämpösumma",
+   "kalenteri": "{\"alku\":\"07-21\",\"loppu\":\"08-31\"}",
+   "ennuste": "1983-07-16 – 1983-08-28",
+   "havaittu": "1983-07-22…1983-08-18 – 1983-09-14…1983-09-28",
+   "alkuPoikkeama": -6,
+   "alkuSensuroitu": false,
+   "loppuPoikkeama": -17,
+   "loppuSensuroitu": true,
+   "riippumaton": false,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L45 Brachycentrus subnubilus",
+   "saanto": "lämpösumma",
+   "kalenteri": "{\"alku\":\"05-01\",\"loppu\":\"07-10\"}",
+   "ennuste": "1983-05-01 – 1983-07-06",
+   "havaittu": "1983-05-24…1983-06-06 – 1983-07-22…1983-08-18",
+   "alkuPoikkeama": -23,
+   "alkuSensuroitu": true,
+   "loppuPoikkeama": -16,
+   "loppuSensuroitu": false,
+   "riippumaton": false,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L35 Hydropsyche spp.",
+   "saanto": "lämpösumma",
+   "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"08-31\"}",
+   "ennuste": "1983-05-26 – 1983-08-28",
+   "havaittu": "1983-06-06…1983-06-22 – 1983-08-18…1983-08-30",
+   "alkuPoikkeama": -11,
+   "alkuSensuroitu": false,
+   "loppuPoikkeama": 0,
+   "loppuSensuroitu": false,
+   "riippumaton": true,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L37 Neureclipsis bimaculata / Polycentropus",
+   "saanto": "lämpösumma",
+   "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"09-30\"}",
+   "ennuste": "1983-05-26 – 1983-09-22",
+   "havaittu": "1983-06-06…1983-06-22 – 1983-09-14…1983-09-28",
+   "alkuPoikkeama": -11,
+   "alkuSensuroitu": false,
+   "loppuPoikkeama": 0,
+   "loppuSensuroitu": true,
+   "riippumaton": true,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L34 Rhyacophila spp.",
+   "saanto": "kiinteä",
+   "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"09-30\"}",
+   "ennuste": "1983-06-01 – 1983-09-30",
+   "havaittu": "1983-06-06…1983-06-22 – 1983-09-14…1983-09-28",
+   "alkuPoikkeama": -5,
+   "alkuSensuroitu": false,
+   "loppuPoikkeama": 2,
+   "loppuSensuroitu": true,
+   "riippumaton": true,
+   "merkinnat": ""
+  },
+  {
+   "laji": "L42 Halesus spp. (H. radiatus, H. digitatus, H. tesselatus)",
+   "saanto": "kiinteä",
+   "kalenteri": "{\"alku\":\"08-01\",\"loppu\":\"10-31\"}",
+   "ennuste": "1983-08-01 – 1983-10-31",
+   "havaittu": "1983-09-14…1983-09-28 – 1983-09-14…1983-09-28",
+   "alkuPoikkeama": -44,
+   "alkuSensuroitu": false,
+   "loppuPoikkeama": 33,
+   "loppuSensuroitu": true,
+   "riippumaton": true,
+   "merkinnat": ""
+  }
+ ]
+}

@@ -48,9 +48,20 @@ Päätökset ja kaavat ovat suunnitelmassa ja Vesimalli-välilehdellä. Toteutuk
 - **Puuttuva viive tai kynnys**: ikkunaa ei lasketa, vaan sovellus näyttää puutteen (päätökset 8.12.2026). Vaihtoehdot (johdettu viive, kalenteri siirtämättä) ovat yhä `OLETUKSET`-vakion takana testejä varten.
 - **Lajin tunniste** on `L` + lajilistan rivinumero (esim. `L2`). Jos lajilistan rivejä siirretään, tunnisteet muuttuvat.
 
-## Testit
+## Testit ja mallin tarkistus
 
 ```
 node scripts/generate.mjs
 node --test tests/*.test.mjs
+node scripts/validoi.mjs       # vesi- ja jäämalli Open-Meteo-datalla vs. SYKE
+node scripts/sovitus.mjs       # vesimallin testivirhe uudelleensovituksella (LOSO/LOYO)
+node scripts/historiatesti.mjs # Siikakoski 1983 (Bagge 1995)
 ```
+
+Testiaineisto (`tests/fixtures/testiaineisto.json`) haetaan selaimessa sivulla `tests/testisivu.html` (GitHub Pages), koska Open-Meteo ei aukea kehitysympäristöstä eikä artifaktista. Yksittäisen kohteen voi hakea uudelleen (`?vain=jyvaskyla`) ja yhdistää: `node scripts/yhdista-aineisto.mjs <tiedosto>`. Tulokset tallentuvat hakemistoon `tests/tulokset/` ja kirjataan Vesimalli-välilehden kohtiin 7–8.
+
+### Open-Meteo-tarkistus (8.12.2026)
+
+- Vesimalli: testivirhe Open-Meteo-datalla 0,7–1,7 °C, samaa luokkaa kuin FMI-sovituksessa. Uudelleensovitus tai a-korjaus ei parantanut, joten parametreja ei muutettu.
+- Jäidenlähtö: FMI-datalla sovitetulla d:llä jäidenlähtö oli Open-Meteo-datalla E-Suomen isoilla järvillä keskimäärin 7 vrk ja pienillä 4–5 vrk myöhässä. d sovitettiin uudelleen (iso E-Suomi 125 → 89, pieni 70 → 48); testivirhe (LOLO) 2,5 ja 4,0 vrk. Pohjoisen iso järvi ennallaan.
+- Siikakoski 1983 ajettiin alustavasti Siikakosken omalla keskimääräisellä vuodella, koska Jyväskylän haku epäonnistui (pyyntöraja).

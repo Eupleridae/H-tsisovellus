@@ -1,7 +1,7 @@
 {
  "meta": {
   "lahde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
-  "revisio": 102,
+  "revisio": 106,
   "luettu": "2026-12-08"
  },
  "vesi": [
@@ -90,7 +90,7 @@
    "alue": "E-Suomi",
    "tyyppi": "iso_jarvi",
    "c": 0.75,
-   "d": 125,
+   "d": 89,
    "epavarmuus": "±3 vrk",
    "varmuus": "kohtalainen",
    "lahdeRivi": 18
@@ -99,7 +99,7 @@
    "alue": "kaikki",
    "tyyppi": "pieni_jarvi",
    "c": 1.25,
-   "d": 70,
+   "d": 48,
    "epavarmuus": "±5 vrk",
    "varmuus": "kohtalainen",
    "lahdeRivi": 19

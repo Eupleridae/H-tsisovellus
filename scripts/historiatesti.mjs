@@ -60,10 +60,11 @@ export function historiatesti() {
   const ta = taydennetty(s, ilmastonormaali(s, VERTAILUKAUSI));
   const par = kohteenParametrit(kohde, vm);
   // E-Suomen keskimääräinen vuosi viitepaikan (Jyväskylä) säästä kohteen parametreilla (päätös 8.12.2026)
+  // Jos viitepaikan sarja puuttuu aineistosta, ajetaan alustavasti kohteen omalla keskimääräisellä vuodella ja merkitään se.
   const viite = viitepaikka(kohde.alue);
   const sv = A.ilma.get(viite.id);
-  if (!sv) throw new Error(`Viitepaikan ${viite.nimi} ilmasarja puuttuu`);
-  const ka = keskimaarainenVuosi(taydennetty(sv, ilmastonormaali(sv, VERTAILUKAUSI)), par);
+  const viitteena = sv ? viite.nimi : `${kohde.nimi} (alustava: ${viite.nimi}n sarja puuttuu)`;
+  const ka = keskimaarainenVuosi(sv ? taydennetty(sv, ilmastonormaali(sv, VERTAILUKAUSI)) : ta, par);
   const nyt = vuodenTila(ta, 1983, par);
   const tapahtumat = {
     jaidenlahto1983: nyt.jaidenlahto == null ? null : iso(nyt.jaidenlahto),
@@ -102,13 +103,13 @@ export function historiatesti() {
       });
     });
   }
-  return { kohde: kohde.nimi, viitepaikka: viite.nimi, tapahtumat, rivit };
+  return { kohde: kohde.nimi, viitepaikka: viitteena, tapahtumat, rivit };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const r = historiatesti();
   mkdirSync(join(ROOT, 'tests/tulokset'), { recursive: true });
   writeFileSync(join(ROOT, 'tests/tulokset/historiatesti.json'), JSON.stringify(r, null, 1) + '\n');
-  console.log(r.kohde, r.tapahtumat);
+  console.log(r.kohde, '| keskimääräinen vuosi:', r.viitepaikka, r.tapahtumat);
   console.table(r.rivit.map(({ kalenteri, merkinnat, ...x }) => x));
 }

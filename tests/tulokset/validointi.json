@@ -1,0 +1,782 @@
+{
+ "meta": {
+  "haettu": "2026-12-08T21:41:35.619Z",
+  "ilmaLahde": "Open-Meteo Historical Weather API (archive-api.open-meteo.com), daily temperature_2m_mean, timezone Europe/Helsinki",
+  "vesiLahde": "SYKE hydrologiarajapinta 1.1, LampoPintavesi",
+  "selain": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/30.0 Chrome/143.0.0.0 Mobile Safari/537.36"
+ },
+ "aineistonVirheet": [
+  {
+   "kohde": "jyvaskyla",
+   "lahde": "open-meteo",
+   "virhe": "TypeError: Failed to fetch"
+  }
+ ],
+ "tarkistus": [
+  {
+   "kohde": "nasijarvi_kyronlahti",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.75747,
+   "gridLon": 23.497538,
+   "korkeus": 99,
+   "vesiVuosittain": {
+    "2021": 203,
+    "2022": 188,
+    "2023": 169,
+    "2024": 181
+   },
+   "vesiJakso": "2021-04-29–2024-11-20"
+  },
+  {
+   "kohde": "paijanne_paijatsalo",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.405975,
+   "gridLon": 25.620438,
+   "korkeus": 77,
+   "vesiVuosittain": {
+    "2021": 203,
+    "2022": 188,
+    "2023": 183,
+    "2024": 179
+   },
+   "vesiJakso": "2021-04-21–2024-10-29"
+  },
+  {
+   "kohde": "ala_rieveli",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.335674,
+   "gridLon": 26.213593,
+   "korkeus": 77,
+   "vesiVuosittain": {
+    "2021": 205,
+    "2022": 182,
+    "2023": 174,
+    "2024": 183
+   },
+   "vesiJakso": "2021-05-04–2024-11-05"
+  },
+  {
+   "kohde": "kilpisjarvi",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 68.99824,
+   "gridLon": 20.79208,
+   "korkeus": 492,
+   "vesiVuosittain": {
+    "2021": 139,
+    "2022": 147,
+    "2023": 135,
+    "2024": 142
+   },
+   "vesiJakso": "2021-06-21–2024-11-01"
+  },
+  {
+   "kohde": "tuusulanjarvi",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 60.42179,
+   "gridLon": 24.988235,
+   "korkeus": 37,
+   "vesiVuosittain": {
+    "2021": 212,
+    "2022": 201,
+    "2023": 175,
+    "2024": 208
+   },
+   "vesiJakso": "2021-04-13–2024-11-18"
+  },
+  {
+   "kohde": "kuivajarvi",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 60.773285,
+   "gridLon": 23.785715,
+   "korkeus": 96,
+   "vesiVuosittain": {
+    "2021": 173,
+    "2022": 192,
+    "2023": 165,
+    "2024": 146
+   },
+   "vesiJakso": "2021-04-17–2024-11-04"
+  },
+  {
+   "kohde": "kevojarvi",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 69.701225,
+   "gridLon": 27.030716,
+   "korkeus": 107,
+   "vesiVuosittain": {
+    "2021": 127,
+    "2022": 146,
+    "2023": 152,
+    "2024": 142
+   },
+   "vesiJakso": "2021-05-31–2024-10-16"
+  },
+  {
+   "kohde": "pielisjoki",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 62.671352,
+   "gridLon": 29.770992,
+   "korkeus": 75,
+   "vesiVuosittain": {
+    "2023": 206,
+    "2024": 170
+   },
+   "vesiJakso": "2023-04-27–2024-11-14"
+  },
+  {
+   "kohde": "oulankajoki",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 66.32689,
+   "gridLon": 29.296186,
+   "korkeus": 158,
+   "vesiVuosittain": {
+    "2021": 146,
+    "2022": 145,
+    "2023": 114,
+    "2024": 155
+   },
+   "vesiJakso": "2021-06-08–2024-11-05"
+  },
+  {
+   "kohde": "nasijarvi_tampere",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.476273,
+   "gridLon": 23.707317,
+   "korkeus": 100
+  },
+  {
+   "kohde": "paijanne_sysma",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.476273,
+   "gridLon": 25.682926,
+   "korkeus": 77
+  },
+  {
+   "kohde": "vesijarvi_lahti",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 60.98418,
+   "gridLon": 25.683453,
+   "korkeus": 83
+  },
+  {
+   "kohde": "langelmavesi",
+   "ilmaVrk": 12541,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2024-12-31",
+   "gridLat": 61.476273,
+   "gridLon": 24.146341,
+   "korkeus": 82
+  },
+  {
+   "kohde": "siikakoski",
+   "ilmaVrk": 14002,
+   "ilmaPuuttuu": 0,
+   "jakso": "1982-09-01–2020-12-31",
+   "gridLat": 62.60105,
+   "gridLon": 26.269035,
+   "korkeus": 111
+  },
+  {
+   "kohde": "jyvaskyla",
+   "ilma": "puuttuu"
+  }
+ ],
+ "vesi": [
+  {
+   "kohde": "nasijarvi_kyronlahti",
+   "nimi": "Näsijärvi, Kyrönlahti",
+   "parametririvi": 10,
+   "n": 741,
+   "rmse": 1.59,
+   "harha": 0.09,
+   "ennenMallinJaidenlahtoa": 0,
+   "kynnysKevat": "3.5 / 10.8",
+   "kynnysSyksy": "2 / 3.8",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 203,
+     "rmse": 1.86,
+     "harha": 0.17,
+     "jaidenlahtoMalli": "2021-04-23"
+    },
+    {
+     "vuosi": 2022,
+     "n": 188,
+     "rmse": 1.38,
+     "harha": -0.22,
+     "jaidenlahtoMalli": "2022-05-06"
+    },
+    {
+     "vuosi": 2023,
+     "n": 169,
+     "rmse": 1.65,
+     "harha": 0.26,
+     "jaidenlahtoMalli": "2023-04-30"
+    },
+    {
+     "vuosi": 2024,
+     "n": 181,
+     "rmse": 1.39,
+     "harha": 0.16,
+     "jaidenlahtoMalli": "2024-05-01"
+    }
+   ]
+  },
+  {
+   "kohde": "paijanne_paijatsalo",
+   "nimi": "Päijänne, Päijätsalo",
+   "parametririvi": 10,
+   "n": 752,
+   "rmse": 1.11,
+   "harha": -0.06,
+   "ennenMallinJaidenlahtoa": 1,
+   "kynnysKevat": "1.5 / 3.8",
+   "kynnysSyksy": "6.5 / 8",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 202,
+     "rmse": 1.15,
+     "harha": 0.25,
+     "jaidenlahtoMalli": "2021-04-22"
+    },
+    {
+     "vuosi": 2022,
+     "n": 188,
+     "rmse": 1.13,
+     "harha": -0.2,
+     "jaidenlahtoMalli": "2022-05-06"
+    },
+    {
+     "vuosi": 2023,
+     "n": 183,
+     "rmse": 1.23,
+     "harha": -0.15,
+     "jaidenlahtoMalli": "2023-04-25"
+    },
+    {
+     "vuosi": 2024,
+     "n": 179,
+     "rmse": 0.9,
+     "harha": -0.16,
+     "jaidenlahtoMalli": "2024-04-29"
+    }
+   ]
+  },
+  {
+   "kohde": "ala_rieveli",
+   "nimi": "Ala-Rieveli",
+   "parametririvi": 10,
+   "n": 744,
+   "rmse": 1.09,
+   "harha": -0.59,
+   "ennenMallinJaidenlahtoa": 0,
+   "kynnysKevat": "0 / 1",
+   "kynnysSyksy": "4.5 / 8.6",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 205,
+     "rmse": 1.05,
+     "harha": -0.43,
+     "jaidenlahtoMalli": "2021-04-22"
+    },
+    {
+     "vuosi": 2022,
+     "n": 182,
+     "rmse": 0.97,
+     "harha": -0.66,
+     "jaidenlahtoMalli": "2022-05-07"
+    },
+    {
+     "vuosi": 2023,
+     "n": 174,
+     "rmse": 1.31,
+     "harha": -0.8,
+     "jaidenlahtoMalli": "2023-04-25"
+    },
+    {
+     "vuosi": 2024,
+     "n": 183,
+     "rmse": 1.04,
+     "harha": -0.49,
+     "jaidenlahtoMalli": "2024-04-30"
+    }
+   ]
+  },
+  {
+   "kohde": "kilpisjarvi",
+   "nimi": "Kilpisjärvi",
+   "parametririvi": 13,
+   "n": 563,
+   "rmse": 1,
+   "harha": -0.21,
+   "ennenMallinJaidenlahtoa": 0,
+   "kynnysKevat": "3 / 4.8",
+   "kynnysSyksy": "3 / 4.8",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 139,
+     "rmse": 0.78,
+     "harha": 0.22,
+     "jaidenlahtoMalli": "2021-06-14"
+    },
+    {
+     "vuosi": 2022,
+     "n": 147,
+     "rmse": 0.82,
+     "harha": -0.28,
+     "jaidenlahtoMalli": "2022-06-14"
+    },
+    {
+     "vuosi": 2023,
+     "n": 135,
+     "rmse": 1.26,
+     "harha": -0.63,
+     "jaidenlahtoMalli": "2023-06-17"
+    },
+    {
+     "vuosi": 2024,
+     "n": 142,
+     "rmse": 1.09,
+     "harha": -0.15,
+     "jaidenlahtoMalli": "2024-06-08"
+    }
+   ]
+  },
+  {
+   "kohde": "tuusulanjarvi",
+   "nimi": "Tuusulanjärvi",
+   "parametririvi": 9,
+   "n": 794,
+   "rmse": 0.86,
+   "harha": -0.22,
+   "ennenMallinJaidenlahtoa": 2,
+   "kynnysKevat": "1 / 2.6",
+   "kynnysSyksy": "1 / 2",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 210,
+     "rmse": 1,
+     "harha": -0.02,
+     "jaidenlahtoMalli": "2021-04-15"
+    },
+    {
+     "vuosi": 2022,
+     "n": 201,
+     "rmse": 0.78,
+     "harha": -0.22,
+     "jaidenlahtoMalli": "2022-04-23"
+    },
+    {
+     "vuosi": 2023,
+     "n": 175,
+     "rmse": 0.78,
+     "harha": -0.17,
+     "jaidenlahtoMalli": "2023-04-18"
+    },
+    {
+     "vuosi": 2024,
+     "n": 208,
+     "rmse": 0.87,
+     "harha": -0.45,
+     "jaidenlahtoMalli": "2024-04-13"
+    }
+   ]
+  },
+  {
+   "kohde": "kuivajarvi",
+   "nimi": "Kuivajärvi (Tammela)",
+   "parametririvi": 9,
+   "n": 675,
+   "rmse": 0.85,
+   "harha": 0,
+   "ennenMallinJaidenlahtoa": 1,
+   "kynnysKevat": "1 / 6.6",
+   "kynnysSyksy": "1 / 3.6",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 172,
+     "rmse": 1.12,
+     "harha": -0.13,
+     "jaidenlahtoMalli": "2021-04-18"
+    },
+    {
+     "vuosi": 2022,
+     "n": 192,
+     "rmse": 0.72,
+     "harha": 0.09,
+     "jaidenlahtoMalli": "2022-05-02"
+    },
+    {
+     "vuosi": 2023,
+     "n": 165,
+     "rmse": 0.65,
+     "harha": 0.06,
+     "jaidenlahtoMalli": "2023-04-22"
+    },
+    {
+     "vuosi": 2024,
+     "n": 146,
+     "rmse": 0.83,
+     "harha": -0.01,
+     "jaidenlahtoMalli": "2024-04-28"
+    }
+   ]
+  },
+  {
+   "kohde": "kevojarvi",
+   "nimi": "Kevojärvi (Utsjoki)",
+   "parametririvi": 12,
+   "n": 567,
+   "rmse": 0.74,
+   "harha": 0.09,
+   "ennenMallinJaidenlahtoa": 0,
+   "kynnysKevat": "1 / 1.4",
+   "kynnysSyksy": "1 / 2",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 127,
+     "rmse": 0.62,
+     "harha": 0.1,
+     "jaidenlahtoMalli": "2021-05-29"
+    },
+    {
+     "vuosi": 2022,
+     "n": 146,
+     "rmse": 0.82,
+     "harha": -0.04,
+     "jaidenlahtoMalli": "2022-05-24"
+    },
+    {
+     "vuosi": 2023,
+     "n": 152,
+     "rmse": 0.76,
+     "harha": -0.03,
+     "jaidenlahtoMalli": "2023-05-17"
+    },
+    {
+     "vuosi": 2024,
+     "n": 142,
+     "rmse": 0.71,
+     "harha": 0.35,
+     "jaidenlahtoMalli": "2024-05-26"
+    }
+   ]
+  },
+  {
+   "kohde": "pielisjoki",
+   "nimi": "Pielisjoki, Joensuu",
+   "parametririvi": 10,
+   "n": 365,
+   "rmse": 0.87,
+   "harha": 0.31,
+   "ennenMallinJaidenlahtoa": 11,
+   "kynnysKevat": "1 / 5.6",
+   "kynnysSyksy": "0.5 / 1",
+   "vuosittain": [
+    {
+     "vuosi": 2023,
+     "n": 195,
+     "rmse": 0.8,
+     "harha": 0.12,
+     "jaidenlahtoMalli": "2023-05-08"
+    },
+    {
+     "vuosi": 2024,
+     "n": 170,
+     "rmse": 0.94,
+     "harha": 0.52,
+     "jaidenlahtoMalli": "2024-05-09"
+    }
+   ]
+  },
+  {
+   "kohde": "oulankajoki",
+   "nimi": "Oulankajoki",
+   "parametririvi": 14,
+   "n": 560,
+   "rmse": 0.66,
+   "harha": -0.04,
+   "ennenMallinJaidenlahtoa": 0,
+   "kynnysKevat": "2 / 2",
+   "kynnysSyksy": "1.5 / 3.6",
+   "vuosittain": [
+    {
+     "vuosi": 2021,
+     "n": 146,
+     "rmse": 0.66,
+     "harha": 0.17,
+     "jaidenlahtoMalli": null
+    },
+    {
+     "vuosi": 2022,
+     "n": 145,
+     "rmse": 0.69,
+     "harha": -0.37,
+     "jaidenlahtoMalli": null
+    },
+    {
+     "vuosi": 2023,
+     "n": 114,
+     "rmse": 0.64,
+     "harha": -0.29,
+     "jaidenlahtoMalli": null
+    },
+    {
+     "vuosi": 2024,
+     "n": 155,
+     "rmse": 0.64,
+     "harha": 0.25,
+     "jaidenlahtoMalli": null
+    }
+   ]
+  }
+ ],
+ "korjaus": [
+  {
+   "parametririvi": 10,
+   "kohteet": [
+    "nasijarvi_kyronlahti",
+    "paijanne_paijatsalo",
+    "ala_rieveli"
+   ],
+   "aNyt": 1.779,
+   "ehdotettuMuutos": 0.18,
+   "testit": [
+    {
+     "kohde": "nasijarvi_kyronlahti",
+     "tapa": "LOSO",
+     "da": 0.32,
+     "rmseEnnen": 1.59,
+     "rmseJalkeen": 1.64,
+     "harhaJalkeen": 0.41
+    },
+    {
+     "kohde": "paijanne_paijatsalo",
+     "tapa": "LOSO",
+     "da": 0.25,
+     "rmseEnnen": 1.11,
+     "rmseJalkeen": 1.13,
+     "harhaJalkeen": 0.18
+    },
+    {
+     "kohde": "ala_rieveli",
+     "tapa": "LOSO",
+     "da": -0.02,
+     "rmseEnnen": 1.09,
+     "rmseJalkeen": 1.1,
+     "harhaJalkeen": -0.6
+    }
+   ]
+  },
+  {
+   "parametririvi": 13,
+   "kohteet": [
+    "kilpisjarvi"
+   ],
+   "aNyt": 2.348,
+   "ehdotettuMuutos": 0.21,
+   "testit": [
+    {
+     "kohde": "kilpisjarvi",
+     "tapa": "LOYO",
+     "da": null,
+     "rmseEnnen": 1,
+     "rmseJalkeen": 1.02,
+     "harhaJalkeen": -0.02
+    }
+   ]
+  },
+  {
+   "parametririvi": 9,
+   "kohteet": [
+    "tuusulanjarvi",
+    "kuivajarvi"
+   ],
+   "aNyt": 1.825,
+   "ehdotettuMuutos": 0.12,
+   "testit": [
+    {
+     "kohde": "tuusulanjarvi",
+     "tapa": "LOSO",
+     "da": 0,
+     "rmseEnnen": 0.86,
+     "rmseJalkeen": 0.87,
+     "harhaJalkeen": -0.22
+    },
+    {
+     "kohde": "kuivajarvi",
+     "tapa": "LOSO",
+     "da": 0.22,
+     "rmseEnnen": 0.85,
+     "rmseJalkeen": 0.88,
+     "harhaJalkeen": 0.22
+    }
+   ]
+  },
+  {
+   "parametririvi": 12,
+   "kohteet": [
+    "kevojarvi"
+   ],
+   "aNyt": 2.064,
+   "ehdotettuMuutos": -0.09,
+   "testit": [
+    {
+     "kohde": "kevojarvi",
+     "tapa": "LOYO",
+     "da": null,
+     "rmseEnnen": 0.74,
+     "rmseJalkeen": 0.74,
+     "harhaJalkeen": 0
+    }
+   ]
+  },
+  {
+   "parametririvi": 14,
+   "kohteet": [
+    "oulankajoki"
+   ],
+   "aNyt": 1.71,
+   "ehdotettuMuutos": 0.04,
+   "testit": [
+    {
+     "kohde": "oulankajoki",
+     "tapa": "LOYO",
+     "da": null,
+     "rmseEnnen": 0.66,
+     "rmseJalkeen": 0.7,
+     "harhaJalkeen": 0.01
+    }
+   ]
+  }
+ ],
+ "jaa": [
+  {
+   "kohde": "kilpisjarvi",
+   "tyyppi": "iso_jarvi Lappi",
+   "erot": {
+    "2021": -2,
+    "2022": 2,
+    "2023": 4,
+    "2024": 1
+   },
+   "mae": 2.25,
+   "suurin": 4
+  },
+  {
+   "kohde": "tuusulanjarvi",
+   "tyyppi": "pieni_jarvi E-Suomi",
+   "erot": {
+    "2021": 5,
+    "2022": -9,
+    "2023": 0,
+    "2024": -1
+   },
+   "mae": 3.75,
+   "suurin": 9
+  },
+  {
+   "kohde": "kuivajarvi",
+   "tyyppi": "pieni_jarvi E-Suomi",
+   "erot": {
+    "2021": 8,
+    "2022": -1,
+    "2023": 1,
+    "2024": 10
+   },
+   "mae": 5,
+   "suurin": 10
+  },
+  {
+   "kohde": "kevojarvi",
+   "tyyppi": "pieni_jarvi Lappi",
+   "erot": {
+    "2021": 0,
+    "2022": -1,
+    "2023": -4,
+    "2024": 0
+   },
+   "mae": 1.25,
+   "suurin": 4
+  },
+  {
+   "kohde": "nasijarvi_tampere",
+   "tyyppi": "iso_jarvi E-Suomi",
+   "erot": {
+    "2021": 0,
+    "2022": -4,
+    "2023": -2,
+    "2024": -1
+   },
+   "mae": 1.75,
+   "suurin": 4
+  },
+  {
+   "kohde": "paijanne_sysma",
+   "tyyppi": "iso_jarvi E-Suomi",
+   "erot": {
+    "2021": 4,
+    "2022": 5,
+    "2023": -1,
+    "2024": -1
+   },
+   "mae": 2.75,
+   "suurin": 5
+  },
+  {
+   "kohde": "vesijarvi_lahti",
+   "tyyppi": "iso_jarvi E-Suomi",
+   "erot": {
+    "2021": 1,
+    "2022": -1,
+    "2023": 0,
+    "2024": -1
+   },
+   "mae": 0.75,
+   "suurin": 1
+  },
+  {
+   "kohde": "langelmavesi",
+   "tyyppi": "iso_jarvi E-Suomi",
+   "erot": {
+    "2021": 4,
+    "2022": 0,
+    "2023": 4,
+    "2024": -1
+   },
+   "mae": 2.25,
+   "suurin": 4
+  }
+ ]
+}

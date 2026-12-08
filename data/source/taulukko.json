@@ -1,8 +1,8 @@
 {
  "lähde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
- "revisio": 102,
+ "revisio": 106,
  "luettu": "2026-12-08",
- "huom": "Tilannevedos Claude Docs -taulukosta. Lajilista A1:J113 ja Lajikortit A1:AL73 luettu readCells-kutsuilla; Vesimalli-välilehdeltä parametri-, jäidenlähtö- ja testikohderivit. Kaavasolut on tallennettu arvoinaan. Päivitä vedos taulukon muuttuessa ja aja scripts/generate.mjs.",
+ "huom": "Tilannevedos Claude Docs -taulukosta. Lajilista A1:J113 ja Lajikortit A1:AL73 luettu readCells-kutsuilla; Vesimalli-välilehdeltä parametri-, jäidenlähtö- ja testikohderivit (kohdat 7–8, Open-Meteo-tarkistus ja historiatesti, vain taulukossa ja hakemistossa tests/tulokset/). Kaavasolut on tallennettu arvoinaan. Päivitä vedos taulukon muuttuessa ja aja scripts/generate.mjs.",
  "Lajilista": {
   "1": [
    "Ryhmä",
@@ -1486,7 +1486,7 @@
    82.0,
    "Osmerus eperlanus – Kuore (kutuvaellus ja rantakutu)",
    "Jäidenlähtö",
-   "Järvet: +7–10 vrk jäidenlähdöstä (järvikutu). Joet: veden lämpötila 4 °C nousevassa vedessä (päätös 2.12.2026). Tarkistuslämpö 4–7 °C.",
+   "Järvet: +7–10 vrk jäidenlähdöstä (järvikutu). Joet: veden lämpötila 4 °C nousevassa vedessä (päätös 2.12.2026). Tarkistuslämpö 4–7 °C.\nKesto: järvet n. 7 vrk, joet n. 14 vrk (rakennusprojektin arviot; lähteet tarkistettu 8.12.2026). Suomen järvissä kuoreen kutu kestää vain muutaman päivän (Höytiäisen väitöskirja), joten järvien 7 vrk on yläraja. Joet: lähteet ristiriidassa – Pielisjoella kuoremassat olivat rantavedessä vain muutaman päivän (Yle 2016), mutta Merenkurkun rannikolla kutunousun rysäkausi kestää yleensä 2–3 viikkoa (ICES 1983). Varmuus heikko: lukuarvot ovat johdoksia. Sää: kylmänä keväänä 2005 kutu viivästyi Höytiäisellä; Merenkurkussa nousu myöhästyy joinain vuosina ilmaston vuoksi.",
    "Järvillä kutu n. 1–1,5 viikkoa jäidenlähdöstä (ELY:n kalastusbiologi). Veden lämpötila kudun alkaessa: Suomen järvissä yleensä 4–7 °C, Itämerellä rantakutu 4–8 °C ja Merenkurkussa nousu voimakkain 3–4 °C:ssa. Jokikohteille valittu 2.12.2026 veden lämpötila 4 °C, koska se on havaitun välin alapää (oma johdos; käyttäjän päätös).",
    "Huhti–toukokuu. Pielisjoki (Joensuu): jokikutu toukokuun alussa (2016). Höytiäinen: v. 2003 koiraat olivat pääosin kuteneet jo toukokuun lopun ensimmäiseen näytteenottoon mennessä; kylmänä keväänä 2005 kutu viivästyi. Merenkurkku (rannikko): nousu huhtikuun lopusta toukokuun alkuun. Huippu kestää vain muutaman päivän; kylmänä keväänä pidempään.",
    "Ei lajilistassa (vain E-Suomi).",
@@ -1502,7 +1502,7 @@
    "Kohtalainen",
    "Kohtalainen",
    "[Yle 2016: kuoreen kutu Pielisjoella (Turunen, ELY)](https://yle.fi/a/3-8858241)\n[Väitöskirja, Itä-Suomen yliopisto: Höytiäinen](https://erepo.uef.fi/bitstream/123456789/8719/1/urn_isbn_978-952-219-197-7.pdf)\n[ICES 1983: Merenkurkun kuore](https://www.vliz.be/imisdocs/publications/ocrd/274298.pdf)\n[Boreal Env. Res. 17 (Luke) – vain haun ote, PDF ei auennut](https://jukuri.luke.fi/bitstreams/60d5108d-6190-4ac2-8ede-c5e7618a7b3a/download)\n[Metsähallitus/Freshabit: kuore](https://www.metsa.fi/wp-content/uploads/2023/04/kuore.pdf)\n[Superflies 2021: syöttikalanousu Keski-Suomessa (analogia)](https://www.superflies.com/?p=19736)",
-   "Jokikudun viive jäidenlähdöstä (ei enää tarvita laukaisijaksi); miten taimen hyödyntää kuoreen kutua; kuorekohtaiset perhot ja esitys; lähde tuntomerkeille; luonnon merkit; Luken kuoretutkimus (Boreal Env. Res. 17) lukematta. Jokikohteiden laukaisija lisätty 2.12.2026 (veden lämpötila 4 °C, käyttäjän päätös).",
+   "Jokikudun viive jäidenlähdöstä (ei enää tarvita laukaisijaksi); miten taimen hyödyntää kuoreen kutua; kuorekohtaiset perhot ja esitys; lähde tuntomerkeille; luonnon merkit; Luken kuoretutkimus (Boreal Env. Res. 17) lukematta. Jokikohteiden laukaisija lisätty 2.12.2026 (veden lämpötila 4 °C, käyttäjän päätös). Kestojen lähteet tarkistettu ja kirjattu 1b:hen 8.12.2026: suoraa lukuarvoa ei löytynyt; järvien 7 vrk saa tukea, jokien 14 vrk:sta lähteet ovat ristiriidassa.",
    "Osmerus eperlanus",
    "Rivin ainoa laji.",
    "'108016",
@@ -1519,7 +1519,7 @@
    null,
    "järvi: jäidenlähtö + 7 vrk, kesto 7 vrk | joki: vesi nousee 4 °C, kesto 14 vrk",
    null,
-   "Säännöt 1b: järvet '+7–10 vrk jäidenlähdöstä', joet 'veden lämpötila 4 °C'. Kestot ovat oletuksia ('huippu kestää vain muutaman päivän; kylmänä keväänä pidempään'). E: 2a 'Huhti–toukokuu' → 1.4.–31.5. (koko alueen vaihtelu).",
+   "Säännöt 1b: järvet '+7–10 vrk jäidenlähdöstä', joet 'veden lämpötila 4 °C'. Kestot ovat oletuksia ('huippu kestää vain muutaman päivän; kylmänä keväänä pidempään'). E: 2a 'Huhti–toukokuu' → 1.4.–31.5. (koko alueen vaihtelu). Kestot tarkistettu tutkimusprojektissa 8.12.2026: jäävät arvioiksi (1b, varmuus heikko).",
    "selvä (päätökset 8.12.2026)"
   ],
   "5": [
@@ -1766,7 +1766,7 @@
    89.0,
    "Rutilus rutilus – Särki (kutuvaellus)",
    "Veden lämpötila",
-   "6–7 °C nousevassa vedessä (Keski-Suomen koskien kutunousun alku; kalastuslähde). Biologista kynnystä ei löytynyt.",
+   "6–7 °C nousevassa vedessä (Keski-Suomen koskien kutunousun alku; kalastuslähde). Biologista kynnystä ei löytynyt.\nKesto: n. 21 vrk (Merenkurkku: kalojen kutunousu puroihin jatkuu 2–3 viikkoa, Yle 2022, haun ote; Årungen, Etelä-Norja: särjen kutuvaellus sivupuroon alkoi toukokuun alussa ja jatkui touko–kesäkuun vaihteeseen, Vøllestad & L'Abée-Lund 1987, tiivistelmä; 21 vrk on oma johdos väliltä 14–35 vrk). Varmuus heikko: ei suomalaista koskiaineistoa. Sää: Äijälänsalmessa veden jyrkkä jäähtyminen näytti viivästyttävän nousua (kaikki lajit; Lilja ym. 2003); Årungenissa vaellus alkoi keskikorkealla tai laskevalla vedenkorkeudella 6–10 °C:ssa. Järvikudun kestoa ei löytynyt.",
    "Keski-Suomen koskissa kevään syöttikalanousu alkaa toukokuun alussa, kun vesi on n. 6–7 °C, ja särki nousee ensimmäisenä. Äijälänsalmessa (Jyväskylä) kalojen nousu korreloi veden lämpötilan kanssa vuorokauden viiveellä, ja nopeammin lämpenevä järvi veti kaloja puoleensa (Lilja ym. 2003). Virossa särjen kutuaika ei aikaistunut 1951–90, vaikka kutu alkoi n. 3 °C lämpimämmässä vedessä kuin ennen, joten lämpötila ei yksin selitä ajoitusta (Nõges & Järvet).",
    "Toukokuun alusta (Keski-Suomi, koskien kutunousu; nousu sykäyksinä). Äijälänsalmessa nousuvaellusta seurattiin 24.4.–28.6.; lajien huiput eri aikaan. Merenkurkussa ahvenet, hauet ja särjet nousevat puroihin jäiden sulaessa (huhtikuun loppu), ja nousu kestää 2–3 viikkoa.",
    "PUUTTUU lajikohtainen tieto. Yleissääntö: n. kuukausi Etelä-Suomea myöhemmin (Kuusela 1984, koskikorennoista).",
@@ -1781,8 +1781,8 @@
    "Heikko",
    "Kohtalainen",
    "Kohtalainen",
-   "[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[Lilja ym. 2003, Aquat. Living Resour. – Äijälänsalmi (Jyväskylä), tiivistelmä](https://www.alr-journal.org/articles/alr/abs/2003/03/alr3034/alr3034.html)\n[Nõges & Järvet 2005 – särjen kutu Virossa, tiivistelmä](https://publications.jrc.ec.europa.eu/repository/handle/JRC31649)\n[Yle 2022: kutunousu Merenkurkussa, haun ote](https://yle.fi/a/3-12417557)\n[animalia.bio: salakka – erot särkeen](https://animalia.bio/common-bleak)",
-   "Biologinen kutukynnys Suomessa; Lapin ajoitus; järvikudun merkitys taimenelle ja järviesitys; luonnon merkit.",
+   "[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[Lilja ym. 2003, Aquat. Living Resour. – Äijälänsalmi (Jyväskylä), tiivistelmä](https://www.alr-journal.org/articles/alr/abs/2003/03/alr3034/alr3034.html)\n[Nõges & Järvet 2005 – särjen kutu Virossa, tiivistelmä](https://publications.jrc.ec.europa.eu/repository/handle/JRC31649)\n[Yle 2022: kutunousu Merenkurkussa, haun ote](https://yle.fi/a/3-12417557)\n[animalia.bio: salakka – erot särkeen](https://animalia.bio/common-bleak)\n[Lilja ym. 2003 – Äijälänsalmi, koko teksti](https://www.alr-journal.org/articles/alr/pdf/2003/03/alr3034.pdf)\n[Vøllestad & L'Abée-Lund 1987, Environ. Biol. Fish. 18 – särjen kutuvaellus Årungenin sivupuroon (Etelä-Norja), tiivistelmä](https://link.springer.com/doi/10.1007/BF00000361)",
+   "Biologinen kutukynnys Suomessa; Lapin ajoitus; järvikudun merkitys taimenelle ja järviesitys; luonnon merkit. Kesto lisätty 1b:hen 8.12.2026 (n. 21 vrk, heikko); suomalainen koskiaineisto ja järvikudun kesto puuttuvat.",
    "Rutilus rutilus",
    "Rivin ainoa laji. iNaturalistissa särjellä on myös nimi Rutilus lacustris, jonka GBIF yhdistää R. rutilukseen; tunniste ja kuvamäärät ovat R. rutilus -taksonin (aikuinen 147; GBIF 3.12.2026).",
    "'69989",
@@ -1797,16 +1797,16 @@
    null,
    null,
    null,
-   "vesi nousee 6 °C",
+   "vesi nousee 6 °C, kesto 21 vrk",
    null,
-   "Sääntö 1b: '6–7 °C nousevassa vedessä' → 6 °C. E: 2a 'Toukokuun alusta'; lajilista 'touko' → 1.5.–31.5. (pituus 31 vrk). L: 'PUUTTUU lajikohtainen tieto'.",
-   "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
+   "Sääntö 1b: '6–7 °C nousevassa vedessä' → 6 °C. E: 2a 'Toukokuun alusta'; lajilista 'touko' → 1.5.–31.5. (pituus 31 vrk). L: 'PUUTTUU lajikohtainen tieto'. Kesto: 1b 'Kesto: n. 21 vrk' (tutkimusprojekti 8.12.2026) → kesto 21 vrk.",
+   "selvä (8.12.2026)"
   ],
   "12": [
    90.0,
    "Perca fluviatilis – Ahven (kutu ja kutunousu)",
    "Veden lämpötila",
-   "8 °C nousevassa vedessä (väli 6–10 °C)",
+   "8 °C nousevassa vedessä (väli 6–10 °C)\nKesto: n. 9 vrk sekä järvillä että joilla (Saarlampi, Suomi: ahven kuti 16.–24.5.1979, huippu 17.–19.5.; Urho 1996). Joille sama kesto käyttäjän päätöksellä 8.12.2026, koska lajikohtaista jokiaineistoa ei löytynyt (vertailu: Merenkurkussa ahventen, haukien ja särkien kutunousu puroihin jatkuu yhteensä 2–3 viikkoa, Yle 2022, haun ote). Varmuus heikko: yksi lampi ja yksi vuosi. Sää: normaalisti ahvenen kutu kestää pitkään, mutta lämpöaalto sai kalat kutemaan lähes yhtä aikaa (Vaasa, Yle 2024); Genevenjärvessä huono sää (pintavesi 10 °C) levitti kutukauden yli kuukauden (keskieurooppalainen).",
    "Pohjanlahden mallissa kutu ajoittuu nopeimman kevätlämpenemisen kohtaan välillä 6–10 °C. Keskieurooppalaiset lähteet: yli 10 °C. 8 °C on oma johdos välin keskeltä.",
    "Toukokuu–kesäkuun alku. Suomalainen lampi (Hildenlampi): koiraat kutupaikoilla toukokuun lopusta kesäkuun puoliväliin, naaraat kesäkuun alussa. Keski-Suomen koskissa syöttikalanousu (särki ensin, sitten ahven ja salakka) alkaa toukokuun alussa veden ollessa 6–7 °C.",
    "Puuttuu.",
@@ -1821,8 +1821,8 @@
    "Kohtalainen",
    "Kohtalainen",
    "Kohtalainen",
-   "[Karås 1996, Ann. Zool. Fennici 33 – Pohjanlahti](https://www.sekj.org/PDF/anzf33/anzf33-371p.pdf)\n[FAO: Perca fluviatilis -synopsis](https://www.fao.org/4/ap921e/ap921e.pdf)\n[Probst ym. 2008, Bodenjärvi – keskieurooppalainen](https://epic2-clone.awi.de/id/eprint/19428/1/Pro2008c.pdf)\n[Genevenjärvi 1984–1993 – keskieurooppalainen](https://link.springer.com/article/10.1007/BF00024482)\n[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[Yle 2024: lämpöaalto ja ahvenen kutu Vaasassa](https://yle.fi/a/74-20090752)",
-   "Ajoitus Lapissa ja Finnmarkissa; mädin merkitys taimenelle; koukkokoko; luonnon merkit. Järviesitys puuttuu (rivin vesityyppi Molemmat; lopputarkistus 2.12.2026).",
+   "[Karås 1996, Ann. Zool. Fennici 33 – Pohjanlahti](https://www.sekj.org/PDF/anzf33/anzf33-371p.pdf)\n[FAO: Perca fluviatilis -synopsis](https://www.fao.org/4/ap921e/ap921e.pdf)\n[Probst ym. 2008, Bodenjärvi – keskieurooppalainen](https://epic2-clone.awi.de/id/eprint/19428/1/Pro2008c.pdf)\n[Genevenjärvi 1984–1993 – keskieurooppalainen](https://link.springer.com/article/10.1007/BF00024482)\n[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[Yle 2024: lämpöaalto ja ahvenen kutu Vaasassa](https://yle.fi/a/74-20090752)\n[Urho 1996, Ann. Zool. Fennici 33 – ahvenen kutu Saarlammessa (Suomi)](https://www.annzool.net/PDF/anzf33/anzf33-329p.pdf)\n[Yle 2022: kutunousu Merenkurkussa, haun ote](https://yle.fi/a/3-12417557)",
+   "Ajoitus Lapissa ja Finnmarkissa; mädin merkitys taimenelle; koukkokoko; luonnon merkit. Järviesitys puuttuu (rivin vesityyppi Molemmat; lopputarkistus 2.12.2026). Kesto lisätty 1b:hen 8.12.2026 (n. 9 vrk, heikko); jokikohteille sama 9 vrk käyttäjän päätöksellä 8.12.2026, jokien lajikohtainen kesto puuttuu.",
    "Perca fluviatilis",
    "Rivin ainoa laji.",
    "'109062",
@@ -1837,16 +1837,16 @@
    null,
    null,
    null,
-   "vesi nousee 8 °C",
+   "vesi nousee 8 °C, kesto 9 vrk",
    null,
-   "Sääntö 1b: '8 °C nousevassa vedessä'. E: 2a 'Toukokuu–kesäkuun alku' → 1.5.–10.6. (pituus 41 vrk). L ja F: 'Puuttuu'.",
-   "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
+   "Sääntö 1b: '8 °C nousevassa vedessä'. E: 2a 'Toukokuu–kesäkuun alku' → 1.5.–10.6. (pituus 41 vrk). L ja F: 'Puuttuu'. Kesto: 1b 'Kesto: n. 9 vrk sekä järvillä että joilla' (tutkimusprojekti 8.12.2026) → kesto 9 vrk.",
+   "selvä (8.12.2026)"
   ],
   "13": [
    91.0,
    "Alburnus alburnus – Salakka (kutuvaellus)",
    "Veden lämpötila",
-   "10–12 °C nousevassa vedessä (Keski-Suomen koskien salakkanousu; kalastuslähde). Biologista kynnystä ei löytynyt.",
+   "10–12 °C nousevassa vedessä (Keski-Suomen koskien salakkanousu; kalastuslähde). Biologista kynnystä ei löytynyt.\nKesto: PUUTTUU (salakan kutunousun kestoa yhdellä paikalla ei löytynyt; väliaikainen kesto jää voimaan). Salakka nousi kutemaan useassa erässä (Římovin tekojärven sivujoki, Tšekki; Hladík & Kubečka 2003, tiivistelmä, keskieurooppalainen), joten kutukausi on luultavasti pidempi kuin kerran kutevilla särjellä ja ahvenella (oma johdos). Keski-Suomessa salakat tulevat koskiin 10–12 °C:ssa, ja streamerikalastus on parhaimmillaan kesäkuun puoliväliin (kalastuslähde).",
    "Keski-Suomessa salakat tulevat koskiin suurin joukoin vasta n. 10–12 °C:ssa särjen, muiden särkikalojen ja ahvenen jälkeen, ja se on kevään syöttikalanousun huippu. Itämeren alueella kutu huhti–heinäkuussa, joskus elokuussa (HELCOM).",
    "Touko–kesäkuu: syöttikalanousun viimeinen vaihe; streamerikalastus parhaimmillaan kesäkuun puoliväliin (Keski-Suomi). Kutu huhti–heinäkuussa, joskus elokuussa (Itämeren alue, HELCOM).",
    "Ei lajilistassa (vain E-Suomi).",
@@ -1861,8 +1861,8 @@
    "Heikko",
    "Heikko",
    "Kohtalainen",
-   "[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[HELCOM Red List: Alburnus alburnus (Itämeri)](https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Alburnus-alburnus.pdf)\n[animalia.bio: salakka](https://animalia.bio/common-bleak)\n[laji.fi: salakka, haun ote](https://laji.fi/en/taxon/MX.53159)",
-   "Biologinen kutukynnys; kutuajankohta Suomen järvissä ja joissa; järviesitys; koukkokoko; luonnon merkit.",
+   "[Superflies 2021: syöttikalanousu Keski-Suomessa](https://www.superflies.com/?p=19736)\n[HELCOM Red List: Alburnus alburnus (Itämeri)](https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Red-List-Alburnus-alburnus.pdf)\n[animalia.bio: salakka](https://animalia.bio/common-bleak)\n[laji.fi: salakka, haun ote](https://laji.fi/en/taxon/MX.53159)\n[Hladík & Kubečka 2003, Hydrobiologia – Římovin tekojärven sivujoki (Tšekki), keskieurooppalainen, tiivistelmä](https://link.springer.com/content/pdf/10.1023%2FB%3AHYDR.0000008525.46939.42.pdf)",
+   "Biologinen kutukynnys; kutuajankohta Suomen järvissä ja joissa; järviesitys; koukkokoko; luonnon merkit. Kesto tarkistettu 8.12.2026: lähdettä ei löytynyt (PUUTTUU), väliaikainen kesto jää voimaan.",
    "Alburnus alburnus",
    "Rivin ainoa laji.",
    "'93611",
@@ -1879,8 +1879,8 @@
    null,
    "vesi nousee 10 °C",
    null,
-   "Sääntö 1b: '10–12 °C nousevassa vedessä' → 10 °C. E: 2a 'Touko–kesäkuu ... streamerikalastus parhaimmillaan kesäkuun puoliväliin' → 1.5.–15.6. (pituus 46 vrk; lajilista 'kesä').",
-   "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
+   "Sääntö 1b: '10–12 °C nousevassa vedessä' → 10 °C. E: 2a 'Touko–kesäkuu ... streamerikalastus parhaimmillaan kesäkuun puoliväliin' → 1.5.–15.6. (pituus 46 vrk; lajilista 'kesä'). Kesto: 1b 'Kesto: PUUTTUU' (tutkimusprojekti 8.12.2026) → kalenteri-ikkunan pituus 46 vrk, merkitään arvioksi.",
+   "selvä: kesto kalenteri-ikkunan pituus (46 vrk, arvio); lähdettä ei löytynyt (8.12.2026)"
   ],
   "14": [
    92.0,
@@ -2006,7 +2006,7 @@
    95.0,
    "Salvelinus alpinus (nuoret) – Rautu (nuoret)",
    "Jäidenlähtö",
-   "Viive 0 vrk (ikkuna alkaa jäidenlähdöstä); kesto PUUTTUU.",
+   "Viive 0 vrk (ikkuna alkaa jäidenlähdöstä).\nKesto: n. 21 vrk (oma johdos; käyttäjän päätös 8.12.2026, koska lähteistä ei löytynyt lukuarvoa; tarkennetaan havaintolokista). Varmuus heikko. Takvatnissa ja Fjellfrøsvatnissa (Pohjois-Norja, 69° N) raudut olivat koko talven (joulu–toukokuu) rantavyöhykkeessä, mutta kesäkuun jäidenlähdössä kaikki raudut siirtyivät hetkeksi syvänteisiin; kesällä niitä oli kaikissa vyöhykkeissä (J. Fish Biol. 2003, haun ote). Jäidenlähdön jälkeinen rantaikkuna voi siis olla hyvin lyhyt tai puuttua.\nLisätarkistus 8.12.2026: Fjellfrøsvatnissa rantakutuisen raudun koko populaatio oli keväällä pohjaprofiilin mukaisesti sekä rantavyöhykkeessä että syvänteessä, mutta kesällä ja syksyllä nuoret olivat pääosin syvänteessä, esiaikuiset ulapalla ja aikuiset rannalla (Amundsen ym. 2008, tiivistelmä; näytteenoton ajankohtaa jäidenlähtöön nähden ei tiivistelmässä). Taimenen kanssa elävät nuoret raudut ovat yleensä syvemmällä kuin nuoret taimenet; ilman taimenta nuoret raudut käyttävät usein rantavyöhykettä (Ichthyol. Res. 2024, tiivistelmä). Kalastajien kokemus raudun rantakalastuksesta jäidenlähdön jälkeen koskee todennäköisesti aikuisia rautuja, jotka ovat rannalla, eikä nuoria rautuja taimenen saaliina (oma johdos). Johtopäätös: nuoret raudut ovat taimenen saatavilla rannoilla jään alla ja luultavasti vielä keväällä jäidenlähdön jälkeen, kunnes ne siirtyvät kesäksi syvänteeseen; ikkunan pituutta päivinä ei löytynyt.",
    "Takvatnissa (Pohjois-Norja) isot taimenet söivät talvella pääosin nuoria rautuja rantavyöhykkeessä, mutta kesällä harvoin, koska pienet raudut olivat silloin syvänteissä. Avovesikaudella saalistus on siis todennäköisintä heti jäidenlähdön jälkeen, ennen kuin raudut siirtyvät syvemmälle (oma johdos; oletus 2.12.2026).",
    "Ei lajilistassa (vain Lappi, Finnmark).",
    "PUUTTUU. Stuorra Ravdojärvessä (Ylä-Lappi) istutetun raudun nuoria ikäryhmiä puuttui, ja todennäköisenä syynä pidettiin taimenen ja mateen saalistusta.",
@@ -2021,8 +2021,8 @@
    "Heikko",
    "Heikko",
    "Kohtalainen",
-   "[Amundsen & Knudsen 2009, Aquat. Ecol. – Takvatn (Pohjois-Norja), haun ote](https://www.vliz.be/imisdocs/publications/350650.pdf)\n[Amundsen & Knudsen 2009 – tiivistelmä (marineinfo)](https://marineinfo.org/id/publication/141907)\n[Næsje ym., NINA Oppdragsmelding 153 – Femund (Norja), haun ote](https://nina.no/archive/nina/PppBasePdf/oppdragsmelding/153.pdf)\n[Jyväskylän yliopisto: tunturirautu Stuorra Ravdojärvessä (Ylä-Lappi), tiivistelmä](https://thesis.jyu.fi/Record/jyx.123456789_73796/Details)\n[J. Fish Biol. 1992: taimenen ja nieriän kalaravinto Norjan järvissä, tiivistelmä](https://openpolar.no/Record/crwiley:10.1111%2Fj.1095-8649.1992.tb03172.x)",
-   "Ajoitus kaikilla alueilla; saalistuksen kesto jäidenlähdön jälkeen; raudun syyskutu rannoilla ja sen merkitys; perhot ja esitys; tunnistus; luonnon merkit. Lisätty 2.12.2026 käyttäjän päätöksellä; laukaisija (jäidenlähtö) on oletus.",
+   "[Amundsen & Knudsen 2009, Aquat. Ecol. – Takvatn (Pohjois-Norja), haun ote](https://www.vliz.be/imisdocs/publications/350650.pdf)\n[Amundsen & Knudsen 2009 – tiivistelmä (marineinfo)](https://marineinfo.org/id/publication/141907)\n[Næsje ym., NINA Oppdragsmelding 153 – Femund (Norja), haun ote](https://nina.no/archive/nina/PppBasePdf/oppdragsmelding/153.pdf)\n[Jyväskylän yliopisto: tunturirautu Stuorra Ravdojärvessä (Ylä-Lappi), tiivistelmä](https://thesis.jyu.fi/Record/jyx.123456789_73796/Details)\n[J. Fish Biol. 1992: taimenen ja nieriän kalaravinto Norjan järvissä, tiivistelmä](https://openpolar.no/Record/crwiley:10.1111%2Fj.1095-8649.1992.tb03172.x)\n[J. Fish Biol. 62 (2003): raudut talvella ja jäidenlähdössä, Takvatn ja Fjellfrøsvatn (Pohjois-Norja), haun ote](https://openpolar.no/Record/crwiley:10.1046%2Fj.1095-8649.2003.00101.x)\n[Amundsen, Knudsen & Klemetsen 2008, Environ. Biol. Fish. 83 – Fjellfrøsvatn (Pohjois-Norja), raudun elinympäristöt vuodenajoittain, tiivistelmä](https://link.springer.com/doi/10.1007/s10641-007-9262-1)\n[Ichthyol. Res. 2024: nuorten rautujen ja taimenten elinympäristöjen erottuminen (Norja), tiivistelmä](https://link.springer.com/10.1007/s10228-024-00974-0)",
+   "Ajoitus kaikilla alueilla; saalistuksen kesto jäidenlähdön jälkeen; raudun syyskutu rannoilla ja sen merkitys; perhot ja esitys; tunnistus; luonnon merkit. Lisätty 2.12.2026 käyttäjän päätöksellä; laukaisija (jäidenlähtö) on oletus. Kesto tarkistettu 8.12.2026: lähteistä ei lukuarvoa. Uusi lähde (J. Fish Biol. 2003) kyseenalaistaa jäidenlähtölaukaisijan: raudut siirtyivät jäidenlähdössä syvänteisiin. Lisätarkistus 8.12.2026 (Fjellfrøsvatn 2008): keväällä nuoria rautuja myös rannoilla, kesällä syvänteessä. Kesto 21 vrk lisätty 8.12.2026 omana johdoksena käyttäjän päätöksellä; lähteellinen kesto puuttuu edelleen.",
    "Salvelinus alpinus",
    "Rivin ainoa laji.",
    "'111974",
@@ -2037,10 +2037,10 @@
    null,
    null,
    null,
-   "jäidenlähtö + 0 vrk",
+   "jäidenlähtö + 0 vrk, kesto 21 vrk",
    null,
-   "Sääntö 1b: 'Viive 0 vrk (ikkuna alkaa jäidenlähdöstä); kesto PUUTTUU' → alku lasketaan, loppu puuttuu. L ja F: 'PUUTTUU'.",
-   "selvä"
+   "Sääntö 1b: 'Viive 0 vrk (ikkuna alkaa jäidenlähdöstä); kesto PUUTTUU' → alku lasketaan, loppu puuttuu. L ja F: 'PUUTTUU'. Kesto: 1b 'Kesto: n. 21 vrk (oma johdos; käyttäjän päätös 8.12.2026)' → kesto 21 vrk.",
+   "selvä (8.12.2026)"
   ],
   "18": [
    101.0,
@@ -3606,7 +3606,7 @@
    51.0,
    "Chironomidae – Kevään surviaiset (jäidenlähdön jälkeen; heimo: surviaissääsket)",
    "Jäidenlähtö",
-   "Järvet: + n. 0–10 vrk jäidenlähdöstä (oma johdos lähteistä). Joet: termisen kevään alku (vrk-keskilämpötila pysyvästi > 0 °C) + viive (päätös 1.12.2026); viive puuttuu ja selviää havaintolokista. Absoluuttista kynnystä ei löytynyt. Vertailuun: Norrbottenin matalassa järvessä vesi oli kuoriutumisen alkaessa 15–20 °C.",
+   "Järvet: + n. 0–10 vrk jäidenlähdöstä (oma johdos lähteistä). Joet: termisen kevään alku (vrk-keskilämpötila pysyvästi > 0 °C) + viive (päätös 1.12.2026); viive puuttuu ja selviää havaintolokista. Absoluuttista kynnystä ei löytynyt. Vertailuun: Norrbottenin matalassa järvessä vesi oli kuoriutumisen alkaessa 15–20 °C.\nKesto: PUUTTUU (lukuarvoa ei löytynyt; väliaikaiset kestot jäävät voimaan). Veittijärvellä (Norrbotten, 66° N, matala järvi) kuoriutuminen alkoi v. 1976 heti 18.5. jälkeen, huippu oli 30.5. ja puolet oli kuoriutunut 9.6. (Danell & Sjöberg 1977); alusta mediaaniin kului n. 3 viikkoa, joten koko jakso kesti yli 3 viikkoa (oma johdos; loppupäivää ei ole tekstissä). Ruotsin boreaalisilla järvillä kuoriutuminen oli epäsäännöllistä ilman selvää huippua, ja ajoitus vaihteli järvien välillä lämpötilasta riippumatta (Dessborn ym. 2009, tiivistelmä).",
    "Pohjois-Ruotsin matalassa (0,3–0,5 m) tummavetisessä järvessä kuoriutuminen alkoi n. 10 vrk jäidenlähdöstä ja keskittyi lyhyeen jaksoon (Danell & Sjöberg). Norjassa surviaissääsket nostavat taimenen erityisesti heti jäidenlähdön jälkeen (Villmarksliv). P-Amerikassa osa lajeista alkoi kuoriutua jo ennen kuin jää oli kokonaan lähtenyt ja osa 2 vrk sen jälkeen (Findley Lake). Viive riippuu järven lämpenemisestä: matala tumma järvi lämpenee nopeasti (Danell & Sjöberg), syvä hitaammin (oma johdos). Boreaalisilla järvillä kuoriutuminen oli kuitenkin epäsäännöllistä, eikä järvien välinen vaihtelu seurannut ilman lämpöä (Ruotsi), joten ennuste on karkea. Jokikohteilla laukaisija on termisen kevään alku kuten hankikorrilla (päätös 1.12.2026), koska järven jäidenlähtö ei kuvaa jokia, jotka voivat olla osin sulana koko talven.",
    "PUUTTUU suomalainen päivämääräaineisto. Suomen järvissä aikaiset kylmänkestävät lajit kuoriutuvat ensin ja niiden jälkeen loppukevään–alkukesän lajit (Raunio ym. 2010). Trysil (Norja, 61° N): ensimmäiset surviaissääsket toukokuussa. Lajilista: huhti–touko.",
    "PUUTTUU suomalainen. Veittijärvi, Norrbotten (Pohjois-Ruotsi, 66° N, matala järvi, 1975–76): alku n. 10 vrk jäidenlähdöstä, pääosa touko–kesäkuun vaihteessa; puolet oli kuoriutunut 1.6.1975 ja 9.6.1976. Lajilista: pohjoisessa kesä.",
@@ -3622,7 +3622,7 @@
    "Heikko",
    "Kohtalainen",
    "[Danell & Sjöberg: Veittijärvi, Norrbotten (Pohjois-Ruotsi, 66° N)](https://wildfowl.wwt.org.uk/index.php/wildfowl/article/viewFile/556/556)\n[Villmarksliv: tørrflue ja fjærmygg etter isløsning (Norja) – haun ote](https://www.klikk.no/friluftsliv/fiske/orretskole-slik-fisker-du-med-torrflue-1/6936871)\n[Villmarksliv: Det napper i bakevja (Norja) – haun ote](https://www.klikk.no/friluftsliv/alt_om_fiske/det-napper-i-bakevja-6849080)\n[Villmarksliv: Ørretens matfat (Norja) – haun ote](https://www.klikk.no/friluftsliv/orretens-matfat-6798498)\n[Raunio ym. 2010: kevään surviaissääsket boreaalisissa järvissä (Suomi) – tiivistelmä](https://www.schweizerbart.de//papers/fal/detail/176/74819/Assessing_lake_trophic_status_using_spring_emergin?l=EN)\n[Hydrobiologia 2009: sorsat ja surviaissääsket boreaalisilla järvillä (Ruotsi) – tiivistelmä](https://research.slu.se/en/publications/hatching-in-dabbling-ducks-and-emergence-in-chironomids-a-case-of/)\n[Findley Lake 1972–75 (P-Amerikka) – tiivistelmä](https://link.springer.com/article/10.1007/BF00014135)\n[Mousavi & Amundsen 2012: Fjellfrøsvatn (Pohjois-Norja, 69° N)](https://munin.uit.no/bitstream/10037/4893/1/article.pdf)\n[Qvenild & Rognerud 2017: Hardangervidda, taimenen ravinto (Norja)](https://ntnu.no/ojs/index.php/fauna_norvegica/article/download/2194/2150/9993)\n[Trysil (Norja): hätsikalenteri](https://trysil.com/en/Actors/Destinasjon-Trysil/Fiske---insektliv)\n[Vangsvatnet: taimenen ravinto (Norja) – tiivistelmä](https://link.springer.com/doi/10.1007/BF00002633)\n[FHI: fjærmygg (Norja) – haun ote](https://fhi.no/sk/skadedyrhandboka/fluer-og-mygg/fjarmygg)\n[Guideline: Rusty Brown Flexi Buzzer (Pohjoismaat) – haun ote](https://www.guidelineflyfish.com/en/rusty-brown-flexi-buzzer-14)\n[Sportfishtackle: Fjädermyggpuppa #16 (Ruotsi) – haun ote](https://www.sportfishtackle.com/en/artiklar/fj-dermyggpuppa-size-16.html)\n[Guideline: Runes Midge Emerger #18 (Norja) – haun ote](https://www.guidelineflyfish.com/no/runes-midge-emerger-18)\n[Fly Tying Company: Black Buzzer (Britannia) – haun ote](https://flytyingcompany.co.uk/black-buzzer-fly-pattern-materials-tying-steps-fishing-tips)\n[Fly Fisherman: surviaissääsken kotelo joessa (P-Amerikka) – haun ote](https://www.flyfisherman.com/editorial/primer-stream-entomology-ii/488933)\n[Fly Fisherman: South Platte (P-Amerikka) – haun ote](https://www.flyfisherman.com/editorial/fishing-between-flakes/468930)\n[laji.fi: surviaissääsket](https://laji.fi/en/taxon/MX.253681/images)",
-   "Suomalainen kuoriutumisaineisto ja viive syvillä järvillä (ainoa viivetieto matalasta järvestä, Pohjois-Ruotsi); jokikohteiden viive termisestä keväästä (laukaisija päätetty 1.12.2026); lajikoostumus ja koot; Finnmarkin ajoitus; kevään vuorokausirytmi; pohjoismaiset perhot ja koot; joen esitys pohjoismaisista lähteistä; luonnon merkit. Suomenkielinen heimonimi lisätty lajilistaan 1.12.2026.",
+   "Suomalainen kuoriutumisaineisto ja viive syvillä järvillä (ainoa viivetieto matalasta järvestä, Pohjois-Ruotsi); jokikohteiden viive termisestä keväästä (laukaisija päätetty 1.12.2026); lajikoostumus ja koot; Finnmarkin ajoitus; kevään vuorokausirytmi; pohjoismaiset perhot ja koot; joen esitys pohjoismaisista lähteistä; luonnon merkit. Suomenkielinen heimonimi lisätty lajilistaan 1.12.2026. Järvien kesto tarkistettu 8.12.2026: lukuarvoa ei löytynyt (PUUTTUU), väliaikaiset kestot jäävät voimaan; Danell & Sjöbergin kuvien 4–5 päivämääriä ei saatu luettua.",
    "Chironomidae (heimo)",
    "Toiminnallinen ryhmä: lähteistä ei löytynyt lajia, joka edustaisi kevään surviaisia, joten edustajana on heimo (oletus 3.12.2026). Kuvat ovat mitä tahansa surviaissääskiä, joten väri ja koko tarkistetaan paikan päällä (lajilista). Heimon kuvat Euroopassa: toukka 6, aikuinen 819, kotelo 0 (koko maailmassa 3) (GBIF 3.12.2026).",
    "'53275",
@@ -3639,8 +3639,8 @@
    null,
    "järvi: jäidenlähtö + 0 vrk | joki: terminen kevät + ? vrk",
    null,
-   "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa). Jokien viive puuttuu → joilla sovellus näyttää puutteen (päätös 8.12.2026).",
-   "selvä: järvien kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
+   "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa). Jokien viive puuttuu → joilla sovellus näyttää puutteen (päätös 8.12.2026). Järvien kesto: 1b 'Kesto: PUUTTUU' (tutkimusprojekti 8.12.2026) → kalenteri-ikkunan pituus, merkitään arvioksi.",
+   "selvä: järvien kesto kalenteri-ikkunan pituus (61 vrk E-Suomi, 29 vrk pohjoinen; arvio); lähdettä ei löytynyt (8.12.2026)"
   ],
   "58": [
    52.0,
@@ -4435,29 +4435,29 @@
    "E-Suomi",
    "Iso järvi",
    0.75,
-   125.0,
+   89.0,
    "Näsijärvi, Päijänne (Sysmä), Vesijärvi (Lahti), Längelmävesi",
-   "LOLO, 16 järvivuotta",
-   2.1,
+   "LOLO, 16 järvivuotta (Open-Meteo, 8.12.2026)",
+   2.5,
    3.0,
-   7.0,
+   5.0,
    "±3 vrk",
    "kohtalainen",
-   null
+   "Neljä järveä kahden sääaseman alueelta, joten testi ei ole täysin riippumaton. d sovitettu uudelleen Open-Meteo-datalla 8.12.2026: FMI-asemadatalla sovitetulla d = 125 (MAE 2,1 vrk) jäidenlähtö oli Open-Meteo-datalla keskimäärin 7 vrk myöhässä (suurin 18 vrk)."
   ],
   "19": [
    "Kaikki alueet",
    "Pieni tai matala järvi",
    1.25,
-   70.0,
+   48.0,
    "Tuusulanjärvi, Kuivajärvi, Kevojärvi",
-   "LOLO, 12 järvivuotta",
-   3.8,
+   "LOLO, 12 järvivuotta (Open-Meteo, 8.12.2026)",
+   4.0,
    5.2,
    10.0,
    "±5 vrk",
    "kohtalainen",
-   null
+   "Toimii myös pohjoisessa: Kevojärvi −6…−2 vrk (LOLO). d sovitettu uudelleen Open-Meteo-datalla 8.12.2026: FMI-asemadatalla sovitetulla d = 70 (MAE 3,8 vrk) E-Suomen pienet järvet olivat Open-Meteo-datalla keskimäärin 5 vrk myöhässä."
   ],
   "20": [
    "Lappi ja Finnmark",
@@ -4471,7 +4471,7 @@
    4.0,
    "±7 vrk",
    "heikko",
-   null
+   "Etelän parametreilla Kilpisjärvi oli 8–10 vrk liian aikaisin. Siirrettävyys muihin tunturijärviin on testaamatta; Finnmarkin järviä ei testattu. Käyttäjä ei syötä havaittua jäidenlähtöä (päätös 3.12.2026). Open-Meteo-tarkistus 8.12.2026: MAE 2,3 vrk, suurin 4 vrk; uudelleensovitus ei parantanut (LOYO), joten parametrit ennallaan."
   ],
   "30": [
    "Järvi",

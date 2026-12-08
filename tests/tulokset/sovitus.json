@@ -1,0 +1,130 @@
+[
+ {
+  "parametririvi": 10,
+  "kohde": "nasijarvi_kyronlahti",
+  "tapa": "LOSO",
+  "n": 741,
+  "testiRmse": 1.65,
+  "testiHarha": 0.44,
+  "nykyparametritRmse": 1.59,
+  "sovitusKaikilla": {
+   "a": 2.26,
+   "b": 0.943,
+   "k": 0.176,
+   "s": 1,
+   "rmse": 1.23
+  }
+ },
+ {
+  "parametririvi": 10,
+  "kohde": "paijanne_paijatsalo",
+  "tapa": "LOSO",
+  "n": 752,
+  "testiRmse": 1.16,
+  "testiHarha": 0.25,
+  "nykyparametritRmse": 1.11,
+  "sovitusKaikilla": {
+   "a": 2.26,
+   "b": 0.943,
+   "k": 0.176,
+   "s": 1,
+   "rmse": 1.23
+  }
+ },
+ {
+  "parametririvi": 10,
+  "kohde": "ala_rieveli",
+  "tapa": "LOSO",
+  "n": 744,
+  "testiRmse": 1.24,
+  "testiHarha": -0.64,
+  "nykyparametritRmse": 1.09,
+  "sovitusKaikilla": {
+   "a": 2.26,
+   "b": 0.943,
+   "k": 0.176,
+   "s": 1,
+   "rmse": 1.23
+  }
+ },
+ {
+  "parametririvi": 13,
+  "kohde": "kilpisjarvi",
+  "tapa": "LOYO",
+  "n": 563,
+  "testiRmse": 1.07,
+  "testiHarha": 0.03,
+  "nykyparametritRmse": 1,
+  "sovitusKaikilla": {
+   "a": 2.67,
+   "b": 0.835,
+   "k": 0.069,
+   "s": -0.3,
+   "rmse": 0.98
+  }
+ },
+ {
+  "parametririvi": 9,
+  "kohde": "tuusulanjarvi",
+  "tapa": "LOSO",
+  "n": 794,
+  "testiRmse": 0.84,
+  "testiHarha": -0.23,
+  "nykyparametritRmse": 0.86,
+  "sovitusKaikilla": {
+   "a": 2.15,
+   "b": 0.893,
+   "k": 0.271,
+   "s": 2.28,
+   "rmse": 0.81
+  }
+ },
+ {
+  "parametririvi": 9,
+  "kohde": "kuivajarvi",
+  "tapa": "LOSO",
+  "n": 675,
+  "testiRmse": 0.86,
+  "testiHarha": 0.18,
+  "nykyparametritRmse": 0.85,
+  "sovitusKaikilla": {
+   "a": 2.15,
+   "b": 0.893,
+   "k": 0.271,
+   "s": 2.28,
+   "rmse": 0.81
+  }
+ },
+ {
+  "parametririvi": 12,
+  "kohde": "kevojarvi",
+  "tapa": "LOYO",
+  "n": 567,
+  "testiRmse": 0.75,
+  "testiHarha": 0.06,
+  "nykyparametritRmse": 0.74,
+  "sovitusKaikilla": {
+   "a": 2.02,
+   "b": 0.766,
+   "k": 0.11,
+   "s": 2.89,
+   "rmse": 0.68
+  }
+ },
+ {
+  "parametririvi": 14,
+  "kohde": "oulankajoki",
+  "tapa": "LOYO",
+  "n": 560,
+  "testiRmse": 0.7,
+  "testiHarha": 0.02,
+  "nykyparametritRmse": 0.66,
+  "sovitusKaikilla": {
+   "a": 2.19,
+   "b": 0.822,
+   "k": 0.113,
+   "s": 3.43,
+   "rmse": 0.61
+  }
+ }
+]
