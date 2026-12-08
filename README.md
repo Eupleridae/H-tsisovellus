@@ -64,4 +64,4 @@ Testiaineisto (`tests/fixtures/testiaineisto.json`) haetaan selaimessa sivulla `
 
 - Vesimalli: testivirhe Open-Meteo-datalla 0,7–1,7 °C, samaa luokkaa kuin FMI-sovituksessa. Uudelleensovitus tai a-korjaus ei parantanut, joten parametreja ei muutettu.
 - Jäidenlähtö: FMI-datalla sovitetulla d:llä jäidenlähtö oli Open-Meteo-datalla E-Suomen isoilla järvillä keskimäärin 7 vrk ja pienillä 4–5 vrk myöhässä. d sovitettiin uudelleen (iso E-Suomi 125 → 89, pieni 70 → 48); testivirhe (LOLO) 2,5 ja 4,0 vrk. Pohjoisen iso järvi ennallaan.
-- Siikakoski 1983 ajettiin alustavasti Siikakosken omalla keskimääräisellä vuodella, koska Jyväskylän haku epäonnistui (pyyntöraja).
+- Siikakoski 1983 (Jyväskylän keskimääräinen vuosi, 9.12.2026): riippumattomilla lajeilla ennustettu alku 5–9 vrk ennen ensimmäistä saalisjaksoa (Halesus 44 vrk laajan kalenteri-ikkunan vuoksi), loppu osui havaittuun jaksoon (0–2 vrk). Baetiksen ja Brachycentruksen ikkunat on muunnettu samasta aineistosta, joten niiden vertailu ei ole riippumaton.

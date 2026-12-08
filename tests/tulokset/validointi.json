@@ -3,15 +3,17 @@
   "haettu": "2026-12-08T21:41:35.619Z",
   "ilmaLahde": "Open-Meteo Historical Weather API (archive-api.open-meteo.com), daily temperature_2m_mean, timezone Europe/Helsinki",
   "vesiLahde": "SYKE hydrologiarajapinta 1.1, LampoPintavesi",
-  "selain": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/30.0 Chrome/143.0.0.0 Mobile Safari/537.36"
+  "selain": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/30.0 Chrome/143.0.0.0 Mobile Safari/537.36",
+  "taydennetty": [
+   {
+    "haettu": "2026-12-08T22:02:12.990Z",
+    "kohteet": [
+     "ilma:jyvaskyla"
+    ]
+   }
+  ]
  },
- "aineistonVirheet": [
-  {
-   "kohde": "jyvaskyla",
-   "lahde": "open-meteo",
-   "virhe": "TypeError: Failed to fetch"
-  }
- ],
+ "aineistonVirheet": [],
  "tarkistus": [
   {
    "kohde": "nasijarvi_kyronlahti",
@@ -202,7 +204,12 @@
   },
   {
    "kohde": "jyvaskyla",
-   "ilma": "puuttuu"
+   "ilmaVrk": 11080,
+   "ilmaPuuttuu": 0,
+   "jakso": "1990-09-01–2020-12-31",
+   "gridLat": 62.249557,
+   "gridLon": 25.714287,
+   "korkeus": 103
   }
  ],
  "vesi": [

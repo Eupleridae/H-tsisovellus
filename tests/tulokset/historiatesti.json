@@ -1,21 +1,21 @@
 {
  "kohde": "Siikakoski (Konneveden lasku)",
- "viitepaikka": "Siikakoski (Konneveden lasku) (alustava: Jyväskylän sarja puuttuu)",
+ "viitepaikka": "Jyväskylä",
  "tapahtumat": {
   "jaidenlahto1983": "1983-04-30",
   "jaidenlahtoKeskim": {
-   "pv": 126,
+   "pv": 123,
    "vuosia": 30
   },
   "lamposumma1983_30_6": 757,
-  "lamposummaKeskim_30_6": 684
+  "lamposummaKeskim_30_6": 717
  },
  "rivit": [
   {
    "laji": "L8 Baetis rhodani, B. vernus, B. subalpinus (ikkuna 1)",
    "saanto": "lämpösumma",
    "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"07-10\"}",
-   "ennuste": "1983-05-26 – 1983-07-06",
+   "ennuste": "1983-05-28 – 1983-07-08",
    "havaittu": "1983-05-24…1983-06-06 – 1983-07-06…1983-07-22",
    "alkuPoikkeama": 0,
    "alkuSensuroitu": true,
@@ -28,11 +28,11 @@
    "laji": "L8 Baetis rhodani, B. vernus, B. subalpinus (ikkuna 2)",
    "saanto": "lämpösumma",
    "kalenteri": "{\"alku\":\"07-21\",\"loppu\":\"08-31\"}",
-   "ennuste": "1983-07-16 – 1983-08-28",
+   "ennuste": "1983-07-18 – 1983-08-31",
    "havaittu": "1983-07-22…1983-08-18 – 1983-09-14…1983-09-28",
-   "alkuPoikkeama": -6,
+   "alkuPoikkeama": -4,
    "alkuSensuroitu": false,
-   "loppuPoikkeama": -17,
+   "loppuPoikkeama": -14,
    "loppuSensuroitu": true,
    "riippumaton": false,
    "merkinnat": ""
@@ -41,11 +41,11 @@
    "laji": "L45 Brachycentrus subnubilus",
    "saanto": "lämpösumma",
    "kalenteri": "{\"alku\":\"05-01\",\"loppu\":\"07-10\"}",
-   "ennuste": "1983-05-01 – 1983-07-06",
+   "ennuste": "1983-05-03 – 1983-07-08",
    "havaittu": "1983-05-24…1983-06-06 – 1983-07-22…1983-08-18",
-   "alkuPoikkeama": -23,
+   "alkuPoikkeama": -21,
    "alkuSensuroitu": true,
-   "loppuPoikkeama": -16,
+   "loppuPoikkeama": -14,
    "loppuSensuroitu": false,
    "riippumaton": false,
    "merkinnat": ""
@@ -54,11 +54,11 @@
    "laji": "L35 Hydropsyche spp.",
    "saanto": "lämpösumma",
    "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"08-31\"}",
-   "ennuste": "1983-05-26 – 1983-08-28",
+   "ennuste": "1983-05-28 – 1983-08-31",
    "havaittu": "1983-06-06…1983-06-22 – 1983-08-18…1983-08-30",
-   "alkuPoikkeama": -11,
+   "alkuPoikkeama": -9,
    "alkuSensuroitu": false,
-   "loppuPoikkeama": 0,
+   "loppuPoikkeama": 1,
    "loppuSensuroitu": false,
    "riippumaton": true,
    "merkinnat": ""
@@ -67,9 +67,9 @@
    "laji": "L37 Neureclipsis bimaculata / Polycentropus",
    "saanto": "lämpösumma",
    "kalenteri": "{\"alku\":\"06-01\",\"loppu\":\"09-30\"}",
-   "ennuste": "1983-05-26 – 1983-09-22",
+   "ennuste": "1983-05-28 – 1983-09-28",
    "havaittu": "1983-06-06…1983-06-22 – 1983-09-14…1983-09-28",
-   "alkuPoikkeama": -11,
+   "alkuPoikkeama": -9,
    "alkuSensuroitu": false,
    "loppuPoikkeama": 0,
    "loppuSensuroitu": true,
