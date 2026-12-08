@@ -364,7 +364,7 @@ export function lajinIkkunat(laji, kohde, nyt, ka, par, oletukset = OLETUKSET) {
     const pituusTaiKesto = (alku) => {
       if (saanto.kesto != null) return alku + saanto.kesto;
       if (kalPituus != null) {
-        tulos.merkinnat.push('kesto kalenteri-ikkunasta');
+        tulos.merkinnat.push('kesto arvio: kalenteri-ikkunan pituus');
         return alku + kalPituus;
       }
       tulos.merkinnat.push('kesto puuttuu');

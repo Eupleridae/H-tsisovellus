@@ -1,7 +1,7 @@
 {
  "meta": {
   "lahde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
-  "revisio": 101,
+  "revisio": 102,
   "luettu": "2026-12-08"
  },
  "lajit": [
@@ -777,7 +777,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '6–7 °C nousevassa vedessä' → 6 °C. E: 2a 'Toukokuun alusta'; lajilista 'touko' → 1.5.–31.5. (pituus 31 vrk). L: 'PUUTTUU lajikohtainen tieto'.",
-    "tila": "tarkistettava: K5"
+    "tila": "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Keski-Suomen koskissa kevään syöttikalanousu alkaa toukokuun alussa, kun vesi on n. 6–7 °C, ja särki nousee ensimmäisenä. Äijälänsalmessa (Jyväskylä) kalojen nousu korreloi veden lämpötilan kanssa vuorokauden viiveellä, ja nopeammin lämpenevä järvi veti kaloja puoleensa (Lilja ym. 2003). Virossa särjen kutuaika ei aikaistunut 1951–90, vaikka kutu alkoi n. 3 °C lämpimämmässä vedessä kuin ennen, joten lämpötila ei yksin selitä ajoitusta (Nõges & Järvet).",
@@ -858,7 +858,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '8 °C nousevassa vedessä'. E: 2a 'Toukokuu–kesäkuun alku' → 1.5.–10.6. (pituus 41 vrk). L ja F: 'Puuttuu'.",
-    "tila": "tarkistettava: K5"
+    "tila": "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Pohjanlahden mallissa kutu ajoittuu nopeimman kevätlämpenemisen kohtaan välillä 6–10 °C. Keskieurooppalaiset lähteet: yli 10 °C. 8 °C on oma johdos välin keskeltä.",
@@ -931,7 +931,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '10–12 °C nousevassa vedessä' → 10 °C. E: 2a 'Touko–kesäkuu ... streamerikalastus parhaimmillaan kesäkuun puoliväliin' → 1.5.–15.6. (pituus 46 vrk; lajilista 'kesä').",
-    "tila": "tarkistettava: K5"
+    "tila": "selvä: kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Keski-Suomessa salakat tulevat koskiin suurin joukoin vasta n. 10–12 °C:ssa särjen, muiden särkikalojen ja ahvenen jälkeen, ja se on kevään syöttikalanousun huippu. Itämeren alueella kutu huhti–heinäkuussa, joskus elokuussa (HELCOM).",
@@ -4400,7 +4400,7 @@
    ],
    "muunnos": {
     "jalki": "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa). Jokien viive puuttuu → joilla sovellus näyttää puutteen (päätös 8.12.2026).",
-    "tila": "tarkistettava: K5"
+    "tila": "selvä: järvien kesto väliaikaisesti kalenteri-ikkunan pituus, oma kesto selvitetään tutkimusprojektissa (K5, päätös 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Pohjois-Ruotsin matalassa (0,3–0,5 m) tummavetisessä järvessä kuoriutuminen alkoi n. 10 vrk jäidenlähdöstä ja keskittyi lyhyeen jaksoon (Danell & Sjöberg). Norjassa surviaissääsket nostavat taimenen erityisesti heti jäidenlähdön jälkeen (Villmarksliv). P-Amerikassa osa lajeista alkoi kuoriutua jo ennen kuin jää oli kokonaan lähtenyt ja osa 2 vrk sen jälkeen (Findley Lake). Viive riippuu järven lämpenemisestä: matala tumma järvi lämpenee nopeasti (Danell & Sjöberg), syvä hitaammin (oma johdos). Boreaalisilla järvillä kuoriutuminen oli kuitenkin epäsäännöllistä, eikä järvien välinen vaihtelu seurannut ilman lämpöä (Ruotsi), joten ennuste on karkea. Jokikohteilla laukaisija on termisen kevään alku kuten hankikorrilla (päätös 1.12.2026), koska järven jäidenlähtö ei kuvaa jokia, jotka voivat olla osin sulana koko talven.",

@@ -150,7 +150,7 @@ test('lajin ikkunat säännöittäin', () => {
 
   const jlKal = yksi(laji(S('jaidenlahto', { viive: 0 })));
   assert.equal(jlKal.loppu - jlKal.alku, 29);
-  assert.ok(jlKal.merkinnat.includes('kesto kalenteri-ikkunasta'));
+  assert.ok(jlKal.merkinnat.includes('kesto arvio: kalenteri-ikkunan pituus'));
 
   const vesi = yksi(laji(S('vesiNousee', { kynnys: 8 })));
   assert.ok(nyt.vesi[doy(vesi.alku)] > 6 && nyt.vesi[doy(vesi.alku)] < 10);

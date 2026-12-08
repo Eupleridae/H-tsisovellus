@@ -36,8 +36,8 @@ test('generoitu lajidata: määrät ja rakenne', () => {
   assert.equal(lajit.filter((l) => l.ikkunat.length === 2).length, 4);
   assert.deepEqual(lajit.filter((l) => l.harkinta).map((l) => l.id), []); // Apatania mukaan 8.12.2026
   assert.ok(lajit.find((l) => l.id === 'L48'));
-  // Muunnoksen tila: vain K5 avoinna (8.12.2026)
-  assert.deepEqual([...new Set(lajit.map((l) => l.muunnos.tila).filter((t) => t.startsWith('tarkistettava')))], ['tarkistettava: K5']);
+  // Muunnoksen tila: kaikki ratkaistu (8.12.2026)
+  assert.deepEqual(lajit.filter((l) => !l.muunnos.tila.startsWith('selvä')).map((l) => l.id), []);
   for (const l of lajit) {
     assert.ok(l.alueet.length >= 1, l.id);
     assert.ok(['joki', 'järvi', 'molemmat'].includes(l.vesityyppi), l.id);

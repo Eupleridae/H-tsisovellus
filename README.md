@@ -44,7 +44,7 @@ Päätökset ja kaavat ovat suunnitelmassa ja Vesimalli-välilehdellä. Toteutuk
 - **Veden lämpötila**: alkupäivän arvo on Tw0 (järvet: jäidenlähtö, joet: 1.1. ja 0 °C), ja laskenta etenee seuraavasta päivästä. Tw ≥ 0 rajoittaa myös mallin tilaa. Vuoden päivä pv on 1-pohjainen (1.1. = 1).
 - **Kynnyspäivät** määritetään keskitetystä 3 vrk keskiarvosta (kuten Vesimalli-välilehden testeissä). Laskevan veden kynnys haetaan vuoden huipun jälkeen.
 - **Kynnysväli** (esim. 6–7 °C) muunnetaan välin ensimmäiseksi reunaksi: nousevassa alaraja, laskevassa yläraja (päätös 8.12.2026).
-- **Tapahtumaan sidottu ikkuna** (jäidenlähtö, vesi, terminen kevät): kesto sarakkeen säännöstä, muuten kalenteri-ikkunan pituus (merkintä "kesto kalenteri-ikkunasta"; avoin kysymys K5).
+- **Tapahtumaan sidottu ikkuna** (jäidenlähtö, vesi, terminen kevät): kesto sarakkeen säännöstä, muuten kalenteri-ikkunan pituus merkinnällä "kesto arvio". Tämä on väliaikaista: särjen, ahvenen ja salakan sekä kevään surviaisten (järvet) oma kesto selvitetään tutkimusprojektissa (päätös 8.12.2026).
 - **Puuttuva viive tai kynnys**: ikkunaa ei lasketa, vaan sovellus näyttää puutteen (päätökset 8.12.2026). Vaihtoehdot (johdettu viive, kalenteri siirtämättä) ovat yhä `OLETUKSET`-vakion takana testejä varten.
 - **Lajin tunniste** on `L` + lajilistan rivinumero (esim. `L2`). Jos lajilistan rivejä siirretään, tunnisteet muuttuvat.
 
