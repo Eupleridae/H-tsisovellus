@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0f5d73">
+<title>Hätsisovellus</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<header id="otsake" class="otsake"></header>
+<main id="sisalto" class="sisalto"><p class="lataus">Ladataan…</p></main>
+<div id="kortti" class="kortti-tausta" hidden>
+  <article class="kortti" role="dialog" aria-modal="true" aria-label="Lajikortti"></article>
+</div>
+<noscript><p class="virhe">Sovellus tarvitsee JavaScriptin.</p></noscript>
+</body>
+</html>

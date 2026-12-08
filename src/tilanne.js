@@ -83,6 +83,7 @@ export function laskeTilanne({ kohde, ilma, vm, lajit, viite, paiva, saa = {} })
   }
   const vesi = nyt.vesi[i];
   return {
+    kohde,
     paiva,
     vuosi,
     par,
@@ -115,7 +116,7 @@ export function jaottele(tilanne) {
       if (o) out[o].push({ laji, ik });
     }
   }
-  out.kaynnissa.sort((a, b) => a.ik.alku - b.ik.alku);
+  out.kaynnissa.sort((a, b) => b.ik.alku - a.ik.alku); // juuri alkaneet ensin
   out.alkamassa.sort((a, b) => a.ik.alku - b.ik.alku);
   out.paattynyt.sort((a, b) => b.ik.loppu - a.ik.loppu);
   return out;
