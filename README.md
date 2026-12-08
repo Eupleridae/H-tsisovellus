@@ -10,10 +10,15 @@ Sovellus näyttää, milloin taimenen perhokalastukselle tärkeät ravintokohtee
 
 | Polku | Sisältö |
 | --- | --- |
+| `index.html`, `app.css`, `src/app.js` | Sovellus (PWA-pohja): tila, tapahtumat ja ulkoasu |
+| `src/nakymat.js` | Näkymien HTML puhtaina funktioina (Nyt ja seuraavaksi, aikajana, lajikortti, kohteet) |
+| `src/tilanne.js` | Kohteen tilanne valittuna päivänä: ikkunat ja niiden tila, vesi, jäidenlähtö, lämpösumma |
+| `src/saa.js`, `src/db.js` | Open-Meteo-haku ja välimuisti (IndexedDB) |
 | `src/dates.js` | Päivämäärät kokonaislukuina (päiviä 1.1.1970 alkaen, UTC) |
 | `src/model.js` | Laskentamalli puhtaina funktioina (selain ja Node) |
 | `data/source/taulukko.json` | Tilannevedos taulukosta (revisio ja lukupäivä tiedostossa) |
 | `scripts/generate.mjs`, `scripts/parse.mjs` | Vedos → `data/lajit.json`, `data/vesimalli.json` |
+| `scripts/viite.mjs` | Testiaineisto → `data/viite.json` (Jyväskylän keskimääräinen vuosi) |
 | `data/*.json` | Generoitu data. **Ei muokata käsin.** |
 | `tests/*.test.mjs` | Testit (`node --test tests/*.test.mjs`) |
 | `tests/fixtures/` | Open-Meteo- ja SYKE-testiaineisto |
@@ -24,6 +29,7 @@ Sovellus näyttää, milloin taimenen perhokalastukselle tärkeät ravintokohtee
 1. Taulukkoa muokataan Claude Docsissa. Lajikortit-välilehden sarakkeet 13a–13j ovat päivämääriksi muunnetut ikkunat ja koneluettavat laskentasäännöt (päätös 7.12.2026: muunnokset säilytetään taulukossa).
 2. Claude lukee taulukon Docs-työkalulla ja tallentaa vedoksen `data/source/taulukko.json` (työkalua ei voi kutsua skriptistä).
 3. `node scripts/generate.mjs` tuottaa sovelluksen datan. Skripti kaatuu, jos sarakkeet ovat siirtyneet tai solua ei voi jäsentää.
+4. `node scripts/viite.mjs` laskee E-Suomen viitevuoden uudelleen. Aja se aina, kun jäämallin parametrit muuttuvat; testi `viite.json vastaa laskentaa` kaatuu, jos tiedosto on vanhentunut.
 
 ### Sarakkeiden 13a–13h muoto
 
@@ -48,10 +54,25 @@ Päätökset ja kaavat ovat suunnitelmassa ja Vesimalli-välilehdellä. Toteutuk
 - **Puuttuva viive tai kynnys**: ikkunaa ei lasketa, vaan sovellus näyttää puutteen (päätökset 8.12.2026). Vaihtoehdot (johdettu viive, kalenteri siirtämättä) ovat yhä `OLETUKSET`-vakion takana testejä varten.
 - **Lajin tunniste** on `L` + lajilistan rivinumero (esim. `L2`). Jos lajilistan rivejä siirretään, tunnisteet muuttuvat.
 
+## Sovellus (vaihe 2)
+
+Sovellus avataan GitHub Pagesissa repon juuresta (`index.html`). Ei build-vaihetta: selain lataa ES-moduulit ja `data/*.json`-tiedostot suoraan.
+
+- **Testitila**: `?testi=<kohde>&paiva=2024-06-15` näyttää vaiheen 1 testikohteen (`tests/fixtures/kohteet.json`) testiaineiston säällä ilman Open-Meteota. Lisäksi `&nakyma=aikajana`. Testitila ei tallenna mitään laitteelle. Linkit testikohteisiin ovat Kohteet-näkymässä.
+- **Viitevuosi valmiina**: E-Suomen keskimääräinen vuosi (Jyväskylä 1991–2020) on laskettu valmiiksi tiedostoon `data/viite.json`, joten sovelluksen ei tarvitse hakea Jyväskylän säätä. Muunnelmat: pieni järvi, iso järvi ja joki, koska keskimääräinen vuosi riippuu vain jäämallista (koski käyttää yläpuolisen järven muunnelmaa).
+- **Säädata**: kohteen arkisto haetaan kerran 1.9.1990 alkaen (Open-Meteo Historical, `temperature_2m_mean`, aikavyöhyke Europe/Helsinki kuten sovituksessa). Myöhemmin haetaan vain uudet päivät (12 h välein) ja ennuste (3 h välein; 14 menneen ja 16 tulevan päivän ennuste). Arkiston arvo voittaa, ennuste täyttää vain arkistosta puuttuvat päivät. Jos arkiston loppupäivä hylätään (HTTP 400), haetaan viikkoa lyhyempi jakso. Välimuisti on IndexedDB:ssä (`saa`), ja päivityksen epäonnistuessa näytetään viimeisin haku ja virhe.
+- **Kohteet** tallennetaan IndexedDB:hen (`kohteet`, valittu kohde `asetukset`). Paikkahaku: Open-Meteo Geocoding; koordinaatit voi kirjoittaa myös suoraan. Alue arvataan paikasta (Norja → Finnmark, Lapin maakunta tai koordinaateista lat ≥ 66 → Lappi, muuten E-Suomi), ja käyttäjä tarkistaa sen.
+- **Ikkunan tila** (`src/tilanne.js`): käynnissä, alkamassa (≤ 14 vrk), tulossa, päättyi äskettäin (≤ 14 vrk), mennyt, koko kausi tai puute. Käynnissä-lista järjestetään alkupäivän mukaan uusimmat ensin. Ikkuna, jonka loppua ei tiedetä, on käynnissä alusta lähtien ja piirretään aikajanalle häivytettynä.
+- **Lämpösumman edistyminen**: monesko keskimääräisen vuoden päivä vastaa tämän päivän lämpösummaa (+ = kausi edellä). Lasketaan vain laskennan alusta 30.9. asti, koska syksyllä summa ei enää juuri kasva. E-Suomessa vertailu on Jyväskylän keskimääräiseen vuoteen, joten etelän kohteet ovat tavallisesti edellä.
+- **Aikajanan väli**: vähintään 1.4.–31.10., ja sitä laajennetaan kohteen ikkunoiden ja tarkastelupäivän mukaan (7 vrk reunat). Katkoviiva näyttää, mistä alkaen sää on keskimääräistä (ennusteen jälkeen).
+- **Luonnon merkit** näytetään käynnissä olevilta ja alkavilta lajeilta; vakiolause "täydennetään havaintolokista" poistetaan näkymästä.
+- Laskenta kestää Nodessa n. 13 ms, joten se tehdään kokonaan uudelleen aina, kun päivä tai kohde vaihtuu.
+
 ## Testit ja mallin tarkistus
 
 ```
 node scripts/generate.mjs
+node scripts/viite.mjs
 node --test tests/*.test.mjs
 node scripts/validoi.mjs       # vesi- ja jäämalli Open-Meteo-datalla vs. SYKE
 node scripts/sovitus.mjs       # vesimallin testivirhe uudelleensovituksella (LOSO/LOYO)
