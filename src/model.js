@@ -21,14 +21,24 @@ export const VERTAILUKAUSI = { alku: 1991, loppu: 2020 };
 export const LAMPOSUMMA = { pohja: 0, jokiAlkaa: { m: 3, d: 1 } };
 
 /**
- * Valinnat tilanteisiin, joissa taulukosta puuttuu tieto. Odottavat Tonin vahvistusta
- * (kysymykset K9 ja K10, 7.12.2026). Kumpikin merkitään ikkunaan näkyvästi.
- *  puuttuvaViive: 'johda'  = ikkuna siirtyy saman verran kuin terminen kevät keskimääräisestä
- *                 'puute'  = ikkunaa ei lasketa
- *  puuttuvaKynnys: 'kalenteri' = kalenteri-ikkuna siirtämättä
- *                  'puute'     = ikkunaa ei lasketa
+ * Kun viive tai kynnys puuttuu taulukosta, sovellus näyttää puutteen (päätökset 8.12.2026).
+ * Vaihtoehdot jätetään testattaviksi:
+ *  puuttuvaViive: 'puute' | 'johda' (ikkuna siirtyy saman verran kuin terminen kevät keskimääräisestä)
+ *  puuttuvaKynnys: 'puute' | 'kalenteri' (kalenteri-ikkuna siirtämättä)
  */
-export const OLETUKSET = { puuttuvaViive: 'johda', puuttuvaKynnys: 'kalenteri' };
+export const OLETUKSET = { puuttuvaViive: 'puute', puuttuvaKynnys: 'puute' };
+
+/**
+ * Alueen viitepaikka lämpösummasiirrolle (päätös 8.12.2026). E-Suomen kalenteri-ikkunat perustuvat
+ * enimmäkseen Keski-Suomen lähteisiin, joten ne tulkitaan Jyväskylän keskimääräisen vuoden päiviksi:
+ * keskimääräinen vuosi lasketaan viitepaikan säästä kohteen omilla malliparametreilla, ja ikkuna siirtyy
+ * kohteelle sen mukaan, milloin kohteen lämpösumma saavuttaa saman arvon. Muilla alueilla
+ * keskimääräinen vuosi lasketaan kohteen omasta säästä.
+ */
+export const VIITEPAIKAT = {
+  'E-Suomi': { id: 'jyvaskyla', nimi: 'Jyväskylä', lat: 62.2425, lon: 25.7472 },
+};
+export const viitepaikka = (alue) => VIITEPAIKAT[alue] ?? null;
 
 // ---------------------------------------------------------------------------
 // Säädata
@@ -335,7 +345,7 @@ export function siirraLamposummalla(paiva, nyt, ka) {
  * @param laji data/lajit.json-alkio
  * @param kohde {alue, vesityyppi, ylajarvi?}
  * @param nyt vuodenTila(...)
- * @param ka keskimaarainenVuosi(...)
+ * @param ka keskimaarainenVuosi(...): viitepaikan säästä, jos alueella on viitepaikka, muuten kohteen säästä
  * @returns null, jos laji ei kuulu kohteen alueelle tai vesityyppiin; muuten taulukko ikkunoita.
  */
 export function lajinIkkunat(laji, kohde, nyt, ka, par, oletukset = OLETUKSET) {

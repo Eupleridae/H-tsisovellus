@@ -6,7 +6,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayNum, iso } from '../src/dates.js';
-import { VERTAILUKAUSI, ilmastonormaali, taydennetty, kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat } from '../src/model.js';
+import { VERTAILUKAUSI, ilmastonormaali, taydennetty, kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat, viitepaikka } from '../src/model.js';
 import { ROOT, lue, lataaAineisto } from './aineisto.mjs';
 
 const EI_RIIPPUMATON = new Set(['L8', 'L45']);
@@ -59,7 +59,11 @@ export function historiatesti() {
   if (!s) throw new Error('Siikakosken ilmasarja puuttuu');
   const ta = taydennetty(s, ilmastonormaali(s, VERTAILUKAUSI));
   const par = kohteenParametrit(kohde, vm);
-  const ka = keskimaarainenVuosi(ta, par);
+  // E-Suomen keskimääräinen vuosi viitepaikan (Jyväskylä) säästä kohteen parametreilla (päätös 8.12.2026)
+  const viite = viitepaikka(kohde.alue);
+  const sv = A.ilma.get(viite.id);
+  if (!sv) throw new Error(`Viitepaikan ${viite.nimi} ilmasarja puuttuu`);
+  const ka = keskimaarainenVuosi(taydennetty(sv, ilmastonormaali(sv, VERTAILUKAUSI)), par);
   const nyt = vuodenTila(ta, 1983, par);
   const tapahtumat = {
     jaidenlahto1983: nyt.jaidenlahto == null ? null : iso(nyt.jaidenlahto),
@@ -98,7 +102,7 @@ export function historiatesti() {
       });
     });
   }
-  return { kohde: kohde.nimi, tapahtumat, rivit };
+  return { kohde: kohde.nimi, viitepaikka: viite.nimi, tapahtumat, rivit };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

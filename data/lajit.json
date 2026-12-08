@@ -1,8 +1,8 @@
 {
  "meta": {
   "lahde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
-  "revisio": 100,
-  "luettu": "2026-12-07"
+  "revisio": 101,
+  "luettu": "2026-12-08"
  },
  "lajit": [
   {
@@ -121,8 +121,8 @@
     }
    ],
    "muunnos": {
-    "jalki": "Sääntö 1b: terminen kevät + viive, viive puuttuu. E: 2a 'Huhtikuu.' → 1.4.–30.4. (Keski-Suomen purot: lento toukokuun alkuun asti). L: 2b 'Puuttuu.'",
-    "tila": "tarkistettava: K9"
+    "jalki": "Sääntö 1b: terminen kevät + viive, viive puuttuu. E: 2a 'Huhtikuu.' → 1.4.–30.4. (Keski-Suomen purot: lento toukokuun alkuun asti). L: 2b 'Puuttuu.' Viive puuttuu → sovellus näyttää puutteen (päätös 8.12.2026).",
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Valittu 1.12.2026 järven jäidenlähdön sijaan, koska laji elää joissa ja koskissa, jotka voivat olla sulana koko talven. Suvun lento alkaa jokien jäidenlähdön tai lumen sulamisen aikaan; kalastajien mukaan hätsi alkaa, kun ilma nousee ensi kertoja plussalle ja aurinko paistaa, ja selvä pakkanen pysäyttää sen. Terminen kevät lasketaan edellisen syyskuun alusta kertyvästä lämpösummasta: kevät alkaa, kun summa kääntyy minimistään nousuun. Keskimäärin etelässä maaliskuun lopussa, keskiosissa huhtikuun alkupuoliskolla ja Lapissa huhtikuun loppupuoliskolla. Viive selviää vertaamalla havaintolokia termisen kevään alkuun.",
@@ -201,7 +201,7 @@
    ],
    "muunnos": {
     "jalki": "Säännöt 1b: järvet '+7–10 vrk jäidenlähdöstä', joet 'veden lämpötila 4 °C'. Kestot ovat oletuksia ('huippu kestää vain muutaman päivän; kylmänä keväänä pidempään'). E: 2a 'Huhti–toukokuu' → 1.4.–31.5. (koko alueen vaihtelu).",
-    "tila": "tarkistettava: K4, K6"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Järvillä kutu n. 1–1,5 viikkoa jäidenlähdöstä (ELY:n kalastusbiologi). Veden lämpötila kudun alkaessa: Suomen järvissä yleensä 4–7 °C, Itämerellä rantakutu 4–8 °C ja Merenkurkussa nousu voimakkain 3–4 °C:ssa. Jokikohteille valittu 2.12.2026 veden lämpötila 4 °C, koska se on havaitun välin alapää (oma johdos; käyttäjän päätös).",
@@ -283,7 +283,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '6–7 °C laskevassa vedessä (kutuvaellus). Kutu 3–6 °C:ssa' → ikkuna alkaa, kun vesi laskee 7 °C:een, ja päättyy, kun se laskee 3 °C:een; kalenteria ei tarvita. E: 2a 'Loka–marraskuu' → 1.10.–30.11. (vertailuun). L ja F: 'PUUTTUU kutuaika'.",
-    "tila": "tarkistettava: K4, K8"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Uusi laukaisija 2.12.2026 (käyttäjän päätös): ikkuna alkaa, kun arvioitu veden lämpötila laskee syksyllä 6–7 °C:een, jolloin muikut tekevät kutuvaelluksen matalille rannoille; kutu tapahtuu 3–6 °C:ssa (Suomi). Laskeva lämpötila siirtää ikkunaa oikeaan suuntaan, koska pohjoisessa vesi jäähtyy aiemmin (oma johdos). Muikun pääasiallinen merkitys on ulapalla koko avovesikauden (Pasvik: muikku 60–90 % yli 25 cm:n taimenten ravinnosta), mutta sitä ei voi ajoittaa eikä rannalta tavoittaa. Lajilistan poikasikkunalle (touko–kesä) ei löytynyt kalastuksellista perustetta: poikaset kuoriutuvat jäidenlähdön aikaan.",
@@ -463,8 +463,8 @@
     }
    ],
    "muunnos": {
-    "jalki": "Ikkuna 1 (kutu): kynnys puuttuu. E: 2a 'Ikkuna 1: touko–kesäkuu (lajilistan arvio)' → 1.5.–30.6. L ja F: 'Ikkuna 1: PUUTTUU'. Ikkuna 2 (syönnös) kiinteä: kaikki alueet 'elo–syyskuu' → 1.8.–30.9. (L ja F 'oletus Norjan aineistosta').",
-    "tila": "tarkistettava: K10"
+    "jalki": "Ikkuna 1 (kutu): kynnys puuttuu. E: 2a 'Ikkuna 1: touko–kesäkuu (lajilistan arvio)' → 1.5.–30.6. L ja F: 'Ikkuna 1: PUUTTUU'. Ikkuna 2 (syönnös) kiinteä: kaikki alueet 'elo–syyskuu' → 1.8.–30.9. (L ja F 'oletus Norjan aineistosta'). Ikkunan 1 kynnys puuttuu → ikkunaa 1 ei näytetä (päätös 8.12.2026).",
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Ikkuna 1: kevätkutuinen; kutee soraikoilla virtapaikoissa ja aallokkoisilla järvenrannoilla, joten kutu kytkeytyy veden lämpenemiseen (oma johdos); ilman kynnystä ikkuna ei laske. Ikkuna 2 lisätty 2.12.2026 käyttäjän päätöksellä: taimen näyttää syövän mutua eniten loppukesällä ja syksyllä (Etelä-Norjan tunturijärvet: elo–syyskuu), ja pohjoisissa järvissä isot taimenet saalistavat mutua tilaisuuden tullen. Ikkuna 2 on kiinteä Limnephilus-mallin mukaan (oma johdos).",
@@ -542,7 +542,7 @@
    ],
    "muunnos": {
     "jalki": "Kaikki alueet: 2a–2c 'Koko avovesikausi' → koko kausi.",
-    "tila": "tarkistettava: K11"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Simput ovat pohjakaloja, joita on saatavilla koko kauden, ja kudun aikana koiras vartioi mätiä kiven alla. Lähteistä ei löytynyt kalastuksen kannalta merkittävää kausihuippua, joten koko kauden kiinteä ikkuna (oma johdos; käyttäjän päätös 2.12.2026). Lajilistan kutuaika huhti–touko jätetty vertailutiedoksi.",
@@ -777,7 +777,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '6–7 °C nousevassa vedessä' → 6 °C. E: 2a 'Toukokuun alusta'; lajilista 'touko' → 1.5.–31.5. (pituus 31 vrk). L: 'PUUTTUU lajikohtainen tieto'.",
-    "tila": "tarkistettava: K4, K5"
+    "tila": "tarkistettava: K5"
    },
    "kortti": {
     "perustelu": "Keski-Suomen koskissa kevään syöttikalanousu alkaa toukokuun alussa, kun vesi on n. 6–7 °C, ja särki nousee ensimmäisenä. Äijälänsalmessa (Jyväskylä) kalojen nousu korreloi veden lämpötilan kanssa vuorokauden viiveellä, ja nopeammin lämpenevä järvi veti kaloja puoleensa (Lilja ym. 2003). Virossa särjen kutuaika ei aikaistunut 1951–90, vaikka kutu alkoi n. 3 °C lämpimämmässä vedessä kuin ennen, joten lämpötila ei yksin selitä ajoitusta (Nõges & Järvet).",
@@ -931,7 +931,7 @@
    ],
    "muunnos": {
     "jalki": "Sääntö 1b: '10–12 °C nousevassa vedessä' → 10 °C. E: 2a 'Touko–kesäkuu ... streamerikalastus parhaimmillaan kesäkuun puoliväliin' → 1.5.–15.6. (pituus 46 vrk; lajilista 'kesä').",
-    "tila": "tarkistettava: K1, K4, K5"
+    "tila": "tarkistettava: K5"
    },
    "kortti": {
     "perustelu": "Keski-Suomessa salakat tulevat koskiin suurin joukoin vasta n. 10–12 °C:ssa särjen, muiden särkikalojen ja ahvenen jälkeen, ja se on kevään syöttikalanousun huippu. Itämeren alueella kutu huhti–heinäkuussa, joskus elokuussa (HELCOM).",
@@ -1086,7 +1086,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a 'Kesä (lajilistan arvio)' = kesäkuu → 1.6.–30.6. L ja F: 'PUUTTUU'.",
-    "tila": "tarkistettava: K1"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Taimenen mäti kuoriutuu jäidenlähdön aikaan, ja poikaset nousevat sorasta, kun ruskuaispussi on käytetty; pienpoikasten ilmaantuminen ja kasvu riippuvat siis kevään ja kesän lämmöstä (oma johdos). Isot taimenet saalistavat myös vanhempia poikasia, joita on koko kauden.",
@@ -1165,7 +1165,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a 'Kesä (lajilistan arvio)' = kesäkuu → 1.6.–30.6. L ja F: 'PUUTTUU'.",
-    "tila": "tarkistettava: K1"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Harjus kutee keväällä jäidenlähdön jälkeen, ja poikaset nousevat sorasta muutaman viikon kuluttua; ajoitus seuraa siis kevään lämpöä (oma johdos). Erotettu taimenen poikasista 2.12.2026, koska pienpoikaset ilmaantuvat todennäköisesti myöhemmin.",
@@ -1315,7 +1315,7 @@
    ],
    "muunnos": {
     "jalki": "L ja F: 2b–2c 'Koko avovesikausi' → koko kausi.",
-    "tila": "tarkistettava: K11"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Monivuotinen rantavyöhykkeen pohjaeläin: elinkierto on kylmissä tunturijärvissä kaksivuotinen ja alavilla mailla noin vuoden (Norja), joten kaikenkokoisia katkoja on tarjolla koko kauden. Siksi ikkunaa ei siirretä, vaan se on koko avovesikauden kiinteä ikkuna kuten simpuilla (oma johdos). Kausihuipuista on vain hajanaisia viitteitä: Takvatnissa (Pohjois-Norja, 69° N) katkoja oli taimenen ravinnossa vähän kaikkina vuodenaikoina, mutta syksyllä useammin (Prati ym. 2020); Lemonsjøenissa (Norja) kesäkuun alkupuolen taimenet olivat täynnä pieniä äyriäisiä (haun ote).",
@@ -1385,7 +1385,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a 'Koko avovesikausi' → koko kausi.",
-    "tila": "tarkistettava: K11"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Purokatkaa on tarjolla ympäri vuoden (LUVY 2021), joten koko avovesikauden kiinteä ikkuna kuten katkoilla ja vesisiiralla (oma johdos katkojen linjauksen mukaan, 2.12.2026).",
@@ -1456,7 +1456,7 @@
    ],
    "muunnos": {
     "jalki": "F: rivi vain Finnmarkissa → lajilista 'heinä–syys (huippu elo–syys)' → 1.7.–30.9. Kortissa 'PUUTTUU Finnmarkin ajoitus' (Hardangervidda: mahalöydöt 27.7.–2.10.).",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Yksivuotinen: kuoriutuu lepomunista jäidenlähdön aikaan, kehittyy lyhyen tunturikesän aikana, lisääntyy ja kuolee (Qvenild ym. 2018). Kehitys riippuu veden lämpösummasta: kylminä kesinä (2007, 2012, 2015) huipputasoa ei saavutettu. Siksi laukaisija on lämpösumma, ja järvillä laskenta alkaa jäidenlähdöstä suunnitelman mukaan (käyttäjän päätös 2.12.2026).",
@@ -1530,7 +1530,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a 'Koko avovesikausi'; F: 2c 'Koko avovesikausi (oletus)' → koko kausi.",
-    "tila": "tarkistettava: K11"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Yksivuotinen laji, jota on vedessä ympäri vuoden (Ruotsi), joten koko avovesikauden kiinteä ikkuna kuten simpuilla (oma johdos). Taalainmaalla (Gunnilboån) nuoria ilmaantui pääosin heinäkuussa, ja määrät laskivat heinäkuusta tammikuuhun kalojen, lintujen ja vesipäästäisen saalistuksen vuoksi (Lingdell & Engblom 2013); saalistus näyttää siis painottuvan loppukesään ja syksyyn (oma johdos).",
@@ -1748,7 +1748,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä' = kesäkuu → 1.6.–30.6. (Länsi-Ruotsi 10.–31.5. tukee, Suomessa myöhemmin).",
-    "tila": "tarkistettava: K1"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Toukka kehittyy järven tai hitaan virran pohjamudassa jopa kaksi vuotta, joten ajoitusta ohjaa kertynyt lämpö; järvellä laskenta alkaa jäidenlähdöstä. Ruotsissa ajoitus vaihtelee järven, vuoden, koon ja syvyyden mukaan. Lajikohtaista lämpökynnystä ei löytynyt.",
@@ -1828,7 +1828,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Ruotsin Lappi (Ammarnäs) 'valopyydyksiin runsaasti 15.–25.7.1964' → 15.7.–25.7. F: vain yksittäisiä havaintoja (24.–25.7.2010, 26.–27.8.1998) → PUUTTUU.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Ruotsin Lapissa kaikki päivänkorennot yksivuotisia; kehitys etenee lämmön mukaan, järvillä laskenta jäidenlähdöstä. Lajikohtaista kynnystä ei löytynyt.",
@@ -1904,7 +1904,7 @@
    ],
    "muunnos": {
     "jalki": "L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Ruotsin Lappi 'alku- ja keskikesällä' tukee). F: kortissa 'PUUTTUU aikuisten lentoaika'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Yksivuotinen, toukka talvehtii; lento alku- ja keskikesällä. Kehitys lämpösidonnainen. Lajikohtaista kynnystä ei löytynyt.",
@@ -1983,7 +1983,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU lentoaika → lajilista 'heinä' → 1.7.–31.7. L: vain maininta (Vindelälven) → PUUTTUU. F: yksittäisiä havaintoja (12.6., 24.7.2010) → PUUTTUU.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälaji: Finnmarkissa subimago heinäkuun lopulla. Kehitys lämpösidonnainen; lajikohtaista kynnystä ei löytynyt.",
@@ -2058,7 +2058,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'heinä–elo' → 1.7.–31.8. L: 'PUUTTUU'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesän hätsi, joka ajoittuu lämpimimpään aikaan; kehitys lämpösidonnainen. Lajikohtaista kynnystä ei löytynyt.",
@@ -2159,7 +2159,7 @@
    ],
    "muunnos": {
     "jalki": "Kaksi sukupolvea. E: 2a Siikakoski 1983 'Ensimmäinen sukupolvi siis kesäkuusta heinäkuun alkuun ja toinen heinäkuun lopulta elokuuhun' → 1.6.–10.7. ja 21.7.–31.8. (yksi vuosi, sama aineisto kuin historiatestissä). L: Ammarnäs 'lentoaika hyvin pitkä', ei päiviä → PUUTTUU. F: 2c 'aineisto pääosin 13.6.–25.7.' → ikkuna 1 13.6.–25.7., ikkuna 2 PUUTTUU.",
-    "tila": "tarkistettava: K3, K12"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kehitys ja sukupolvien määrä riippuvat lämmöstä: B. rhodani yksivuotinen Ruotsin Lapissa, Keski-Suomessa (Siikakoski) kaksi sukupolvea 1983, Etelä- ja Keski-Ruotsissa tavallisesti kaksi; B. vernuksella Britanniassa vähintään kaksi. Kaksi ikkunaa (päätös 1.12.2026): kevät–alkukesän polvi sekä loppukesän–syksyn polvi; pohjoisessa voi jäädä yhteen.",
@@ -2259,7 +2259,7 @@
    ],
    "muunnos": {
     "jalki": "Kaksi sukupolvea. E: 2a PUUTTUU suomalainen; lajilista 'touko–loka; kaksi sukupolvea'; jako Ruotsin Gunnilboånista 'kuoriutuminen kesäkuussa ja uudelleen elo–lokakuussa' → 1.6.–30.6. ja 1.8.–31.10. L: Norrland 'kesä–heinäkuu' ei ole Ruotsin Lappia → PUUTTUU. F: yksittäisiä havaintoja → PUUTTUU.",
-    "tila": "tarkistettava: K12"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "A. muticuksella tavallisesti kaksi sukupolvea, N. nigerillä enintään kaksi ja B. fuscatus -ryhmällä yleensä kaksi; jälkimmäinen talvehtii munana (Ruotsi). Kaksi ikkunaa (päätös 1.12.2026): kevät–alkukesän polvi sekä loppukesän–syksyn polvi. Kehitys lämpösidonnainen; lajikohtaista kynnystä ei löytynyt.",
@@ -2338,7 +2338,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU kuukausiajoitus → lajilista 'kesä' = kesäkuu → 1.6.–30.6. Lajilistan kahta sukupolvea (C. luteolum, C. dipterum) ei voi jakaa ilman lähdettä → yksi ikkuna. L: vain esiintyminen → PUUTTUU. F: yksi havainto 19.–20.6.2010 → PUUTTUU.",
-    "tila": "tarkistettava: K1, K12"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "C. luteolumilla vähintään kaksi sukupolvea Keski-Suomessa (Konnevesi 1983) ja Britanniassa, C. dipterumilla tavallisesti kaksi (Britannia), joten kaksi ikkunaa (päätös 1.12.2026). Kehitys lämpösidonnainen; järvillä laskenta jäidenlähdöstä. Lajikohtaista kynnystä ei löytynyt.",
@@ -2417,7 +2417,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Norrland 'kesä–heinäkuu' ei ole Ruotsin Lappia → PUUTTUU. F: yksi havainto 27.7.2010 → PUUTTUU.",
-    "tila": "tarkistettava: K2, K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "H. sulphurea yleensä yksivuotinen, toukkia ympäri vuoden (Ruotsi); kehitys lämpösidonnainen. Lajikohtaista kynnystä ei löytynyt.",
@@ -2496,7 +2496,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'heinä' → 1.7.–31.7. L: yksi havainto (elokuu 1964) → PUUTTUU. F: yksittäisiä havaintoja → PUUTTUU.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kehitys lämpösidonnainen. Lajikohtaista kynnystä ei löytynyt.",
@@ -2581,7 +2581,7 @@
    ],
    "muunnos": {
     "jalki": "Säännöt 1b: järvet 'n. 21 vrk jäidenlähdöstä', joet lämpösumma. Järvien kesto 21 vrk 2a:n esimerkistä 'toukokuun puolivälistä kesäkuun alkuun'. E: 2a PUUTTUU → lajilista 'touko–kesä' → 1.5.–30.6. (jokien ikkuna). L: Norrland/Trysil ei käytetä → PUUTTUU. F: yksi vuosi 12.–19.6.2010 → PUUTTUU.",
-    "tila": "tarkistettava: K7"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Skandinaavisten kalastajien sääntö: L. vespertina kuoriutuu noin 3 viikkoa järven jäidenlähdön jälkeen; eteläisessä Skandinaviassa jäät lähtevät yleensä huhtikuun puolivälistä toukokuun alkuun. Järvillä valittu jäidenlähtö, koska ainoa löydetty ajoitussääntö on sidottu siihen. Joilla lämpösumma (päätös 1.12.2026), koska L. marginata kuoriutuu myös joissa (Trysil) eikä jäidenlähtö sovi jokikohteisiin.",
@@ -2657,7 +2657,7 @@
    ],
    "muunnos": {
     "jalki": "L ja F: rivi vain pohjoisessa → lajilista 'kesä–elo' → 1.6.–31.8. (Pohjois-Ruotsi 'kesäkuusta elokuun puoliväliin' tukee).",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Yksivuotinen; toukka kasvaa enimmäkseen jään alla ja on jäiden lähtiessä lähes täysikasvuinen (Engblom), joten kuoriutuminen alkaa pian sulamisen jälkeen ja jatkuu kesän. Kehitys lämpösidonnainen; lajikohtaista kynnystä ei löytynyt. Järvillä jäidenlähtö voisi olla vaihtoehto (oma johdos).",
@@ -2728,7 +2728,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Keskikesän järvihätsi; kehitys lämpösidonnainen. Lajikohtaista kynnystä ei löytynyt.",
@@ -2808,7 +2808,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'touko–kesä' → 1.5.–30.6. L: Oulanka 'kirjokorrien kuoriutuminen lyhyt ja samanaikainen kesäkuussa' → 1.6.–30.6.",
-    "tila": "tarkistettava: K2, K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Toukka kehittyy kaksi vuotta (Ruotsi), joten aikuisten ajoitusta ohjaa kertynyt lämpö. Koskikorentojen elinkierto on Pohjois-Suomessa n. kuukauden myöhässä etelään verrattuna, pääosin lämpötilaerojen vuoksi (Kuusela 1984). Oulangalla alkukesän huipun ajoitus seurasi kesäkuun lämpötilaa; tutkija arvelee päivänpituuden käynnistävän ja lämpötilan säätelevän. Lajikohtaista kynnystä ei löytynyt.",
@@ -2888,7 +2888,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'touko–heinä' → 1.5.–31.7. (Keski-Suomen purot 1982: toukokuun puolivälistä heinäkuun puoliväliin). L: Oulanka 'kirjokorrien kuoriutuminen ... kesäkuussa' → 1.6.–30.6.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kaksivuotinen (Norja), joten aikuisten ajoitusta ohjaa kertynyt lämpö; järvellä laskenta alkaa jäidenlähdöstä. Munien 8–10 kk lepovaihe ei riipu lämpötilasta (Norja), mutta se koskee munia, ei aikuisten lentoa. Lajikohtaista kynnystä ei löytynyt.",
@@ -2968,7 +2968,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'touko–heinä' → 1.5.–31.7. (Keski-Suomi 1982–87: lajit toukokuun lopulta heinä–elokuulle). L: Oulanka 'kirjokorrien kuoriutuminen ... kesäkuussa' → 1.6.–30.6.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "I. grammatica yksivuotinen: toukka talvehtii ja kasvaa syksyllä ja keväällä (Ruotsi), joten aikuisten ajoitusta ohjaa kevään lämpö. Koskikorentojen elinkierto on Pohjois-Suomessa n. kuukauden myöhässä etelään verrattuna, pääosin lämpötilaerojen vuoksi (Kuusela 1984, Bagge & Hynynen 1995). Oulangalla alkukesän huipun ajoitus seurasi lämpötilaa. Lajikohtaista kynnystä ei löytynyt.",
@@ -3044,7 +3044,7 @@
    ],
    "muunnos": {
     "jalki": "L ja F: rivi vain pohjoisessa → lajilista 'touko–kesä' → 1.5.–30.6. Kortissa PUUTTUU esiintyminen ja ajoitus.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Elää puroissa, jotka ovat jäässä suurimman osan talvesta; elinkierto kaksivuotinen tunturijärvien laskupuroissa (Norja). Aikuisten ajoitukseen ei löytynyt lähdettä; lämpösumma on vesihyönteisten oletus (oma johdos). Järvillä laskenta alkaisi jäidenlähdöstä.",
@@ -3124,7 +3124,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'elo–loka' → 1.8.–31.10. (Keski-Suomi: L. fusca marraskuun alkuun). L: Oulanka 'valtalajit kuoriutuivat elo–syyskuussa' → 1.8.–30.9.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kiinteä ikkuna valittu 1.12.2026, koska lämpösumma sopii syyslajeille huonosti. L. fusca kuoriutuu Oulangalla (66° N) elo–syyskuussa ja Keski-Suomessa syys–lokakuussa eli pohjoisessa aiemmin, kun taas kevään ja kesän lajit ovat pohjoisessa n. kuukauden myöhässä (Kuusela 1984, Bagge & Hynynen 1995; vertailu oma johdos). Lämmin kesä ei siis välttämättä aikaista syyslajeja (oma johdos). Oulangan tutkija arvelee päivänpituuden käynnistävän koskikorentojen kuoriutumisen. L. fusca kasvaa kesällä ja kuoriutuu kohti syksyä (Ruotsin Lappi).",
@@ -3275,8 +3275,8 @@
     }
    ],
    "muunnos": {
-    "jalki": "Sääntö 1b: kuten hankikorri, viive puuttuu. L: lajilista 'jäiden lähtiessä (Lappi touko–kesä)' → 1.5.–30.6.",
-    "tila": "tarkistettava: K9"
+    "jalki": "Sääntö 1b: kuten hankikorri, viive puuttuu. L: lajilista 'jäiden lähtiessä (Lappi touko–kesä)' → 1.5.–30.6. Viive puuttuu → sovellus näyttää puutteen (päätös 8.12.2026).",
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Valittu kuten hankikorrille: Ruotsin Lapissa hankikorri ja Capnia-lajit kuoriutuvat heti, kun jäihin aukeaa ensimmäiset railot, lentoaika on lyhyt ja lisääntyminen onnistuu kovista pakkasista huolimatta (Ulfstrand 1969). Oulangalla varhaiskevään kuoriutumisvaihe koostuu kahdesta talvikorrista (Kuusela 1984).",
@@ -3356,7 +3356,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'lento kesä–syys' → 1.6.–30.9. (Siikakoski 1983: 22.6.–28.9.+). L: Ruotsin Lappi, Lule lappmark 1951–55 'R. nubila -aikuisia 10.6.–4.10.' → 10.6.–4.10. Toukka koko kauden (1b) ei ole oma ikkuna.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Oletus 1.12.2026: aikuisten lento painottuu loppukesään ja syksyyn, joten projektin syyslajisääntö pätee. Siikakoskella 1983 R. nubila -aikuisia tuli pyydyksiin 22.6.–28.9., runsaimmin elo–syyskuussa ja vielä pyynnin viimeisellä jaksolla 14.–28.9. (Bagge 1995). Keski-Ruotsissa siivellisiä aikuisia elo–lokakuussa (Dalarna); Ruotsin Lapissa R. nubila oli vielä lokakuussa runsas. Kuoriutumisjakso on pitkä (Siikakoski; Ruotsi: lento touko–marraskuu), joten lämpösumma selittäisi ikkunaa huonosti (oma johdos). Toukka on saatavilla kaikkina kuukausina, joten siirrolla on kalastukselle vähän merkitystä (oma johdos). Tarkistetaan havaintolokista.",
@@ -3436,7 +3436,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'kesä–elo' → 1.6.–31.8. (Siikakoski 1983: 6.6.–30.8.). L: Lule lappmark 1951–55 'H. newae 8.7.–18.8.' (muut lajit sen sisällä) → 8.7.–18.8.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälaji: H. siltalai on yksivuotinen, toukat talvehtivat ja kasvavat nopeimmin alkukesällä (Ruotsi), joten kuoriutumista ohjaa todennäköisesti kertynyt lämpö (oma johdos). Järvien laskujoissa lämpö seuraa yläpuolisen järven pintavettä (suunnitelman vesityyppi). Lajikohtaista kynnystä ei löytynyt.",
@@ -3512,7 +3512,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Lule lappmark 1954–55 'aikuisia 8.7.–22.8.' → 8.7.–22.8. (Teno 13.7.1996 sen sisällä).",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Isojen jokien kesälaji; kehitys oletettavasti lämpösidonnainen (oma johdos). Elinkierto on tutkittu säännöstellyssä norjalaisessa joessa (Brittain & Bildeng 1995), mutta artikkelia ei saatu luettavaksi. Kynnystä ei löytynyt.",
@@ -3592,7 +3592,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'kesä–syys' → 1.6.–30.9. (Siikakoski 1983: 6.6.–28.9.). L: Lule lappmark 1951–55 'N. bimaculata 7.6.–29.8.' → 7.6.–29.8.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälajeja: P. flavomaculatus kuoriutuu pääosin kesä–heinäkuussa (Ruotsi). Laskujoissa lämpö seuraa yläpuolisen järven pintavettä (suunnitelman vesityyppi). Siikakosken vesiperhoset olivat yksivuotisia, mutta N. bimaculatan kuoriutumisjakso oli pitkä (Bagge 1995). Kynnystä ei löytynyt.",
@@ -3671,7 +3671,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: yksi havainto 22.7. → PUUTTUU.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Alku- ja keskikesän järvihätsi; järvellä laskenta alkaa jäidenlähdöstä. Isoimpien vesiperhosten kuoriutuminen huipentuu yleensä kesäkuussa samaan aikaan isojen päivänkorentojen kanssa (Skandinavia), joten sama laukaisija kuin E. vulgatalla on johdonmukainen (oma johdos). Kynnystä ei löytynyt.",
@@ -3751,7 +3751,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–syys' → 1.6.–30.9. L: Lule lappmark 1951–55 'A. obsoleta 20.7.–3.8., A. pagetana 9.7.' → 9.7.–3.8.",
-    "tila": "tarkistettava: K2, K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Järvilaji, jonka lento alkaa kesäkuussa (Ruotsi), joten sama laukaisija kuin Phryganealla on johdonmukainen (oma johdos); järvellä laskenta alkaa jäidenlähdöstä. Lento jatkuu syys–lokakuulle (A. varia), mutta näyttöä kahdesta ikkunasta tai kesädiapaussista ei löytynyt. Kynnystä ei löytynyt.",
@@ -3851,7 +3851,7 @@
    ],
    "muunnos": {
     "jalki": "Kaksi ikkunaa (1b): 1 kuoriutuminen lämpösummalla, 2 muninta ja myöhäiset lajit kiinteänä. E: lajilista 'kesä–loka'; jako Konnevesi–Siikakoski 1983 'toinen kuoriutumishuippu elokuussa' → 1.6.–31.7. ja 1.8.–31.10. L: Lule lappmark 9.7.–3.10., mutta 'aineistosta ei voi erottaa, kumpaan ikkunaan' → PUUTTUU.",
-    "tila": "tarkistettava: K12"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Nipun lajit kuoriutuvat loppukeväästä kesään, ja lähes kaikilla Limnephilus-lajeilla aikuisilla on 2–3 kuukauden kesädiapaussi (Unkari); Ruotsin Lapissa usean lajin aikuiset ovat pitkään lepovaiheessa ennen parittelua ja munintaa. Osa kuoriutuu jo loppukeväällä ja elää aikuisena kuivan kauden yli (Tampere). Ruotsissa yleisten lajien lento alkaa kesäkuussa ja jatkuu loka–joulukuuhun (Gullefors 2015). Siksi ikkuna 1 seuraa kevään lämpöä ja ikkuna 2 on syyslajien tapaan kiinteä (oma johdos). Konnevedellä putkisirvikkäiden kuoriutumishuippu oli kuitenkin elokuussa (Bagge 1995), joten osa lajeista kuoriutuu vasta ikkunassa 2. Ikkunoiden rajat ovat oma johdos.",
@@ -3926,7 +3926,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'heinä–elo' → 1.7.–31.8. L: kaksi yksittäistä päivää (22.7., 11.8.) → PUUTTUU.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälaji: Ruotsin Lapissa aikuisia 22.7.–11.8. (Lule lappmark), ja Ruotsissa P. cingulatuksen ja P. latipenniksen lento on kesä–lokakuussa (Gullefors 2015). Lento alkaa kesällä eikä painotu syksyyn, joten syyslajien kiinteä ikkuna ei sovi (oma johdos). Kynnystä ei löytynyt.",
@@ -4085,7 +4085,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU päivämäärät → lajilista 'kesä–elo' → 1.6.–31.8. L: Lule lappmark 1951–55 'Mystacides 10.7.–20.8., Athripsodes 8.7.–20.8., Oecetis 2.8.–1.9.' → 8.7.–1.9.",
-    "tila": "tarkistettava: K2, K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Keskikesän järvilajeja; järvellä laskenta alkaa jäidenlähdöstä. Kynnystä ei löytynyt.",
@@ -4156,7 +4156,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a Siikakoski 1983 'Hätsi siis touko–kesäkuussa ja ohi heinäkuun alussa' → 1.5.–10.7. (yksi vuosi, sama aineisto kuin historiatestissä; lajilista 'touko–kesä').",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Alkukesän jokilaji, yksi sukupolvi vuodessa (Alankomaat; Siikakoskella kaikki vesiperhoset olivat yksivuotisia). Kuoriutuminen keskittyy lyhyeen aikaan: Siikakoskella lähes kaikki aikuiset tulivat 24.5.–22.6. (Bagge 1995), Britanniassa päähätsi kestää n. 10 päivää. Siksi ikkunan siirto lämmön mukaan on tärkeä (oma johdos). Laskujoessa lämpö seuraa yläpuolisen järven pintavettä (suunnitelman vesityyppi). Kynnystä ei löytynyt.",
@@ -4235,7 +4235,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–elo' → 1.6.–31.8. L: Kuusela 1984 -yleissääntöä (+1 kk) ei sovellettu → PUUTTUU.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälaji: Taalainmaalla aikuisia heinäkuussa, ja Dovrefjellillä (Norja) lento kestää pari viikkoa heinäkuussa (Lingdell & Engblom 2013, Solemiin 1985 viitaten). Lento alkaa kesällä eikä painotu syksyyn, joten lämpösumma (oma johdos). Ruotsissa lentoaika on kesä–marraskuu (Gullefors 2015), mutta syksyn huipusta ei löytynyt tietoa. Kynnystä ei löytynyt.",
@@ -4274,7 +4274,7 @@
    "nimi": "heimo: neitosirvikkäät",
    "tieteellinen": "Apatania spp.",
    "tarkkuus": "Lajiryhmä",
-   "harkinta": true,
+   "harkinta": false,
    "vesityyppi": "molemmat",
    "alueet": [
     "Lappi",
@@ -4310,8 +4310,8 @@
     }
    ],
    "muunnos": {
-    "jalki": "Rivi on lajilistassa 'Harkinta'. L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Lule lappmark 21.6.–22.8. lajeittain).",
-    "tila": "tarkistettava: K2, K13"
+    "jalki": "Otettu sovellukseen (päätös 8.12.2026; lajilistassa aiemmin 'Harkinta'). L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Lule lappmark 21.6.–22.8. lajeittain).",
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kesälajeja; lajien lento kesäkuusta elokuuhun (Ruotsin Lappi). Kynnystä ei löytynyt.",
@@ -4399,8 +4399,8 @@
     }
    ],
    "muunnos": {
-    "jalki": "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa).",
-    "tila": "tarkistettava: K1, K4, K5, K9"
+    "jalki": "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa). Jokien viive puuttuu → joilla sovellus näyttää puutteen (päätös 8.12.2026).",
+    "tila": "tarkistettava: K5"
    },
    "kortti": {
     "perustelu": "Pohjois-Ruotsin matalassa (0,3–0,5 m) tummavetisessä järvessä kuoriutuminen alkoi n. 10 vrk jäidenlähdöstä ja keskittyi lyhyeen jaksoon (Danell & Sjöberg). Norjassa surviaissääsket nostavat taimenen erityisesti heti jäidenlähdön jälkeen (Villmarksliv). P-Amerikassa osa lajeista alkoi kuoriutua jo ennen kuin jää oli kokonaan lähtenyt ja osa 2 vrk sen jälkeen (Findley Lake). Viive riippuu järven lämpenemisestä: matala tumma järvi lämpenee nopeasti (Danell & Sjöberg), syvä hitaammin (oma johdos). Boreaalisilla järvillä kuoriutuminen oli kuitenkin epäsäännöllistä, eikä järvien välinen vaihtelu seurannut ilman lämpöä (Ruotsi), joten ennuste on karkea. Jokikohteilla laukaisija on termisen kevään alku kuten hankikorrilla (päätös 1.12.2026), koska järven jäidenlähtö ei kuvaa jokia, jotka voivat olla osin sulana koko talven.",
@@ -4471,7 +4471,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU järvihavainto → lajilista 'touko–syys' → 1.5.–30.9. (rannikko: toukokuun puolivälistä syyskuulle).",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Sukupolvien määrä riippuu lämmöstä ja kasvaa etelään päin (Venäjä): Karjalan Syamozerossa (n. 62° N) yksi sukupolvi ja kevätkuoriutuminen, Rybinskin tekojärvessä (58° N) kevät- ja vajaa kesä–syyskuoriutuminen, Moskovan seudulla kaksi täyttä. Suomen rannikolla kuoriutumista on toukokuun puolivälistä syyskuulle (Palmén & Aho 1966, Mikkola 1980:n mukaan), joten kausi on pitkä tai sukupolvia on useampi. Järvellä laskenta alkaa jäidenlähdöstä. Laboratoriokokeissa surviaissääskien kuoriutumista näytti ohjaavan pikemmin kynnyslämpötila kuin kertynyt lämpösumma (Dickson & Walker), joten vaihtoehto on veden lämpötila. Toukat elävät rehevien järvien syvänteissä (Etelä-Suomi), jotka lämpenevät pintaa hitaammin (oma johdos).",
@@ -4629,7 +4629,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'syys–loka' → 1.9.–31.10. L ja F: 'PUUTTUU'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Syyslajina kiinteä ikkuna projektin säännön mukaan (oma johdos). Erillistä syksyn kuoriutumishuippua ei löytynyt pohjoismaisista järvistä: surviaissääsket kuoriutuvat koko avovesikauden (Norja), Øvre Heimdalsvatnissa syyskuun puoliväliin, Fjellfrøsvatnissa koteloita vähän vielä marraskuussa (Pohjois-Norja), ja Tvärminnessä usealla lajilla elokuun sukupolvi (Etelä-Suomi). Lämpösumman vaikutusta syksyn kuoriutumiseen ei löytynyt. Rivi pidetään erillään kesän surviaisista (päätös 1.12.2026): oletus on, että syksyllä kuoriutuu oma lajisto, vaikka erillistä huippua ei löytynyt.",
@@ -4710,7 +4710,7 @@
    ],
    "muunnos": {
     "jalki": "E: lajilista 'touko–elo, huippu kesä–heinä' → 1.5.–31.8. L: Pohjois-Ruotsin joet (myös Tornionjoki) 'lentävät toukokuusta ... purevia kesä–elokuussa' → 1.5.–31.8. F: Tenojoki 1995 toukat ja aikuiset taimenen ravintona 'heinäkuussa' → 1.7.–31.7.",
-    "tila": "tarkistettava: K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Kotelovaihe kestää Kaltisjokkissa 6–7 vrk ja riippuu lämpötilasta (Ruotsin Lappi), ja virran lämpötila ratkaisee toukkien kuoriutumisen ajan ja kehitysnopeuden (P-Amerikka). Laskujoissa lämpö seuraa yläpuolisen järven pintavettä (suunnitelman vesityyppi). Nipun lajeilla on eri ajoitukset ja osalla useampi sukupolvi: Pohjois-Ruotsissa toukkina talvehtivat lajit lentävät toukokuusta, M. lyra kesäkuun lopusta heinäkuun alkuun ja S. reptans heinäkuussa; Vuoksella S. pusillumilla on kaksi lentävää sukupolvea kesässä. Yksi ikkuna on siksi karkea (oma johdos). Kynnystä ei löytynyt.",
@@ -4789,7 +4789,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a 'Lentoaika Suomessa: ... pääasiassa kesäkuussa'; lajilista 'kesä' → 1.6.–30.6. L: Vittangi 1972 yksi kuoriutumishuippu juhannuksena (yksi vuosi) → PUUTTUU. F: 'PUUTTUU ajoitus'.",
-    "tila": "tarkistettava: K1, K3"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Ryhmän yleisimmät lajit (keihästytönkorento ym.) ovat varhaisia: Ruotsin Lapissa lähes kaikki toukat talvehtivat viimeisessä toukkavaiheessa ja kuoriutuvat yhdessä hyvin synkronoidussa huipussa, Etelä-Ruotsissa kuoriutuminen kestää n. kuukauden (Norling 1984). Kun talvehtimisvaihe on saavutettu, kevään lämpö ratkaisee ajoituksen (oma johdos). P-Amerikan aineistossa lämpösummalla oli kuoriutumisen ajoitukseen suurin vaikutus, päivänpituudella ja sateella pienempi (P-Amerikka). Ruotsissa lyhytaikainen lämpötilan vaihtelu selitti vahvimmin varhaisimman lajin, keihästytönkorennon, runsautta (Ruotsi). Sirokeijukorento erotettu omalle rivilleen 1.12.2026, koska se talvehtii munana ja kuoriutuu n. kuukautta myöhemmin (Uumaja).",
@@ -4860,7 +4860,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'heinä' → 1.7.–31.7. (Nokia 10.–12.7.2019).",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Sirokeijukorento talvehtii munana (diapaussi), ja munat kuoriutuvat keväällä (Ruotsi); toukkavaihe kestää keijukorennoilla vain 2–3 kk (Britannia). Kuoriutumisen ajoitus riippuu siis kevään ja alkukesän lämmöstä (oma johdos). Pohjoisissa populaatioissa munien ja aikuisten kuoriutuminen oli varhaista ja hyvin synkronoitua (Eurooppa, leveysastegradientti; tiivistelmä). Erotettu tytönkorentojen nipusta 1.12.2026, koska kuoriutuu n. kuukautta myöhemmin.",
@@ -4931,7 +4931,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'kesä–elo (aikuiset)' → 1.6.–31.8.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Toukat kehittyvät 1–2 vuotta, ja kehitysnopeus riippuu lämpötilasta (Ruotsi, Store Mosse -raportti saksalaisten lähteiden mukaan); neidonkorennon toukka kehittyy kaksi vuotta (Eurooppa). P-Amerikan aineistossa Calopteryx kuoriutui aiemmin lämpösumman mukaan (P-Amerikka, haun ote katkeaa). Siksi laukaisijaksi lämpösumma (oma johdos).",
@@ -5002,7 +5002,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'kuoriutuminen kesä–heinä' → 1.6.–31.7. Toukat koko kauden ei ole oma ikkuna.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Myöhään lentävillä ukonkorennoilla päivänpituus ja lämpötila säätelevät yhdessä kuoriutumista. Pohjoisessa siniukonkorennolla on päivänpituuden ohjaama diapaussi lähes kaikissa toukkavaiheissa, ja talvehtimiskoko voi muuttua paikallisen lämpötilan mukaan (Norling 1984, Ruotsi). Lämpösumma selittää siksi ajoituksesta vain osan (oma johdos). Pohjois-Ruotsin ensimmäiset kuoriutumiset olivat ukonkorennoilla 8–10 vrk Puolaa myöhemmin, kevätlajeilla 20–30 vrk (Johansson ym. 2010). Toukka on tarjolla koko avovesikauden (kehitys 2–5 v), joten ikkuna koskee vain kuoriutumisvaellusta (oma johdos).",
@@ -5073,7 +5073,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'kuoriutuminen touko–kesä' → 1.5.–30.6. (lento alkaa toukokuun lopussa).",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Rivin kevätlajeilla (pikkulampikorento on Corbetin 'klassinen kevätlaji') vain viimeisessä toukkavaiheessa talvehtineet kuoriutuvat keväällä; Etelä-Ruotsissa kuoriutuminen alkaa toukokuun lopussa, ja pohjoisessa sen odotetaan olevan aikaisempaa ja synkronoidumpaa (Norling 1984). Pohjois-Ruotsin ensimmäiset kuoriutumiset olivat kevätlajeilla 20–30 vrk Puolaa myöhemmin (Johansson ym. 2010), mikä sopii kevään lämmön ohjaamaan ajoitukseen (oma johdos). Syyskorennot (Sympetrum) rajattu riviltä pois 1.12.2026, koska ne kuoriutuvat selvästi myöhemmin (Uumajassa 19.7.).",
@@ -5152,7 +5152,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU → lajilista 'elo–loka' → 1.8.–31.10. L ja F: 'PUUTTUU'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Aikuisia on vedessä koko kauden: pikkumalluaiset talvehtivat yleensä aikuisina, uusi sukupolvi munii heinäkuun puolivälistä loppuun, kehitys kestää 2–4 kk ja uusia aikuisia on syyskuusta (Britannia, Southwood & Lestonin mukaan; ei luettu). Taimenen ravintona pikkumalluaiset korostuvat elo–syyskuussa (Norja). Merkitys on siis loppukesän ja syksyn ilmiö, ja projektin syyslajisäännön mukaan laukaisija on kiinteä ikkuna (oma johdos).",
@@ -5231,7 +5231,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU lentopäivät → lajilista 'heinä–syys' → 1.7.–30.9. L ja F: 'PUUTTUU'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Lämpimissä paikoissa (kaupungit, lämpöä varaavat rakenteet) pesät lensivät n. 3 vrk aiemmin (Britannia, Hart ym. 2018), joten kertyvä lämpö näyttää aikaistavan kautta; siksi laukaisijaksi lämpösumma (oma johdos). Yksittäisen lentopäivän ratkaisee paikallinen sää: leveys- ja pituuspiiri selittivät ajoituksen vaihtelusta vain n. 1 %, ja huiput vaihtelivat vuosittain (Britannia, Hart ym. 2018). Sovellus voi näyttää kauden, ei lentopäivää.",
@@ -5544,7 +5544,7 @@
    ],
    "muunnos": {
     "jalki": "E: 2a PUUTTUU lentoajat → lajilista 'kesä–heinä' → 1.6.–31.7. L: 'lajit ja ajoitus PUUTTUU'.",
-    "tila": "tarkistettava: K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Turilaiden aikuiset nousevat maasta touko–kesäkuussa ja parveilevat 1–3 viikkoa (Norja, SNL), juhannusturilas juhannuksen tienoilla (Norja; Tanska). Kyse on kevään ja alkukesän kuoriutumisesta, joten laukaisijaksi lämpösumma (oma johdos). Kesäturilaan kehitys kestää yleensä 4 vuotta (3–5) (Eurooppa) ja Tanskassa 5 vuotta, joten massalennot toistuvat jaksoittain, eikä sovellus voi ennustaa niitä.",
@@ -5620,7 +5620,7 @@
    ],
    "muunnos": {
     "jalki": "L ja F: rivi vain pohjoisessa → lajilista 'kesä' = kesäkuu → 1.6.–30.6. (Pohjois-Skandinavia: munat kuoriutuvat toukokuun puolivälissä, toukat täysikasvuisia kesä–heinäkuun vaihteessa).",
-    "tila": "tarkistettava: K1, K2"
+    "tila": "selvä (päätökset 8.12.2026)"
    },
    "kortti": {
     "perustelu": "Munat kuoriutuvat koivun lehtien puhjetessa; pohjoiset kannat kuoriutuvat pienemmällä lämpösummalla kuin eteläiset, mikä sovittaa kuoriutumisen lehtien puhkeamiseen (Fält-Nardmann ym. 2016). Toukkien kehityksen kesto riippuu lämpötilasta ja ravinnosta (Pohjois-Norja, UiT). Siksi laukaisija on lämpösumma, ja ikkuna kattaa kuoriutumisesta koteloitumiseen (oma johdos).",

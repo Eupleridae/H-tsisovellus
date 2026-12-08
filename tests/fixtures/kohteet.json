@@ -1,20 +1,236 @@
 {
- "huom": "Testikohteet: Vesimalli-välilehden kohta 5 (SYKE Paikka_Id) ja Siikakoski (Bagge 1995). Koordinaatit SYKE:n Paikka-rajapinnasta (KoordLat/KoordLong muodossa AAMMSS), haettu 7.12.2026. Siikakosken koordinaatti on likimääräinen (Konneveden lasku, Sirkkamäentie 221).",
- "ilmaJakso": { "alku": "1990-09-01", "loppu": "2024-12-31" },
+ "huom": "Testikohteet: Vesimalli-välilehden kohta 5 (SYKE Paikka_Id) ja Siikakoski (Bagge 1995). Koordinaatit SYKE:n Paikka-rajapinnasta (KoordLat/KoordLong muodossa AAMMSS), haettu 7.12.2026. Siikakosken koordinaatti on likimääräinen (Konneveden lasku, Sirkkamäentie 221). Jyväskylä on E-Suomen lämpösummasiirron viitepaikka (päätös 8.12.2026), koordinaatti kaupungin keskusta.",
+ "ilmaJakso": {
+  "alku": "1990-09-01",
+  "loppu": "2024-12-31"
+ },
  "kohteet": [
-  { "id": "nasijarvi_kyronlahti", "nimi": "Näsijärvi, Kyrönlahti", "lat": "614242", "lon": "233317", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "sykeVesi": 1694, "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "paijanne_paijatsalo", "nimi": "Päijänne, Päijätsalo", "lat": "612803", "lon": "253524", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "sykeVesi": 3094, "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "ala_rieveli", "nimi": "Ala-Rieveli", "lat": "612007", "lon": "261216", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "sykeVesi": 2602, "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "kilpisjarvi", "nimi": "Kilpisjärvi", "lat": "690257", "lon": "204737", "alue": "Lappi", "vesityyppi": "iso_jarvi", "sykeVesi": 1708, "jaaHavainto": "Kilpisjärvi", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "tuusulanjarvi", "nimi": "Tuusulanjärvi", "lat": "602451", "lon": "250223", "alue": "E-Suomi", "vesityyppi": "pieni_jarvi", "sykeVesi": 2648, "jaaHavainto": "Tuusulanjärvi", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "kuivajarvi", "nimi": "Kuivajärvi (Tammela)", "lat": "604654", "lon": "235030", "alue": "E-Suomi", "vesityyppi": "pieni_jarvi", "sykeVesi": 2606, "jaaHavainto": "Kuivajärvi (Tammela)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "kevojarvi", "nimi": "Kevojärvi (Utsjoki)", "lat": "694521", "lon": "270027", "alue": "Lappi", "vesityyppi": "pieni_jarvi", "sykeVesi": 1711, "jaaHavainto": "Kevojärvi (Utsjoki)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "pielisjoki", "nimi": "Pielisjoki, Joensuu", "lat": "623554", "lon": "294614", "alue": "E-Suomi", "vesityyppi": "koski", "ylajarvi": "iso_jarvi", "sykeVesi": 1660, "vuodet": [2023, 2024] },
-  { "id": "oulankajoki", "nimi": "Oulankajoki", "lat": "662208", "lon": "291855", "alue": "E-Suomi", "vesityyppi": "pieni_joki", "sykeVesi": 1717, "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "nasijarvi_tampere", "nimi": "Näsijärvi, Tampere", "lat": "613030", "lon": "234633", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "jaaHavainto": "Näsijärvi (Tampere)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "paijanne_sysma", "nimi": "Päijänne, Sysmä", "lat": "612842", "lon": "253751", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "jaaHavainto": "Päijänne (Sysmä)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "vesijarvi_lahti", "nimi": "Vesijärvi, Lahti", "lat": "605939", "lon": "253904", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "jaaHavainto": "Vesijärvi (Lahti)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "langelmavesi", "nimi": "Längelmävesi, Kaivanto", "lat": "612504", "lon": "240902", "alue": "E-Suomi", "vesityyppi": "iso_jarvi", "jaaHavainto": "Längelmävesi (Kaivanto)", "vuodet": [2021, 2022, 2023, 2024] },
-  { "id": "siikakoski", "nimi": "Siikakoski (Konneveden lasku)", "lat": "623700", "lon": "261800", "alue": "E-Suomi", "vesityyppi": "koski", "ylajarvi": "iso_jarvi", "ilmaJakso": { "alku": "1982-09-01", "loppu": "2020-12-31" }, "vuodet": [1983] }
+  {
+   "id": "nasijarvi_kyronlahti",
+   "nimi": "Näsijärvi, Kyrönlahti",
+   "lat": "614242",
+   "lon": "233317",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "sykeVesi": 1694,
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "paijanne_paijatsalo",
+   "nimi": "Päijänne, Päijätsalo",
+   "lat": "612803",
+   "lon": "253524",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "sykeVesi": 3094,
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "ala_rieveli",
+   "nimi": "Ala-Rieveli",
+   "lat": "612007",
+   "lon": "261216",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "sykeVesi": 2602,
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "kilpisjarvi",
+   "nimi": "Kilpisjärvi",
+   "lat": "690257",
+   "lon": "204737",
+   "alue": "Lappi",
+   "vesityyppi": "iso_jarvi",
+   "sykeVesi": 1708,
+   "jaaHavainto": "Kilpisjärvi",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "tuusulanjarvi",
+   "nimi": "Tuusulanjärvi",
+   "lat": "602451",
+   "lon": "250223",
+   "alue": "E-Suomi",
+   "vesityyppi": "pieni_jarvi",
+   "sykeVesi": 2648,
+   "jaaHavainto": "Tuusulanjärvi",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "kuivajarvi",
+   "nimi": "Kuivajärvi (Tammela)",
+   "lat": "604654",
+   "lon": "235030",
+   "alue": "E-Suomi",
+   "vesityyppi": "pieni_jarvi",
+   "sykeVesi": 2606,
+   "jaaHavainto": "Kuivajärvi (Tammela)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "kevojarvi",
+   "nimi": "Kevojärvi (Utsjoki)",
+   "lat": "694521",
+   "lon": "270027",
+   "alue": "Lappi",
+   "vesityyppi": "pieni_jarvi",
+   "sykeVesi": 1711,
+   "jaaHavainto": "Kevojärvi (Utsjoki)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "pielisjoki",
+   "nimi": "Pielisjoki, Joensuu",
+   "lat": "623554",
+   "lon": "294614",
+   "alue": "E-Suomi",
+   "vesityyppi": "koski",
+   "ylajarvi": "iso_jarvi",
+   "sykeVesi": 1660,
+   "vuodet": [
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "oulankajoki",
+   "nimi": "Oulankajoki",
+   "lat": "662208",
+   "lon": "291855",
+   "alue": "E-Suomi",
+   "vesityyppi": "pieni_joki",
+   "sykeVesi": 1717,
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "nasijarvi_tampere",
+   "nimi": "Näsijärvi, Tampere",
+   "lat": "613030",
+   "lon": "234633",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "jaaHavainto": "Näsijärvi (Tampere)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "paijanne_sysma",
+   "nimi": "Päijänne, Sysmä",
+   "lat": "612842",
+   "lon": "253751",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "jaaHavainto": "Päijänne (Sysmä)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "vesijarvi_lahti",
+   "nimi": "Vesijärvi, Lahti",
+   "lat": "605939",
+   "lon": "253904",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "jaaHavainto": "Vesijärvi (Lahti)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "langelmavesi",
+   "nimi": "Längelmävesi, Kaivanto",
+   "lat": "612504",
+   "lon": "240902",
+   "alue": "E-Suomi",
+   "vesityyppi": "iso_jarvi",
+   "jaaHavainto": "Längelmävesi (Kaivanto)",
+   "vuodet": [
+    2021,
+    2022,
+    2023,
+    2024
+   ]
+  },
+  {
+   "id": "siikakoski",
+   "nimi": "Siikakoski (Konneveden lasku)",
+   "lat": "623700",
+   "lon": "261800",
+   "alue": "E-Suomi",
+   "vesityyppi": "koski",
+   "ylajarvi": "iso_jarvi",
+   "ilmaJakso": {
+    "alku": "1982-09-01",
+    "loppu": "2020-12-31"
+   },
+   "vuodet": [
+    1983
+   ]
+  },
+  {
+   "id": "jyvaskyla",
+   "nimi": "Jyväskylä (E-Suomen viitepaikka)",
+   "lat": "621433",
+   "lon": "254450",
+   "alue": "E-Suomi",
+   "viite": true,
+   "ilmaJakso": {
+    "alku": "1990-09-01",
+    "loppu": "2020-12-31"
+   },
+   "vuodet": []
+  }
  ]
 }

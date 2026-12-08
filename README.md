@@ -35,16 +35,17 @@ Sovellus näyttää, milloin taimenen perhokalastukselle tärkeät ravintokohtee
 Päätökset ja kaavat ovat suunnitelmassa ja Vesimalli-välilehdellä. Toteutuksen yksityiskohdat:
 
 - **Vertailukausi** 1991–2020, **lämpösumman pohja** 0 °C (Σ max(0, Ta)); joilla laskenta alkaa 1.3., järvillä ja koskilla (yläpuolisen) järven arvioidusta jäidenlähdöstä (päätökset 7.12.2026). Koskella lämpösumma alkaa yläpuolisen järven jäidenlähdöstä, koska koski käyttää vesimallissa järven parametreja ja jäidenlähtöä.
-- **Lämpösummasiirto**: ikkunan alku- ja loppupäivän keskimääräisen vuoden lämpösumma haetaan kohteen vertailukauden keskikäyrästä (vuosien käyrien keskiarvo päivittäin); tämän vuoden ikkuna alkaa päivänä, jona kohteen lämpösumma saavuttaa saman arvon. Jos päivä on ennen keskimääräistä laskennan alkua (summa 0), ikkunaa siirretään alkupäivien erotuksella.
+- **Lämpösummasiirto**: ikkunan alku- ja loppupäivän keskimääräisen vuoden lämpösumma haetaan vertailukauden keskikäyrästä (vuosien käyrien keskiarvo päivittäin); tämän vuoden ikkuna alkaa päivänä, jona kohteen lämpösumma saavuttaa saman arvon. Jos päivä on ennen keskimääräistä laskennan alkua (summa 0), ikkunaa siirretään alkupäivien erotuksella.
+- **Viitepaikka** (päätös 8.12.2026): E-Suomen keskikäyrä lasketaan Jyväskylän säästä (`VIITEPAIKAT` tiedostossa `src/model.js`) kohteen omilla malliparametreilla, koska E-Suomen ikkunat perustuvat enimmäkseen Keski-Suomen lähteisiin. Etelän kohteessa ikkuna on siis tavallisenakin vuonna kalenteria aiemmin ja pohjoisemmassa myöhemmin. Lapissa ja Finnmarkissa keskikäyrä lasketaan kohteen omasta säästä. Jyväskylän keskikäyrät vesityypeittäin voi laskea valmiiksi dataan, jolloin sovelluksen ei tarvitse hakea Jyväskylän 30 vuoden säätä (vaihe 2).
 - **Keskimääräinen vuosi** tallennetaan tavallisen vuoden päiväindeksillä (karkausvuonna 29.2. yhdistetään 28.2:een), jotta kalenteripäivät osuvat kohdalleen.
 - **Tuleva kausi**: havaintojen ja ennusteen jälkeiset päivät täytetään kohteen ilmastonormaalilla (vertailukauden keskiarvo kalenteripäivittäin, tasoitus ±7 vrk). Tämän vuoden poikkeama siis säilyy, mutta ei kasva.
 - **Jäidenlähtö**: FDD lasketaan 1.10.–28.2. (karkauspäivä ei kuulu summaan), PDD 1.3. alkaen; haku 31.8. asti.
 - **Terminen kevät**: vuorokausikeskilämpötilojen summa edellisen syyskuun alusta, kevät alkaa summan minimiä seuraavana päivänä (tarkastelu 31.7. asti). Jos minimi on ennen joulukuuta, termistä talvea ei ollut ja kevään alkua ei lasketa.
 - **Veden lämpötila**: alkupäivän arvo on Tw0 (järvet: jäidenlähtö, joet: 1.1. ja 0 °C), ja laskenta etenee seuraavasta päivästä. Tw ≥ 0 rajoittaa myös mallin tilaa. Vuoden päivä pv on 1-pohjainen (1.1. = 1).
 - **Kynnyspäivät** määritetään keskitetystä 3 vrk keskiarvosta (kuten Vesimalli-välilehden testeissä). Laskevan veden kynnys haetaan vuoden huipun jälkeen.
-- **Kynnysväli** (esim. 6–7 °C) muunnetaan välin ensimmäiseksi reunaksi: nousevassa alaraja, laskevassa yläraja (tarkistettavana, K4).
-- **Tapahtumaan sidottu ikkuna** (jäidenlähtö, vesi, terminen kevät): kesto sarakkeen säännöstä, muuten kalenteri-ikkunan pituus (merkintä "kesto kalenteri-ikkunasta").
-- **Puuttuva viive tai kynnys**: `OLETUKSET` tiedostossa `src/model.js` (johda viive kalenterista / näytä kalenteri siirtämättä). Molemmat merkitään ikkunaan. Odottavat vahvistusta (K9, K10).
+- **Kynnysväli** (esim. 6–7 °C) muunnetaan välin ensimmäiseksi reunaksi: nousevassa alaraja, laskevassa yläraja (päätös 8.12.2026).
+- **Tapahtumaan sidottu ikkuna** (jäidenlähtö, vesi, terminen kevät): kesto sarakkeen säännöstä, muuten kalenteri-ikkunan pituus (merkintä "kesto kalenteri-ikkunasta"; avoin kysymys K5).
+- **Puuttuva viive tai kynnys**: ikkunaa ei lasketa, vaan sovellus näyttää puutteen (päätökset 8.12.2026). Vaihtoehdot (johdettu viive, kalenteri siirtämättä) ovat yhä `OLETUKSET`-vakion takana testejä varten.
 - **Lajin tunniste** on `L` + lajilistan rivinumero (esim. `L2`). Jos lajilistan rivejä siirretään, tunnisteet muuttuvat.
 
 ## Testit

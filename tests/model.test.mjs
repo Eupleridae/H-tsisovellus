@@ -4,7 +4,7 @@ import { dateOf, dayNum, doy, iso } from '../src/dates.js';
 import {
   jaidenlahto, terminenKevat, lamposumma, vedenLampotila, nouseeYli, laskeeAlle, keskiarvo3,
   kohteenParametrit, vuodenTila, keskimaarainenVuosi, siirraLamposummalla, lajinIkkunat, pvTavallinen,
-  ilmastonormaali, sarja, taydennetty,
+  ilmastonormaali, sarja, taydennetty, viitepaikka,
 } from '../src/model.js';
 import { readFileSync } from 'node:fs';
 
@@ -158,15 +158,17 @@ test('lajin ikkunat säännöittäin', () => {
   const muikku = yksi(laji(S('vesiLaskee', { kynnys: 7, loppuKynnys: 3 }), {}));
   assert.ok(muikku.alku > dateOf(2023, 8, 15) && muikku.loppu > muikku.alku, `${iso(muikku.alku)}–${iso(muikku.loppu)}`);
 
-  const eiKynnysta = yksi(laji(S('vesiNousee')));
-  assert.equal(iso(eiKynnysta.alku), '2023-06-01');
-  assert.ok(eiKynnysta.merkinnat[0].startsWith('kynnys puuttuu'));
-  const eiKynnystaPuute = lajinIkkunat(laji(S('vesiNousee')), kohde, nyt, ka, par, { puuttuvaKynnys: 'puute' })[0];
-  assert.equal(eiKynnystaPuute.puuttuu, 'kynnys puuttuu');
-
-  const tk = yksi(laji(S('terminenKevat')));
+  // Puuttuva kynnys tai viive → puute (päätökset 8.12.2026); vaihtoehdot toimivat yhä
+  assert.equal(yksi(laji(S('vesiNousee'))).puuttuu, 'kynnys puuttuu');
+  const eiKynnystaKal = lajinIkkunat(laji(S('vesiNousee')), kohde, nyt, ka, par, { puuttuvaKynnys: 'kalenteri' })[0];
+  assert.equal(iso(eiKynnystaKal.alku), '2023-06-01');
+  assert.ok(eiKynnystaKal.merkinnat[0].startsWith('kynnys puuttuu'));
+  assert.equal(yksi(laji(S('terminenKevat'))).puuttuu, 'viive puuttuu');
+  const tk = lajinIkkunat(laji(S('terminenKevat')), kohde, nyt, ka, par, { puuttuvaViive: 'johda' })[0];
   assert.ok(Math.abs(tk.alku - dateOf(2023, 6, 1)) <= 1); // keskimääräinen vuosi → ei siirtoa
   assert.ok(tk.merkinnat.includes('viive johdettu kalenteri-ikkunasta'));
+  const tkViive = yksi(laji(S('terminenKevat', { viive: 10, kesto: 5 })));
+  assert.equal(tkViive.alku, nyt.terminenKevat + 10);
 
   const puuttuu = yksi(laji(S('lamposumma'), { 'E-Suomi': { puuttuu: true } }));
   assert.equal(puuttuu.puuttuu, 'ajoitus puuttuu alueelta');
@@ -182,6 +184,22 @@ test('lajin ikkunat säännöittäin', () => {
   // Alue tai vesityyppi ei täsmää → null
   assert.equal(lajinIkkunat(laji(S('kiintea'), undefined, { alueet: ['Lappi'] }), kohde, nyt, ka, par), null);
   assert.equal(lajinIkkunat(laji(S('kiintea'), undefined, { vesityyppi: 'joki' }), kohde, nyt, ka, par), null);
+});
+
+test('viitepaikka: kohdetta lämpimämpi viite siirtää E-Suomen ikkunaa', () => {
+  assert.equal(viitepaikka('E-Suomi').nimi, 'Jyväskylä');
+  assert.equal(viitepaikka('Lappi'), null);
+  const kohde = { alue: 'E-Suomi', vesityyppi: 'pieni_joki' };
+  const par = kohteenParametrit(kohde, vm);
+  const viite = sini(3, 14); // viitepaikan ilmasto
+  const kaViite = keskimaarainenVuosi(viite, par, { alku: 2001, loppu: 2005 });
+  const lj = laji(S('lamposumma'));
+  // Kohde 2 °C viitettä lämpimämpi joka vuosi: tavallisenakin vuonna ikkuna on aiemmin kuin kalenterissa
+  const lammin = lajinIkkunat(lj, kohde, vuodenTila(sini(3, 14, 2), 2023, par), kaViite, par)[0];
+  assert.ok(lammin.alku < dateOf(2023, 6, 1) - 5, iso(lammin.alku));
+  // Kohde = viite → kalenteri-ikkuna
+  const sama = lajinIkkunat(lj, kohde, vuodenTila(viite, 2023, par), kaViite, par)[0];
+  assert.ok(Math.abs(sama.alku - dateOf(2023, 6, 1)) <= 1);
 });
 
 test('ilmastonormaali ja täydennys', () => {
