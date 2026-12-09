@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hätsisovellus – kuvien saatavuus iNaturalistissa</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #14161a); --ink: light-dark(#1b1d21, #e8e6e1); --muted: light-dark(#5d6168, #a3a7ad); --line: light-dark(#dedad2, #2c3036); --ok: light-dark(#1d6b3a, #6fd398); --bad: light-dark(#a3261b, #ff8f80); --accent: light-dark(#0f5d73, #6cc4dc); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 24px; line-height: 1.15; margin: 0 0 8px; }
+  p { margin: 0 0 12px; color: var(--muted); }
+  .rivi { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
+  button { font: inherit; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); font-weight: 600; }
+  button.toissij { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .45; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
+  #tila { font-weight: 600; margin: 8px 0; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kuvien saatavuus iNaturalistissa</h1>
+  <p>Laskee elinvaiheella merkittyjen tutkimustason havaintojen määrän (CC-lisensoidut kuvat) tasoittain: laji (kaikkialta), suku (Eurooppa, kaikkialta) ja heimo (Eurooppa). Taso on käytettävissä, kun havaintoja on vähintään 3. Oletuksena tarkistetaan sarakkeen 12c subimagot (<em>tarkistamatta</em>); <code>?kaikki</code> tarkistaa kaikki elinvaiheet (n. 10 min).</p>
+  <p>Kopioi lopuksi tulos ja liitä se Clauden keskusteluun, niin saatavuus kirjataan lajilistan Lajikortit-välilehdelle.</p>
+  <div class="rivi">
+    <button id="hae">Tarkista</button>
+    <button id="kopioi" class="toissij" disabled>Kopioi tulos</button>
+  </div>
+  <div id="tila">Valmiina.</div>
+  <div class="scroll"><table><thead><tr><th>Laji</th><th>Vaihe</th><th>Sarake</th><th>Laji</th><th>Suku EU</th><th>Suku</th><th>Heimo EU</th><th>Tulos</th></tr></thead><tbody id="rivit"></tbody></table></div>
+</main>
+<script type="module">
+import { ratkaiseTaksonit, haeJson, havaintoUrl, hakuTasot, KYNNYS, EUROOPPA } from '../src/kuvat.js';
+
+const kaikki = new URLSearchParams(location.search).has('kaikki');
+const $ = (s) => document.querySelector(s);
+const tulokset = [];
+const nimi = (t) => (t.taso === 'suku' ? (t.paikka === EUROOPPA ? 'suku EU' : 'suku') : t.taso === 'heimo' ? 'heimo EU' : 'laji');
+
+$('#hae').onclick = async () => {
+  $('#hae').disabled = true;
+  try {
+    const { lajit } = await (await fetch('../data/lajit.json')).json();
+    $('#tila').textContent = 'Haetaan taksoneja…';
+    const { taksonit, virheet } = await ratkaiseTaksonit(lajit, { pakota: true });
+    const tehtavat = lajit.flatMap((l) => l.kuvat.vaiheet.filter((v) => kaikki || v.saatavuus === 'tarkistamatta').map((v) => ({ l, v })));
+    let i = 0;
+    for (const { l, v } of tehtavat) {
+      $('#tila').textContent = `${++i}/${tehtavat.length}: ${l.kuvat.edustaja} (${v.vaihe})`;
+      const t = taksonit[l.id];
+      // Kaikki tasot lajista alkaen (myös sarakkeen tasoa ylemmät), jotta saraketta voi verrata.
+      const tasot = hakuTasot('laji', t);
+      const maarat = {};
+      for (const taso of tasot) {
+        const j = await haeJson(havaintoUrl({ taksoni: taso.taksoni.id, paikka: taso.paikka, vaihe: v.vaihe, koko: 1 }));
+        maarat[nimi(taso)] = j.total_results ?? 0;
+      }
+      const loydetty = ['laji', 'suku EU', 'suku', 'heimo EU'].find((k) => (maarat[k] ?? 0) >= KYNNYS) ?? 'ei kuvaa';
+      const tulos = loydetty === 'suku EU' ? 'suku' : loydetty === 'heimo EU' ? 'heimo' : loydetty;
+      tulokset.push({ lajilistanRivi: l.rivi, laji: l.kuvat.edustaja, vaihe: v.vaihe, sarake: v.saatavuus, maarat, tulos });
+      const td = (k) => `<td class="n">${maarat[k] ?? '–'}</td>`;
+      $('#rivit').insertAdjacentHTML('beforeend', `<tr><td>${l.kuvat.edustaja}</td><td>${v.vaihe}</td><td>${v.saatavuus}</td>${td('laji')}${td('suku EU')}${td('suku')}${td('heimo EU')}<td class="${tulos === v.saatavuus ? 'ok' : 'bad'}">${tulos}</td></tr>`);
+    }
+    $('#tila').textContent = `Valmis: ${tulokset.length} elinvaihetta.${virheet.length ? ` Taksonivirheet: ${virheet.join('; ')}` : ''}`;
+    $('#kopioi').disabled = false;
+  } catch (e) {
+    $('#tila').innerHTML = `<span class="bad">Virhe: ${e.message}</span>`;
+  }
+  $('#hae').disabled = false;
+};
+$('#kopioi').onclick = () => navigator.clipboard.writeText(JSON.stringify({ haettu: new Date().toISOString(), kynnys: KYNNYS, tulokset }, null, 1)).then(() => ($('#tila').textContent = 'Kopioitu.'));
+</script>
+</body>
+</html>

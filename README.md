@@ -14,6 +14,8 @@ Sovellus näyttää, milloin taimenen perhokalastukselle tärkeät ravintokohtee
 | `src/nakymat.js` | Näkymien HTML puhtaina funktioina (Nyt ja seuraavaksi, aikajana, lajikortti, kohteet) |
 | `src/tilanne.js` | Kohteen tilanne valittuna päivänä: ikkunat ja niiden tila, vesi, jäidenlähtö, lämpösumma |
 | `src/saa.js`, `src/db.js` | Open-Meteo-haku ja välimuisti (IndexedDB) |
+| `src/kuvat.js` | Lajikorttien kuvat iNaturalistista: haku, lisenssisuodatus, tasot, valinnat ja tallennus laitteelle |
+| `sw.js`, `manifest.webmanifest`, `ikonit/` | Offline-tila (service worker) ja asennettavuus (PWA) |
 | `src/dates.js` | Päivämäärät kokonaislukuina (päiviä 1.1.1970 alkaen, UTC) |
 | `src/model.js` | Laskentamalli puhtaina funktioina (selain ja Node) |
 | `data/source/taulukko.json` | Tilannevedos taulukosta (revisio ja lukupäivä tiedostossa) |
@@ -23,10 +25,11 @@ Sovellus näyttää, milloin taimenen perhokalastukselle tärkeät ravintokohtee
 | `tests/*.test.mjs` | Testit (`node --test tests/*.test.mjs`) |
 | `tests/fixtures/` | Open-Meteo- ja SYKE-testiaineisto |
 | `tests/testisivu.html` | Hakee Open-Meteo-aineiston selaimessa (GitHub Pages) |
+| `tests/kuvasaatavuus.html` | Laskee iNaturalistista elinvaiheella merkittyjen kuvien määrät tasoittain (sarake 12c) |
 
 ## Datan kulku
 
-1. Taulukkoa muokataan Claude Docsissa. Lajikortit-välilehden sarakkeet 13a–13j ovat päivämääriksi muunnetut ikkunat ja koneluettavat laskentasäännöt (päätös 7.12.2026: muunnokset säilytetään taulukossa).
+1. Taulukkoa muokataan Claude Docsissa. Lajikortit-välilehden sarakkeet 13a–13j ovat päivämääriksi muunnetut ikkunat ja koneluettavat laskentasäännöt (päätös 7.12.2026: muunnokset säilytetään taulukossa). Sarakkeet 14a–14b ovat jäljiteltävä elinvaihe ja sen peruste (9.12.2026).
 2. Claude lukee taulukon Docs-työkalulla ja tallentaa vedoksen `data/source/taulukko.json` (työkalua ei voi kutsua skriptistä).
 3. `node scripts/generate.mjs` tuottaa sovelluksen datan. Skripti kaatuu, jos sarakkeet ovat siirtyneet tai solua ei voi jäsentää.
 4. `node scripts/viite.mjs` laskee E-Suomen viitevuoden uudelleen. Aja se aina, kun jäämallin parametrit muuttuvat; testi `viite.json vastaa laskentaa` kaatuu, jos tiedosto on vanhentunut.
@@ -58,7 +61,7 @@ Päätökset ja kaavat ovat suunnitelmassa ja Vesimalli-välilehdellä. Toteutuk
 
 Sovellus avataan GitHub Pagesissa repon juuresta (`index.html`). Ei build-vaihetta: selain lataa ES-moduulit ja `data/*.json`-tiedostot suoraan.
 
-- **Testitila**: `?testi=<kohde>&paiva=2024-06-15` näyttää vaiheen 1 testikohteen (`tests/fixtures/kohteet.json`) testiaineiston säällä ilman Open-Meteota. Lisäksi `&nakyma=aikajana`. Testitila ei tallenna mitään laitteelle. Linkit testikohteisiin ovat Kohteet-näkymässä.
+- **Testitila**: `?testi=<kohde>&paiva=2024-06-15` näyttää vaiheen 1 testikohteen (`tests/fixtures/kohteet.json`) testiaineiston säällä ilman Open-Meteota. Lisäksi `&nakyma=aikajana`. Testitila ei tallenna kohdetta eikä säädataa laitteelle; kuvat haetaan ja tallennetaan kuten tavallisesti. Testitila ei toimi ilman verkkoa, koska testiaineistoa ei tallenneta laitteelle. Linkit testikohteisiin ovat Kohteet-näkymässä.
 - **Viitevuosi valmiina**: E-Suomen keskimääräinen vuosi (Jyväskylä 1991–2020) on laskettu valmiiksi tiedostoon `data/viite.json`, joten sovelluksen ei tarvitse hakea Jyväskylän säätä. Muunnelmat: pieni järvi, iso järvi ja joki, koska keskimääräinen vuosi riippuu vain jäämallista (koski käyttää yläpuolisen järven muunnelmaa).
 - **Säädata**: kohteen arkisto haetaan kerran 1.9.1990 alkaen (Open-Meteo Historical, `temperature_2m_mean`, aikavyöhyke Europe/Helsinki kuten sovituksessa). Myöhemmin haetaan vain uudet päivät (12 h välein) ja ennuste (3 h välein; 14 menneen ja 16 tulevan päivän ennuste). Arkiston arvo voittaa, ennuste täyttää vain arkistosta puuttuvat päivät. Jos arkiston loppupäivä hylätään (HTTP 400), haetaan viikkoa lyhyempi jakso. Välimuisti on IndexedDB:ssä (`saa`), ja päivityksen epäonnistuessa näytetään viimeisin haku ja virhe.
 - **Kohteet** tallennetaan IndexedDB:hen (`kohteet`, valittu kohde `asetukset`). Paikkahaku: Open-Meteo Geocoding; koordinaatit voi kirjoittaa myös suoraan. Alue arvataan paikasta (Norja → Finnmark, Lapin maakunta tai koordinaateista lat ≥ 66 → Lappi, muuten E-Suomi), ja käyttäjä tarkistaa sen.
@@ -70,6 +73,25 @@ Sovellus avataan GitHub Pagesissa repon juuresta (`index.html`). Ei build-vaihet
 - **Luonnon merkit** näytetään käynnissä olevilta ja alkavilta lajeilta; vakiolause "täydennetään havaintolokista" poistetaan näkymästä.
 - Laskenta kestää Nodessa n. 13 ms, joten se tehdään kokonaan uudelleen aina, kun päivä tai kohde vaihtuu.
 
+## Kuvat ja offline-tila (vaihe 3)
+
+Päätökset ovat suunnitelman Kuvat-osiossa. Toteutuksen yksityiskohdat:
+
+- **Kuvia ei ole repossa.** Selain hakee ne iNaturalistista ja tallentaa laitteelle, joten sovellus ei levitä kuvia. Jokaisen kuvan alla näkyvät kuvaaja, lisenssi (linkki lisenssiin) ja linkki havaintoon.
+- **Haku** (iNaturalist API v1, `/observations`): tutkimustaso, `photo_license` = seitsemän CC-lisenssiä, elinvaihe `term_id=1` (toukka 6 ja 5 = larva ja nymph, kotelo 4, subimago 16, aikuinen 2, poikanen 8), järjestys `order_by=votes`, 30 havaintoa kerralla. Lisenssi tarkistetaan vielä kuvakohtaisesti; piilotetut ja tekijänoikeusilmoituksen saaneet kuvat ohitetaan. Havainnosta otetaan ensimmäinen kelpaava kuva.
+- **Koko**: kortilla `medium` (pidempi sivu 500 px), ruudukossa `small` (240 px). iNaturalist pienentää kuvat; `square`-kokoa (rajattu) ei käytetä, ja näkymä käyttää `object-fit: contain`.
+- **Tasot**: haku alkaa sarakkeen 12a–12e tasosta: laji (kaikkialta) → suku (Eurooppa, `place_id=97391`, sitten kaikkialta) → heimo (Eurooppa). Taso kelpaa automaattiseen valintaan, kun siinä on vähintään 3 merkittyä havaintoa. `tarkistamatta` alkaa lajista. `ei kuvaa`: ei automaattista kuvaa, vain ruudukko.
+- **Taksonit**: suku ja heimo luetaan lajin esivanhemmista (`/taxa/{id}`, 30 tunnistetta kutsussa). Jos iNaturalist-tunniste puuttuu (sarake 11c PUUTTUU), suku haetaan edustajalajin sukunimellä (tarkka nimi, eläinkunta).
+- **Ruudukko**: yhdeksän kuvan erissä ensin enintään kuusi elinvaiheella merkittyä, loput merkitsemättömiä (`without_term_id=1`, lajista tai, jos lajia ei ole, suvusta Euroopasta). Sama havainto näkyy vain kerran.
+- **Valinnat** (IndexedDB `kuvavalinnat`): automaattinen valinta tallennetaan, jotta kuva ei vaihdu itsestään; käyttäjän valinta lukitaan. Tyhjä automaattinen tulos haetaan uudelleen 30 vrk:n kuluttua. Haut ja taksonit tallennetaan (`kuvahaut`), jotta ruudukko ei hae samaa uudelleen.
+- **Tallennus laitteelle**: ensisijaisesti IndexedDB:hen (`kuvat`, vaatii kuvapalvelimelta CORS-luvan). Jos CORS-haku ei onnistu, kuva tallennetaan Cache Storageen (`hatsi-kuvat-v1`), josta service worker palvelee sen. Kortilla näkyvät kuvat tallennetaan automaattisesti; Kohteet → Kuvat → Lataa kuvat laitteelle hakee kaikki (n. 130 iNaturalist-kutsua, 2–3 min, n. 10 Mt).
+- **Kutsutiheys**: iNaturalist-kutsut jonossa vähintään 1,1 s välein; HTTP 429 → 10 s tauko ja yksi uusi yritys.
+- **Jäljiteltävä vaihe** (sarakkeet 14a–14b): kortin kuvat alkavat siitä. Jos vaihe on `?` (tulkinnanvarainen), kuvat ovat elinkierron järjestyksessä ja kortti kertoo sen.
+- **Kortin järjestys**: ajoitus, kuvat, tunnistus ja koko, perhot ja koukkukoko, elinvaiheet, laukaisija, vuorokausi, presentaatio, luonnon merkit, varmuus. Koko ja koukkukoko ovat taulukossa vain vapaana tekstinä, joten ne näkyvät kuvien alla omina osioinaan eikä niitä poimita teksteistä (oletus 9.12.2026).
+- **Läpikäynti**: Kohteet → Kuvat → Käy kuvat läpi näyttää yhden elinvaiheen kerrallaan (Hyväksy lukitsee, Vaihda avaa ruudukon, Ohita jättää automaattisen valinnan).
+- **Service worker** (`sw.js`): sovelluksen tiedostot verkko ensin (4 s aikaraja, sitten laitteen kopio), jolloin uusi versio tulee käyttöön heti verkossa. Tiedostolista on `sw.js`:ssä, ja testi tarkistaa, että jokainen `src/`- ja `data/`-tiedosto on mukana. Säädata, iNaturalist-haut ja karttatiilet eivät kulje välimuistin kautta. Ilman verkkoa sovellus ei yritä hakea säätä ja näyttää ilmoituksen; tilakortti kertoo viimeisimmän haun ajan.
+- **IndexedDB-versio 2** lisää kuvavarastot. Jos sovellus on auki toisessa välilehdessä vanhalla versiolla, päivitys pyytää sulkemaan sen.
+
 ## Testit ja mallin tarkistus
 
 ```
@@ -80,6 +102,8 @@ node scripts/validoi.mjs       # vesi- ja jäämalli Open-Meteo-datalla vs. SYKE
 node scripts/sovitus.mjs       # vesimallin testivirhe uudelleensovituksella (LOSO/LOYO)
 node scripts/historiatesti.mjs # Siikakoski 1983 (Bagge 1995)
 ```
+
+Kuvanäkymät, lataus laitteelle ja offline-tila on testattu Chromella (Playwright) keksityillä iNaturalist-vastauksilla ja itse piirretyillä testikuvilla, myös CORS-kiellon varapolku. Oikea iNaturalist-haku testataan GitHub Pagesissa; sarakkeen 12c subimagot tarkistetaan sivulla `tests/kuvasaatavuus.html`.
 
 Testiaineisto (`tests/fixtures/testiaineisto.json`) haetaan selaimessa sivulla `tests/testisivu.html` (GitHub Pages), koska Open-Meteo ei aukea kehitysympäristöstä eikä artifaktista. Yksittäisen kohteen voi hakea uudelleen (`?vain=jyvaskyla`) ja yhdistää: `node scripts/yhdista-aineisto.mjs <tiedosto>`. Tulokset tallentuvat hakemistoon `tests/tulokset/` ja kirjataan Vesimalli-välilehden kohtiin 7–8.
 

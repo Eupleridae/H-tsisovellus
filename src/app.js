@@ -1,7 +1,8 @@
 // Sovelluksen tila ja tapahtumat. Laskenta: src/tilanne.js, HTML: src/nakymat.js, säädata: src/saa.js.
 import { dayNum, iso, yearOf, fi } from './dates.js';
 import { laskeTilanne } from './tilanne.js';
-import { nytNakyma, aikajanaNakyma, lajikortti, kohteetNakyma, sijaintiTeksti, esc } from './nakymat.js';
+import { nytNakyma, aikajanaNakyma, lajikortti, kohteetNakyma, sijaintiTeksti, esc, kuvaOsio, ruudukkoNakyma, lapikayntiNakyma, kuvatAsetukset, RYHMAT } from './nakymat.js';
+import * as kuvat from './kuvat.js';
 import * as db from './db.js';
 import { kohteenSaa, haePaikka, haeKoordinaateista, arvaaAlue, lueKoordinaatit, tanaan, testiAineisto } from './saa.js';
 import { Kartta } from './kartta.js';
@@ -28,6 +29,21 @@ const S = {
   hakuNro: 0,
   kartta: null,
   karttaNakyma: null,
+  verkossa: navigator.onLine !== false,
+  korttiId: null,
+  ruudukko: null, // {lajiId, vaihe, sivuja, lataa, virhe, haku, lapikaynnista}
+  lapikaynti: null, // {jono: [{lajiId, vaihe}], i}
+  kuvat: {
+    taksonit: null,
+    valinnat: new Map(),
+    laitteella: new Set(),
+    haetaan: new Set(),
+    virheet: new Map(),
+    maara: 0,
+    tavua: 0,
+    lataus: null,
+    latausVirhe: '',
+  },
 };
 
 const $ = (s) => document.querySelector(s);
@@ -106,7 +122,9 @@ function otsake() {
 }
 
 function sisalto() {
-  const banneri = S.testi ? `<p class="banneri">Testitila: sää testiaineistosta, ei tallennu laitteelle. <a href="./">Poistu testitilasta</a></p>` : '';
+  const testi = S.testi ? `<p class="banneri">Testitila: sää testiaineistosta, ei tallennu laitteelle. <a href="./">Poistu testitilasta</a></p>` : '';
+  const offline = S.verkossa ? '' : '<p class="banneri offline">Ei verkkoyhteyttä. Näytetään laitteelle tallennetut tiedot.</p>';
+  const banneri = offline + testi;
   if (S.nakyma === 'kohteet') {
     return banneri + kohteetNakyma({
       kohteet: S.testi ? [] : S.kohteet,
@@ -116,7 +134,7 @@ function sisalto() {
       uusi: S.uusi,
       virhe: S.kohdeVirhe,
       testi: S.testikohteet,
-    }) + (nykyinen() ? '<p class="paivitys"><button data-nakyma="nyt">Valmis</button></p>' : '');
+    }) + `<div id="kuva-asetukset">${kuvaAsetuksetHtml()}</div>` + (nykyinen() ? '<p class="paivitys"><button data-nakyma="nyt">Valmis</button></p>' : '');
   }
   if (!S.tilanne) {
     if (S.virhe && !S.lataa) return `${banneri}<p class="virhe iso">${esc(S.virhe)}</p><p class="paivitys"><button data-toiminto="paivita">Yritä uudelleen</button></p>`;
@@ -183,28 +201,318 @@ async function kartaltaValittu(lat, lon) {
 
 // ---------------------------------------------------------------------------
 // Lajikortti: avautuu päällimmäiseksi, ja selaimen takaisin-painike sulkee sen.
+// Kortin päällä voi olla Vaihda kuva -ruudukko tai kuvien läpikäynti (src/kuvat.js).
+
+const lajiIdlla = (id) => S.data.lajit.find((l) => l.id === id);
+const kuvaTila = () => ({ verkossa: S.verkossa, haetaan: S.kuvat.haetaan, virheet: S.kuvat.virheet, laitteella: S.kuvat.laitteella });
+const kuvaArgs = (lajiId) => ({ valinnat: S.kuvat.valinnat, taksonit: S.kuvat.taksonit?.taksonit?.[lajiId] ?? null, tila: kuvaTila() });
+
+/** Asettaa kuvien osoitteet: laitteelle tallennettu kuva tai alkuperäinen osoite. */
+async function taytaKuvat(juuri) {
+  for (const img of juuri.querySelectorAll('img[data-kuva]:not([src])')) {
+    img.src = await kuvat.kuvanOsoite(img.dataset.kuva);
+  }
+}
+
+function piirraKortti() {
+  const art = $('#kortti .kortti');
+  const r = S.ruudukko;
+  if (r) {
+    const laji = lajiIdlla(r.lajiId);
+    art.innerHTML = ruudukkoNakyma(laji, r.vaihe, {
+      haku: r.haku, valinta: S.kuvat.valinnat.get(`${r.lajiId}:${r.vaihe}`), taksonit: S.kuvat.taksonit?.taksonit?.[r.lajiId],
+      sivuja: r.sivuja, lataa: r.lataa, virhe: r.virhe, verkossa: S.verkossa,
+    });
+  } else if (S.lapikaynti) {
+    const lk = S.lapikaynti;
+    const { lajiId, vaihe } = lk.jono[lk.i];
+    art.innerHTML = lapikayntiNakyma(lajiIdlla(lajiId), vaihe, { valinta: S.kuvat.valinnat.get(`${lajiId}:${vaihe}`), taksonit: S.kuvat.taksonit?.taksonit?.[lajiId], tila: kuvaTila(), i: lk.i, n: lk.jono.length });
+  } else if (S.korttiId) {
+    art.innerHTML = lajikortti(lajiIdlla(S.korttiId), S.tilanne, kuvaArgs(S.korttiId));
+  }
+  taytaKuvat(art);
+}
+
+/** Piirtää vain kortin kuvaosion, jotta luettava kohta ei hyppää. */
+function piirraKortinKuvat() {
+  if (S.ruudukko) return;
+  if (S.lapikaynti) return piirraKortti();
+  const el = document.getElementById('kortin-kuvat');
+  if (!el || !S.korttiId) return;
+  el.innerHTML = kuvaOsio(lajiIdlla(S.korttiId), kuvaArgs(S.korttiId));
+  taytaKuvat(el);
+}
 
 function avaaKortti(id, lisaaHistoriaan = true) {
-  const laji = S.data.lajit.find((l) => l.id === id);
+  const laji = lajiIdlla(id);
   if (!laji) return;
+  Object.assign(S, { korttiId: id, ruudukko: null, lapikaynti: null });
+  piirraKortti();
   const art = $('#kortti .kortti');
-  art.innerHTML = lajikortti(laji, S.tilanne);
   $('#kortti').hidden = false;
   document.body.classList.add('kortti-auki');
   art.scrollTop = 0;
   if (lisaaHistoriaan) history.pushState({ kortti: id }, '', `#${id}`);
   art.querySelector('.sulje')?.focus({ preventScroll: true });
+  haeLajinKuvat(laji);
 }
 
 function suljeKortti() {
+  Object.assign(S, { korttiId: null, ruudukko: null, lapikaynti: null });
   $('#kortti').hidden = true;
   document.body.classList.remove('kortti-auki');
 }
 
 window.addEventListener('popstate', (e) => {
-  if (e.state?.kortti) avaaKortti(e.state.kortti, false);
-  else suljeKortti();
+  const st = e.state;
+  if (st?.lapikaynti) {
+    S.ruudukko = null;
+    if (S.lapikaynti) piirraKortti();
+    else suljeKortti();
+  } else if (st?.kortti) {
+    if (st.ruudukko && S.ruudukko?.vaihe === st.ruudukko) return;
+    if (S.korttiId === st.kortti && !st.ruudukko) {
+      S.ruudukko = null;
+      piirraKortti();
+      return;
+    }
+    avaaKortti(st.kortti, false);
+  } else suljeKortti();
 });
+
+// ---------------------------------------------------------------------------
+// Kuvat: haku, valinnat ja tallennus laitteelle
+
+let taksonitLupaus = null;
+function varmistaTaksonit() {
+  if (S.kuvat.taksonit && !S.kuvat.taksonit.virheet?.length) return Promise.resolve(S.kuvat.taksonit);
+  if (!taksonitLupaus) {
+    taksonitLupaus = kuvat
+      .ratkaiseTaksonit(S.data.lajit)
+      .then((t) => (S.kuvat.taksonit = t))
+      .finally(() => (taksonitLupaus = null));
+  }
+  return taksonitLupaus;
+}
+
+/** Tallentaa valitun kuvan laitteelle taustalla. */
+function tallennaTaustalla(kuva) {
+  if (!kuva || S.kuvat.laitteella.has(kuva.kuva) || !S.verkossa) return Promise.resolve();
+  return kuvat
+    .tallennaKuva(kuva.kuva)
+    .then(() => {
+      S.kuvat.laitteella.add(kuva.kuva);
+      S.kuvat.maara = S.kuvat.laitteella.size;
+    })
+    .catch(() => {});
+}
+
+/** Hakee lajin puuttuvat kuvavalinnat (verkossa) ja tallentaa kuvat laitteelle. */
+async function haeVaiheenKuva(laji, vaihe) {
+  const k = `${laji.id}:${vaihe}`;
+  if (S.kuvat.haetaan.has(k)) return;
+  let v = S.kuvat.valinnat.get(k);
+  if (!v) {
+    const tarvitseeVerkon = laji.kuvat.vaiheet.find((x) => x.vaihe === vaihe)?.saatavuus !== 'ei kuvaa';
+    if (tarvitseeVerkon && !S.verkossa) return;
+    S.kuvat.haetaan.add(k);
+    S.kuvat.virheet.delete(k);
+    piirraKortinKuvat();
+    try {
+      const t = tarvitseeVerkon ? await varmistaTaksonit() : S.kuvat.taksonit;
+      v = await kuvat.varmistaValinta(laji, vaihe, t?.taksonit?.[laji.id] ?? null);
+      if (v) S.kuvat.valinnat.set(k, v);
+    } catch (e) {
+      S.kuvat.virheet.set(k, e.message);
+    }
+    S.kuvat.haetaan.delete(k);
+  }
+  await tallennaTaustalla(v?.kuva);
+  piirraKortinKuvat();
+}
+
+async function haeLajinKuvat(laji) {
+  for (const v of laji.kuvat.vaiheet) {
+    if (S.korttiId !== laji.id && !S.lapikaynti) return;
+    await haeVaiheenKuva(laji, v.vaihe);
+  }
+}
+
+async function avaaRuudukko(vaihe, { lapikaynnista = false } = {}) {
+  const lajiId = lapikaynnista ? S.lapikaynti.jono[S.lapikaynti.i].lajiId : S.korttiId;
+  const laji = lajiIdlla(lajiId);
+  const k = `${lajiId}:${vaihe}`;
+  S.ruudukko = { lajiId, vaihe, sivuja: 1, lataa: true, virhe: '', haku: (await db.hae('kuvahaut', k).catch(() => null)) ?? null, lapikaynnista };
+  if (!lapikaynnista) history.pushState({ kortti: lajiId, ruudukko: vaihe }, '', `#${lajiId}`);
+  piirraKortti();
+  $('#kortti .kortti').scrollTop = 0;
+  if (!S.verkossa) {
+    S.ruudukko.lataa = false;
+    return piirraKortti();
+  }
+  try {
+    const t = (await varmistaTaksonit())?.taksonit?.[lajiId] ?? null;
+    await kuvat.haeMerkityt(laji, vaihe, t, { kunnes: 'ruudukko' });
+    const haku = await kuvat.haeMerkitsemattomat(laji, vaihe, t);
+    if (S.ruudukko?.lajiId === lajiId && S.ruudukko.vaihe === vaihe) S.ruudukko.haku = haku;
+  } catch (e) {
+    if (S.ruudukko) S.ruudukko.virhe = `Haku epäonnistui: ${e.message}`;
+  }
+  if (S.ruudukko?.lajiId === lajiId) {
+    S.ruudukko.lataa = false;
+    piirraKortti();
+  }
+}
+
+function suljeRuudukko() {
+  const r = S.ruudukko;
+  if (r?.lapikaynnista) {
+    S.ruudukko = null;
+    piirraKortti();
+  } else if (history.state?.ruudukko) history.back();
+  else {
+    S.ruudukko = null;
+    piirraKortti();
+  }
+}
+
+async function valitseRuudusta(i) {
+  const r = S.ruudukko;
+  const kuva = kuvat.ruudukonKuvat(r.haku, r.sivuja).kuvat[i];
+  if (!kuva) return;
+  const v = await kuvat.lukitse(r.lajiId, r.vaihe, kuva);
+  S.kuvat.valinnat.set(v.id, v);
+  tallennaTaustalla(kuva).then(() => (S.ruudukko ? null : piirraKortinKuvat()));
+  if (r.lapikaynnista) {
+    S.ruudukko = null;
+    return seuraavaLapikaynnissa();
+  }
+  suljeRuudukko();
+}
+
+async function palautaAuto() {
+  const r = S.ruudukko;
+  await kuvat.vapauta(r.lajiId, r.vaihe);
+  S.kuvat.valinnat.delete(`${r.lajiId}:${r.vaihe}`);
+  const laji = lajiIdlla(r.lajiId);
+  suljeRuudukko();
+  haeVaiheenKuva(laji, r.vaihe);
+}
+
+// Läpikäynti
+function aloitaLapikaynti() {
+  const jono = kuvat.lapikayntiJono(S.data.lajit, S.kuvat.valinnat, (r) => {
+    const i = RYHMAT.indexOf(r);
+    return i < 0 ? RYHMAT.length : i;
+  });
+  if (!jono.length) return alert('Kaikki kuvat on jo hyväksytty.');
+  Object.assign(S, { lapikaynti: { jono, i: 0 }, korttiId: null, ruudukko: null });
+  $('#kortti').hidden = false;
+  document.body.classList.add('kortti-auki');
+  history.pushState({ lapikaynti: true }, '', '#kuvat');
+  naytaLapikaynti();
+}
+
+function naytaLapikaynti() {
+  const lk = S.lapikaynti;
+  if (!lk) return;
+  if (lk.i >= lk.jono.length) {
+    S.lapikaynti = null;
+    history.state?.lapikaynti ? history.back() : suljeKortti();
+    paivitaKuvaAsetukset();
+    return;
+  }
+  piirraKortti();
+  $('#kortti .kortti').scrollTop = 0;
+  const { lajiId, vaihe } = lk.jono[lk.i];
+  haeVaiheenKuva(lajiIdlla(lajiId), vaihe);
+}
+
+function seuraavaLapikaynnissa() {
+  S.lapikaynti.i += 1;
+  naytaLapikaynti();
+}
+
+async function hyvaksyLapikaynnissa() {
+  const { lajiId, vaihe } = S.lapikaynti.jono[S.lapikaynti.i];
+  const v0 = S.kuvat.valinnat.get(`${lajiId}:${vaihe}`);
+  if (!v0?.kuva) return;
+  const v = await kuvat.lukitse(lajiId, vaihe, v0.kuva);
+  S.kuvat.valinnat.set(v.id, v);
+  seuraavaLapikaynnissa();
+}
+
+// Lataus laitteelle (Kohteet → Kuvat)
+function kuvaAsetuksetHtml() {
+  const vaiheita = S.data.lajit.reduce((s, l) => s + l.kuvat.vaiheet.length, 0);
+  const valinnat = [...S.kuvat.valinnat.values()];
+  return kuvatAsetukset({
+    maara: S.kuvat.laitteella.size, tavua: S.kuvat.tavua, vaiheita,
+    valittuja: valinnat.filter((v) => v.kuva).length, lukittuja: valinnat.filter((v) => v.lukittu).length,
+    lataus: S.kuvat.lataus, virhe: S.kuvat.latausVirhe, verkossa: S.verkossa,
+  });
+}
+
+function paivitaKuvaAsetukset() {
+  const el = document.getElementById('kuva-asetukset');
+  if (el) el.innerHTML = kuvaAsetuksetHtml();
+}
+
+async function lataaKuvat() {
+  if (S.kuvat.lataus || !S.verkossa) return;
+  const tehtavat = S.data.lajit.flatMap((l) => l.kuvat.vaiheet.map((v) => ({ laji: l, vaihe: v.vaihe })));
+  const lataus = { i: 0, n: tehtavat.length, teksti: '', keskeyta: false };
+  Object.assign(S.kuvat, { lataus, latausVirhe: '' });
+  const virheet = [];
+  try {
+    lataus.teksti = 'Haetaan taksoneja…';
+    paivitaKuvaAsetukset();
+    await varmistaTaksonit();
+    for (const { laji, vaihe } of tehtavat) {
+      if (lataus.keskeyta || !S.verkossa) break;
+      lataus.teksti = laji.kuvat.edustaja;
+      paivitaKuvaAsetukset();
+      try {
+        const k = `${laji.id}:${vaihe}`;
+        let v = S.kuvat.valinnat.get(k);
+        if (!v) {
+          v = await kuvat.varmistaValinta(laji, vaihe, S.kuvat.taksonit?.taksonit?.[laji.id] ?? null);
+          if (v) S.kuvat.valinnat.set(k, v);
+        }
+        if (v?.kuva && !S.kuvat.laitteella.has(v.kuva.kuva)) {
+          await kuvat.tallennaKuva(v.kuva.kuva);
+          S.kuvat.laitteella.add(v.kuva.kuva);
+        }
+      } catch (e) {
+        virheet.push(`${laji.kuvat.edustaja} (${vaihe}): ${e.message}`);
+      }
+      lataus.i += 1;
+    }
+  } catch (e) {
+    virheet.push(e.message);
+  }
+  const t = await kuvat.tallennetut().catch(() => null);
+  if (t) S.kuvat.tavua = t.tavua;
+  S.kuvat.lataus = null;
+  if (lataus.keskeyta) S.kuvat.latausVirhe = 'Lataus keskeytettiin. Jatka lataamalla uudelleen.';
+  else if (!S.verkossa) S.kuvat.latausVirhe = 'Verkkoyhteys katkesi. Jatka lataamalla uudelleen.';
+  else if (virheet.length) S.kuvat.latausVirhe = `${virheet.length} kuvaa jäi lataamatta: ${virheet.slice(0, 3).join('; ')}${virheet.length > 3 ? ' …' : ''}`;
+  paivitaKuvaAsetukset();
+}
+
+async function alustaKuvat() {
+  try {
+    S.kuvat.valinnat = await kuvat.valinnat();
+    const tallennetut = await db.kaikki('kuvat');
+    S.kuvat.laitteella = new Set(tallennetut.map((x) => x.id));
+    S.kuvat.tavua = tallennetut.reduce((s, x) => s + (x.koko ?? 0), 0);
+    if (typeof caches !== 'undefined') {
+      for (const r of await (await caches.open(kuvat.KUVA_VALIMUISTI)).keys()) S.kuvat.laitteella.add(r.url);
+    }
+    S.kuvat.taksonit = (await db.hae('kuvahaut', '_taksonit')) ?? null;
+  } catch { /* tallennustila ei käytettävissä: kuvat haetaan verkosta */ }
+  paivitaKuvaAsetukset();
+}
 
 // ---------------------------------------------------------------------------
 // Kohteet
@@ -301,12 +609,34 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest('button, a, .kortti-tausta');
   if (!el) return;
   if (el.id === 'kortti') {
-    if (e.target === el) history.state?.kortti ? history.back() : suljeKortti();
+    if (e.target === el && !S.lapikaynti && !S.ruudukko) history.state?.kortti ? history.back() : suljeKortti();
     return;
   }
   const d = el.dataset;
   if (d.laji) return avaaKortti(d.laji);
   if (d.toiminto === 'sulje-kortti') return history.state?.kortti ? history.back() : suljeKortti();
+  if (d.ruudukko) return avaaRuudukko(d.ruudukko);
+  if (d.valitse != null) return valitseRuudusta(Number(d.valitse));
+  if (d.toiminto === 'sulje-ruudukko') return suljeRuudukko();
+  if (d.toiminto === 'lisaa-kuvia') {
+    S.ruudukko.sivuja += 1;
+    return piirraKortti();
+  }
+  if (d.toiminto === 'palauta-auto') return palautaAuto();
+  if (d.toiminto === 'lataa-kuvat') return lataaKuvat();
+  if (d.toiminto === 'keskeyta-lataus') {
+    if (S.kuvat.lataus) S.kuvat.lataus.keskeyta = true;
+    return;
+  }
+  if (d.toiminto === 'lapikaynti') return aloitaLapikaynti();
+  if (d.toiminto === 'lopeta-lapikaynti') {
+    S.lapikaynti = null;
+    paivitaKuvaAsetukset();
+    return history.state?.lapikaynti ? history.back() : suljeKortti();
+  }
+  if (d.toiminto === 'lk-hyvaksy') return hyvaksyLapikaynnissa();
+  if (d.toiminto === 'lk-ohita') return seuraavaLapikaynnissa();
+  if (d.toiminto === 'lk-vaihda') return avaaRuudukko(S.lapikaynti.jono[S.lapikaynti.i].vaihe, { lapikaynnista: true });
   if (d.nakyma) {
     S.nakyma = d.nakyma;
     if (d.nakyma === 'kohteet') lataaTestikohteet();
@@ -371,6 +701,20 @@ document.addEventListener('input', (e) => {
 
 window.addEventListener('resize', () => document.documentElement.style.setProperty('--otsake', `${$('#otsake').offsetHeight}px`));
 
+function verkkoMuuttui() {
+  S.verkossa = navigator.onLine !== false;
+  render();
+  if (!$('#kortti').hidden) piirraKortti();
+  if (S.verkossa && nykyinen() && !S.testi && S.saa?.virhe) lataaSaa();
+}
+window.addEventListener('online', verkkoMuuttui);
+window.addEventListener('offline', verkkoMuuttui);
+
+// Offline-tila: service worker tallentaa sovelluksen ja datan laitteelle (sw.js).
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 // ---------------------------------------------------------------------------
 // Käynnistys
 
@@ -378,6 +722,7 @@ async function aloita() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   const [lajit, vm, viite] = await Promise.all(['data/lajit.json', 'data/vesimalli.json', 'data/viite.json'].map(haeData));
   S.data = { lajit: lajit.lajit, meta: lajit.meta, vm, viite };
+  alustaKuvat();
   const p = new URLSearchParams(location.search);
   if (/^\d{4}-\d{2}-\d{2}$/.test(p.get('paiva') ?? '')) S.paiva = dayNum(p.get('paiva'));
   if (p.get('nakyma') === 'aikajana') S.nakyma = 'aikajana';

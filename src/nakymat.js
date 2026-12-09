@@ -3,6 +3,7 @@
 import { dateOf, ymd, fi } from './dates.js';
 import { VESITYYPIT } from './model.js';
 import { jaottele, aikajanaVali, merkitTeksti, nimiOsat, LAHIPAIVAT } from './tilanne.js';
+import { LISENSSIT, vaiheNimi, tarkkuusTeksti, tarkkuusLyhyt, ruudukonKuvat, KYNNYS } from './kuvat.js';
 
 // ---------------------------------------------------------------------------
 // Muotoilu
@@ -276,7 +277,7 @@ function aikajanaRivi({ laji, ikkunat }, t, vali, pros) {
 }
 
 // ---------------------------------------------------------------------------
-// Lajikortti (tekstit; kuvat vaiheessa 3)
+// Lajikortti
 
 function kappaleet(teksti) {
   if (!teksti) return '';
@@ -297,8 +298,60 @@ function lahteet(teksti) {
 }
 
 const VARMUUS_NIMET = { laukaisija: 'Laukaisija', kynnys: 'Kynnys', ajoitus: 'Ajoitus', kayttaytyminen: 'Käyttäytyminen' };
+const ulos = (href, teksti) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(teksti)}</a>`;
 
-export function lajikortti(laji, t) {
+/** Kuvaaja, lisenssi ja linkki havaintoon. */
+export function kuvaTekija(kuva, linkki = 'iNaturalist-havainto') {
+  const l = LISENSSIT[kuva.lisenssi];
+  const nimi = kuva.tekija ? `${kuva.lisenssi === 'cc0' ? '' : '© '}${esc(kuva.tekija)}` : 'Kuvaaja ei tiedossa';
+  return `${nimi} · ${l ? ulos(l.url, l.lyhyt) : esc(kuva.lisenssi)} · ${ulos(kuva.havainto, linkki)}`;
+}
+
+const SYYT = {
+  eiKuvaa: 'iNaturalistissa on liian vähän tällä elinvaiheella merkittyjä kuvia (lajilista: ei kuvaa). Valitse kuva ruudukosta, jossa näkyvät myös merkitsemättömät kuvat.',
+  alleKynnyksen: `Lajista, suvusta tai heimosta ei löytynyt vähintään ${KYNNYS} elinvaiheella merkittyä kuvaa. Valitse kuva ruudukosta.`,
+  taksoniPuuttuu: 'Lajin taksonia ei löytynyt iNaturalistista.',
+};
+
+/** Yhden elinvaiheen kuva tai puutemerkintä. tila: {verkossa, haetaan:Set, virheet:Map, laitteella:Set}. */
+export function kuvaKortti(laji, v, { valinta, taksonit, tila = {}, jaljiteltava = false, vaihdaNappi = true } = {}) {
+  const k = `${laji.id}:${v.vaihe}`;
+  const otsake = `<figcaption class="kv-otsake"><strong>${esc(vaiheNimi(v.vaihe, laji.ryhma))}</strong>${jaljiteltava ? ' <span class="kv-merkki kv-jalj">jäljiteltävä vaihe</span>' : ''}${valinta?.lukittu ? ' <span class="kv-merkki">oma valinta</span>' : ''}</figcaption>`;
+  const nappi = vaihdaNappi ? `<button class="toissijainen pieni-nappi" data-ruudukko="${esc(v.vaihe)}">${valinta?.kuva ? 'Vaihda kuva' : 'Valitse kuva'}</button>` : '';
+  const kuva = valinta?.kuva;
+  if (!kuva) {
+    let syy;
+    if (valinta?.syy) syy = SYYT[valinta.syy];
+    else if (tila.virheet?.get(k)) syy = `Kuvan haku epäonnistui: ${tila.virheet.get(k)}`;
+    else if (tila.haetaan?.has(k)) syy = 'Haetaan kuvaa iNaturalistista…';
+    else if (tila.verkossa === false) syy = 'Kuvaa ei ole ladattu laitteelle. Lataa kuvat verkossa: Kohteet → Kuvat.';
+    else syy = 'Kuvaa ei ole vielä haettu.';
+    const haetaan = tila.haetaan?.has(k) && !valinta?.syy;
+    return `<figure class="kuva${haetaan ? ' haetaan' : ' puuttuu'}">${otsake}
+      <div class="kv-kuva kv-tyhja"><span>${haetaan ? 'Haetaan…' : 'Ei kuvaa'}</span></div>
+      <p class="kv-teksti">${esc(syy)}</p>${haetaan ? '' : nappi}</figure>`;
+  }
+  const laitteella = tila.laitteella ? (tila.laitteella.has(kuva.kuva) ? '' : ' · <span class="v-heikko">ei vielä laitteella</span>') : '';
+  const merkinta = kuva.vaihe ? '' : ' · elinvaihetta ei ole merkitty iNaturalistissa';
+  return `<figure class="kuva">${otsake}
+    <div class="kv-kuva"><img data-kuva="${esc(kuva.kuva)}" alt="${esc(`${vaiheNimi(v.vaihe, laji.ryhma)}: ${kuva.taksoni ?? laji.tieteellinen}`)}"></div>
+    <p class="kv-teksti">${esc(tarkkuusTeksti(kuva, taksonit))}${esc(merkinta)}</p>
+    <p class="kv-tekija">${kuvaTekija(kuva)}${laitteella}</p>${nappi}</figure>`;
+}
+
+/** Lajikortin kuvaosio: jäljiteltävä vaihe ensin, jokaisesta elinvaiheesta kuva tai näkyvä puute. */
+export function kuvaOsio(laji, { valinnat = new Map(), taksonit = null, tila = {} } = {}) {
+  const kv = laji.kuvat;
+  const huom = [];
+  if (laji.tarkkuus !== 'Laji') huom.push(`Kuvat ovat nipun edustajasta ${kv.edustaja}; nipussa on muitakin lajeja.`);
+  if (!kv.jaljiteltava) huom.push('Jäljiteltävää vaihetta ei ole vielä määritetty, joten kuvat ovat elinkierron järjestyksessä.');
+  const kortit = kv.vaiheet
+    .map((v, i) => kuvaKortti(laji, v, { valinta: valinnat.get(`${laji.id}:${v.vaihe}`), taksonit, tila, jaljiteltava: i === 0 && kv.jaljiteltava === v.vaihe }))
+    .join('');
+  return `<section class="kuvaosio"><h3>Kuvat</h3>${huom.map((h) => `<p class="huom">${esc(h)}</p>`).join('')}<div class="kuvanauha">${kortit}</div></section>`;
+}
+
+export function lajikortti(laji, t, kuvat = {}) {
   const k = laji.kortti ?? {};
   const rivi = t?.rivit.find((r) => r.laji.id === laji.id);
   const alue = t?.kohde?.alue;
@@ -333,15 +386,90 @@ export function lajikortti(laji, t) {
     <div class="kortti-sisalto">
       ${nimiOsat(laji.nimi).tarkennus ? `<p class="kortti-nimet">${esc(nimiOsat(laji.nimi).tarkennus)}</p>` : ''}
       ${t ? `<p class="huom">${esc(t.kohde?.nimi ?? '')}, ${fi(t.paiva)}</p>` : ''}
-      ${osa('Elinvaiheet ja ajoitus', `${ikkunat}${kappaleet(k.elinvaiheet)}${omaAjoitus ? `<p><strong>${esc(omaAjoitus[0])}:</strong> ${esc(omaAjoitus[1])}</p>` : ''}${muutAjoitukset.length ? `<details><summary>Muut alueet</summary>${muutAjoitukset.map(([a, v]) => `<p><strong>${esc(a)}:</strong> ${esc(v)}</p>`).join('')}</details>` : ''}`)}
+      ${osa('Ajoitus', ikkunat)}
+      <div id="kortin-kuvat">${kuvaOsio(laji, kuvat)}</div>
+      ${osa('Tunnistus ja koko', kappaleet(k.tunnistus))}
+      ${osa('Perhot ja koukkukoko', kappaleet(k.perhot))}
+      ${osa('Elinvaiheet', `${kappaleet(k.elinvaiheet)}${omaAjoitus ? `<p><strong>${esc(omaAjoitus[0])}:</strong> ${esc(omaAjoitus[1])}</p>` : ''}${muutAjoitukset.length ? `<details><summary>Muut alueet</summary>${muutAjoitukset.map(([a, v]) => `<p><strong>${esc(a)}:</strong> ${esc(v)}</p>`).join('')}</details>` : ''}`)}
       ${osa('Laukaisija, kynnys ja perustelu', `<p><strong>${esc(laji.laukaisija)}.</strong> ${esc(laji.kynnysTeksti)}</p>${kappaleet(k.perustelu)}`)}
       ${osa('Vuorokaudenaika ja sää', kappaleet(k.vuorokausi))}
-      ${osa('Perhot ja koukkukoko', kappaleet(k.perhot))}
       ${osa('Presentaatio', kappaleet(k.presentaatio))}
-      ${osa('Tunnistus', kappaleet(k.tunnistus))}
       ${osa('Luonnon merkit', kappaleet(merkitTeksti(laji) || 'Ei lähteistä; täydennetään havaintolokista.'))}
       ${osa('Varmuus, lähteet ja puutteet', `<p class="varmuudet">${varmuudet}</p>${k.puuttuvat ? `<p><strong>Puuttuu:</strong> ${esc(k.puuttuvat)}</p>` : ''}${lahteet(k.lahteet)}`)}
     </div>`;
+}
+
+// ---------------------------------------------------------------------------
+// Vaihda kuva -ruudukko ja kuvien läpikäynti
+
+function korttiOtsake(laji, yla, takaisin) {
+  return `<header class="kortti-otsake">
+      <button class="sulje" data-toiminto="${takaisin}" aria-label="Takaisin">←</button>
+      <div>
+        <p class="laji-ryhma">${esc(yla)}</p>
+        <h2>${esc(nimiOsat(laji.nimi).paa)}</h2>
+        <p class="tieteellinen">${esc(laji.tieteellinen)}</p>
+      </div>
+    </header>`;
+}
+
+/** Ruudukko: 9 kuvaa kerrallaan, merkityt ensin. haku = kuvahakujen tulos laitteelta. */
+export function ruudukkoNakyma(laji, vaihe, { haku, valinta, taksonit, sivuja = 1, lataa = false, virhe = '', verkossa = true, takaisin = 'sulje-ruudukko' }) {
+  const { kuvat, lisaa } = ruudukonKuvat(haku, sivuja);
+  const valittu = valinta?.lukittu ? valinta.kuva?.id : null;
+  const ruudut = kuvat
+    .map((kuva, i) => `<li><button class="rk-kuva${kuva.id === valittu ? ' valittu' : ''}" data-valitse="${i}" aria-label="Valitse kuva ${i + 1}" aria-pressed="${kuva.id === valittu}">
+        <img src="${esc(kuva.pieni)}" alt="" loading="lazy"></button>
+        <p class="rk-tiedot"><span class="${kuva.vaihe ? '' : 'v-heikko'}">${kuva.vaihe ? 'merkitty' : 'ei merkintää'}</span> · ${esc(tarkkuusLyhyt(kuva))}<br><i>${esc(kuva.taksoni ?? '')}</i><br>${kuvaTekija(kuva, 'havainto')}</p></li>`)
+    .join('');
+  let tilaRivi = '';
+  if (lataa) tilaRivi = '<p class="lataus">Haetaan kuvia iNaturalistista…</p>';
+  else if (virhe) tilaRivi = `<p class="virhe">${esc(virhe)}</p>`;
+  else if (!kuvat.length) tilaRivi = `<p class="tyhja">${verkossa ? 'Sopivia kuvia ei löytynyt.' : 'Kuvan vaihtaminen tarvitsee verkkoyhteyden.'}</p>`;
+  return `${korttiOtsake(laji, `Vaihda kuva · ${vaiheNimi(vaihe, laji.ryhma)}`, takaisin)}
+    <div class="kortti-sisalto">
+      <p class="huom">Ensin kuvat, joihin elinvaihe on merkitty iNaturalistissa (laji, sitten suku ja heimo; EU = Euroopasta), sitten kuvat ilman merkintää. Valitsemasi kuva lukittuu. Vain CC-lisensoituja tutkimustason kuvia.</p>
+      ${ruudut ? `<ul class="ruudukko">${ruudut}</ul>` : ''}
+      ${tilaRivi}
+      <div class="napit">
+        ${lisaa && !lataa ? '<button data-toiminto="lisaa-kuvia">Näytä lisää</button>' : ''}
+        ${valinta?.lukittu ? '<button data-toiminto="palauta-auto">Palauta automaattinen valinta</button>' : ''}
+      </div>
+    </div>`;
+}
+
+/** Läpikäyntitila: yksi elinvaihe kerrallaan, hyväksy tai vaihda. */
+export function lapikayntiNakyma(laji, vaihe, { valinta, taksonit, tila, i, n }) {
+  const v = laji.kuvat.vaiheet.find((x) => x.vaihe === vaihe);
+  return `${korttiOtsake(laji, `Kuvien läpikäynti ${i + 1}/${n}`, 'lopeta-lapikaynti')}
+    <div class="kortti-sisalto">
+      <div class="kuvanauha yksi">${kuvaKortti(laji, v, { valinta, taksonit, tila, jaljiteltava: laji.kuvat.jaljiteltava === vaihe, vaihdaNappi: false })}</div>
+      <div class="napit">
+        <button class="ensisijainen" data-toiminto="lk-hyvaksy" ${valinta?.kuva ? '' : 'disabled'}>Hyväksy</button>
+        <button data-toiminto="lk-vaihda">Vaihda kuva</button>
+        <button data-toiminto="lk-ohita">Ohita</button>
+      </div>
+      <p class="huom">Hyväksytty kuva lukittuu. Ohitettu vaihe jää automaattiselle valinnalle.</p>
+    </div>`;
+}
+
+/** Kohteet-näkymän kuvaosio: tila, lataus laitteelle ja läpikäynti. */
+export function kuvatAsetukset({ maara, tavua, valittuja, lukittuja, vaiheita, lataus, virhe, verkossa }) {
+  const mt = (tavua / 1e6).toLocaleString('fi-FI', { maximumFractionDigits: 1 });
+  const edistyminen = lataus
+    ? `<p><progress max="${lataus.n}" value="${lataus.i}"></progress> ${lataus.i}/${lataus.n} ${esc(lataus.teksti ?? '')} <button class="pieni-nappi" data-toiminto="keskeyta-lataus">Keskeytä</button></p>`
+    : '';
+  return `<section class="osio"><h2>Kuvat</h2>
+    <p class="huom">Kuvat ovat iNaturalistin tutkimustason havainnoista, ja vain CC-lisensoituja kuvia käytetään. Kuvaaja, lisenssi ja linkki havaintoon näkyvät jokaisen kuvan alla. Lataa kuvat laitteelle ennen reissua, niin ne näkyvät ilman verkkoa.</p>
+    <p>Laitteella ${maara} kuvaa${tavua ? ` (${mt} Mt)` : ''}. Valittu ${valittuja}/${vaiheita} elinvaiheelle, joista ${lukittuja} itse.</p>
+    ${edistyminen}
+    ${virhe ? `<p class="virhe">${esc(virhe)}</p>` : ''}
+    <div class="napit">
+      ${lataus ? '' : `<button data-toiminto="lataa-kuvat" ${verkossa ? '' : 'disabled'}>Lataa kuvat laitteelle</button>`}
+      <button data-toiminto="lapikaynti" ${lataus ? 'disabled' : ''}>Käy kuvat läpi</button>
+    </div>
+    ${verkossa ? '' : '<p class="huom">Ei verkkoyhteyttä: kuvien lataus ja vaihto eivät ole käytettävissä.</p>'}
+  </section>`;
 }
 
 // ---------------------------------------------------------------------------

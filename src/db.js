@@ -1,7 +1,8 @@
-// Laitteen tallennus (IndexedDB): kohteet, säädatan välimuisti ja asetukset.
-// Vaihe 4 lisää lokin ja kuvat (versio nostetaan silloin).
+// Laitteen tallennus (IndexedDB): kohteet, säädatan välimuisti, asetukset ja kuvat.
+// Versio 2 (vaihe 3): kuvat (tallennetut kuvatiedostot), kuvavalinnat (valinta ja lukitus elinvaiheittain)
+// ja kuvahaut (iNaturalist-hakujen tulokset ja taksonit). Vaihe 4 lisää lokin (versio nostetaan silloin).
 const NIMI = 'hatsisovellus';
-const VERSIO = 1;
+const VERSIO = 2;
 let yhteys = null;
 
 function avaa() {
@@ -10,10 +11,18 @@ function avaa() {
       const r = indexedDB.open(NIMI, VERSIO);
       r.onupgradeneeded = () => {
         const db = r.result;
-        for (const s of ['kohteet', 'saa']) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
+        for (const s of ['kohteet', 'saa', 'kuvat', 'kuvavalinnat', 'kuvahaut']) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
         if (!db.objectStoreNames.contains('asetukset')) db.createObjectStore('asetukset');
       };
-      r.onsuccess = () => res(r.result);
+      r.onsuccess = () => {
+        // Uusi versio toisessa välilehdessä: suljetaan tämä yhteys, jotta päivitys ei jää odottamaan.
+        r.result.onversionchange = () => {
+          r.result.close();
+          yhteys = null;
+        };
+        res(r.result);
+      };
+      r.onblocked = () => rej(new Error('Sovellus on auki toisessa välilehdessä vanhalla versiolla. Sulje se ja lataa sivu uudelleen.'));
       r.onerror = () => rej(r.error);
     });
   }

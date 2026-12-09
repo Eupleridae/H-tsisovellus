@@ -128,6 +128,11 @@ export async function kohteenSaa(kohde, { pakota = false, tila = () => {} } = {}
   const nyt = Date.now();
   const paiva = iso(tanaan());
   let virhe = null;
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  if (offline) {
+    if (!t?.arkisto) throw new Error('ei verkkoyhteyttä');
+    return { ...koostaIlma(t), arkistoHaettu: t.arkistoHaettu, ennusteHaettu: t.ennusteHaettu || null, virhe: 'ei verkkoyhteyttä', lahde: 'Open-Meteo' };
+  }
   try {
     if (!t?.arkisto) {
       tila('Haetaan säähistoriaa vuodesta 1990 (kerran kohdetta kohden)…');
