@@ -3,14 +3,14 @@
 import { dateOf, doy, yearOf } from './dates.js';
 import {
   VERTAILUKAUSI, ilmastonormaali, taydennetty, kohteenParametrit, vuodenTila, keskimaarainenVuosi,
-  lajinIkkunat, viitepaikka, pvTavallinen,
+  lajinIkkunat, viitepaikka, pvTavallinen, maanParametrit,
 } from './model.js';
 
 /** Suunnitelma: alkamassa = 1–2 viikon sisällä, päättynyt = viimeisen kahden viikon aikana. */
 export const LAHIPAIVAT = { alkamassa: 14, paattynyt: 14 };
 
 /** Viitevuoden muunnelma (data/viite.json): riippuu vain jäämallista. */
-export const viiteAvain = (par) => (par.jaa ? par.jaa.tyyppi : 'joki');
+export const viiteAvain = (par) => (par.lamposummaJaidenlahdosta ? par.jaa.tyyppi : 'joki');
 
 /** Valmiiksi laskettu viitepaikan keskimääräinen vuosi (scripts/viite.mjs) samassa muodossa kuin keskimaarainenVuosi. */
 export function viiteVuosi(viite, alue, par) {
@@ -65,9 +65,16 @@ export function laskeTilanne({ kohde, ilma, vm, lajit, viite, paiva, saa = {} })
   const ka = vp ? viiteVuosi(viite, kohde.alue, par) : oma;
   if (!ka) throw new Error(`Viitevuosi puuttuu: ${kohde.alue} ${viiteAvain(par)} (aja scripts/viite.mjs)`);
 
+  // Maahyönteisten lämpösumma 1.3. alkaen myös järvillä (E-Suomessa viitevuoden joki-muunnelma)
+  let maa = null;
+  if (par.lamposummaJaidenlahdosta) {
+    const pm = maanParametrit(par);
+    maa = { nyt: vuodenTila(ta, vuosi, pm), ka: vp ? viiteVuosi(viite, kohde.alue, pm) : keskimaarainenVuosi(ta, pm) };
+  }
+
   const rivit = [];
   for (const laji of lajit) {
-    const ikkunat = lajinIkkunat(laji, kohde, nyt, ka, par);
+    const ikkunat = lajinIkkunat(laji, kohde, nyt, ka, par, undefined, maa);
     if (!ikkunat) continue;
     rivit.push({ laji, ikkunat: ikkunat.map((ik) => ({ ...ik, tila: ikkunanTila(ik, paiva) })) });
   }

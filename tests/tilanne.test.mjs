@@ -117,6 +117,25 @@ test('lämpösumman edistyminen: lämmin kevät on keskimääräistä edellä', 
   assert.equal(tt.lamposumma.edella, null);
 });
 
+test('maahyönteiset: lämpösumma 1.3. alkaen myös järvellä (päätös 9.12.2026)', () => {
+  const k = kohde('nasijarvi_kyronlahti');
+  const ilma = A.ilma.get(k.id);
+  const paiva = dayNum('2024-06-15');
+  const t = laskeTilanne({ kohde: k, ilma, vm, lajit, viite, paiva });
+  const l73 = t.rivit.find((r) => r.laji.id === 'L73').ikkunat[0];
+  // Sama ikkuna kuin samalla säällä joella, jossa lämpösumma alkaa 1.3. (Jyväskylän joki-viitevuosi)
+  const joki = laskeTilanne({ kohde: { ...k, vesityyppi: 'pieni_joki' }, ilma, vm, lajit, viite, paiva });
+  const l73j = joki.rivit.find((r) => r.laji.id === 'L73').ikkunat[0];
+  assert.deepEqual([l73.alku, l73.loppu], [l73j.alku, l73j.loppu]);
+  assert.ok(l73.merkinnat.includes('lämpösumma 1.3. alkaen (maalla elävä)'));
+  // Vesihyönteinen samalla kalenteri-ikkunalla (L52, toukokuusta) pysyy jäidenlähtöön sidottuna
+  const l52 = t.rivit.find((r) => r.laji.id === 'L52').ikkunat[0];
+  assert.ok(l52.alku - t.nyt.jaidenlahto <= 2);
+  assert.notEqual(l73.alku, l52.alku);
+  // Ilman maa-tilaa malli kieltäytyy laskemasta maaryhmää järvellä
+  assert.throws(() => lajinIkkunat(lajit.find((l) => l.id === 'L73'), k, t.nyt, t.ka, t.par), /maa/);
+});
+
 test('nimet ja luonnon merkit', () => {
   assert.deepEqual(nimiOsat('Kuore (kutuvaellus ja rantakutu)'), { paa: 'Kuore', tarkennus: 'kutuvaellus ja rantakutu' });
   assert.deepEqual(nimiOsat('Purokatka'), { paa: 'Purokatka', tarkennus: '' });

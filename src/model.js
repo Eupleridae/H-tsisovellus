@@ -341,14 +341,24 @@ export function siirraLamposummalla(paiva, nyt, ka) {
 }
 
 /**
+ * Maalla elävät ryhmät: lämpösumma lasketaan aina 1.3. alkaen, myös järvillä ja koskilla,
+ * koska järven jäidenlähtö ei ohjaa niiden kehitystä (päätös 9.12.2026).
+ */
+export const MAARYHMAT = ['Maahyönteiset'];
+export const kayttaaMaanLamposummaa = (laji, par) => MAARYHMAT.includes(laji.ryhma) && par.lamposummaJaidenlahdosta;
+/** Kohteen parametrit maan lämpösummalle: kuten kohde, mutta lämpösumma 1.3. alkaen. */
+export const maanParametrit = (par) => ({ ...par, lamposummaJaidenlahdosta: false });
+
+/**
  * Lajin ikkunat kohteelle tänä vuonna.
  * @param laji data/lajit.json-alkio
  * @param kohde {alue, vesityyppi, ylajarvi?}
  * @param nyt vuodenTila(...)
  * @param ka keskimaarainenVuosi(...): viitepaikan säästä, jos alueella on viitepaikka, muuten kohteen säästä
+ * @param maa {nyt, ka} samat maanParametrit(par):lla; pakollinen maaryhmille järvillä ja koskilla
  * @returns null, jos laji ei kuulu kohteen alueelle tai vesityyppiin; muuten taulukko ikkunoita.
  */
-export function lajinIkkunat(laji, kohde, nyt, ka, par, oletukset = OLETUKSET) {
+export function lajinIkkunat(laji, kohde, nyt, ka, par, oletukset = OLETUKSET, maa = null) {
   if (!laji.alueet.includes(kohde.alue)) return null;
   if (laji.vesityyppi !== 'molemmat' && laji.vesityyppi !== par.laji) return null;
   const vuosi = nyt.vuosi;
@@ -378,8 +388,14 @@ export function lajinIkkunat(laji, kohde, nyt, ka, par, oletukset = OLETUKSET) {
       }
       case 'lamposumma': {
         if (!kalAlku) return puute(kal?.puuttuu ? 'ajoitus puuttuu alueelta' : 'kalenteri-ikkuna puuttuu');
-        const a = siirraLamposummalla(kalAlku, nyt, ka);
-        const l = siirraLamposummalla(kalLoppu, nyt, ka);
+        let [n, k] = [nyt, ka];
+        if (kayttaaMaanLamposummaa(laji, par)) {
+          if (!maa) throw new Error(`${laji.id}: maan lämpösumma (maa) puuttuu kutsusta`);
+          [n, k] = [maa.nyt, maa.ka];
+          tulos.merkinnat.push('lämpösumma 1.3. alkaen (maalla elävä)');
+        }
+        const a = siirraLamposummalla(kalAlku, n, k);
+        const l = siirraLamposummalla(kalLoppu, n, k);
         if (a == null) return puute('lämpösumma ei riitä tänä vuonna');
         return { ...tulos, alku: a, loppu: l };
       }

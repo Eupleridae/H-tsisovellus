@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseSaanto, parseKalenteri } from '../scripts/parse.mjs';
 import { dateOf } from '../src/dates.js';
-import { kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat } from '../src/model.js';
+import { kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat, maanParametrit } from '../src/model.js';
 
 const { lajit } = JSON.parse(readFileSync(new URL('../data/lajit.json', import.meta.url)));
 const vm = JSON.parse(readFileSync(new URL('../data/vesimalli.json', import.meta.url)));
@@ -62,8 +62,10 @@ test('kaikki lajit laskevat kaikilla kohdetyypeillä', () => {
     const par = kohteenParametrit(kohde, vm);
     const ka = keskimaarainenVuosi(ta, par, { alku: 2001, loppu: 2003 });
     const nyt = vuodenTila(ta, 2023, par);
+    const pm = maanParametrit(par);
+    const maa = { nyt: vuodenTila(ta, 2023, pm), ka: keskimaarainenVuosi(ta, pm, { alku: 2001, loppu: 2003 }) };
     for (const l of lajit) {
-      const ik = lajinIkkunat(l, kohde, nyt, ka, par);
+      const ik = lajinIkkunat(l, kohde, nyt, ka, par, undefined, maa);
       if (!ik) continue;
       for (const i of ik) {
         if (i.puuttuu) puuttuu++;

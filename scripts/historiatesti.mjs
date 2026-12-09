@@ -6,7 +6,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { dayNum, iso } from '../src/dates.js';
-import { VERTAILUKAUSI, ilmastonormaali, taydennetty, kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat, viitepaikka } from '../src/model.js';
+import { VERTAILUKAUSI, ilmastonormaali, taydennetty, kohteenParametrit, vuodenTila, keskimaarainenVuosi, lajinIkkunat, viitepaikka, maanParametrit } from '../src/model.js';
 import { ROOT, lue, lataaAineisto } from './aineisto.mjs';
 
 const EI_RIIPPUMATON = new Set(['L8', 'L45']);
@@ -64,8 +64,11 @@ export function historiatesti() {
   const viite = viitepaikka(kohde.alue);
   const sv = A.ilma.get(viite.id);
   const viitteena = sv ? viite.nimi : `${kohde.nimi} (alustava: ${viite.nimi}n sarja puuttuu)`;
-  const ka = keskimaarainenVuosi(sv ? taydennetty(sv, ilmastonormaali(sv, VERTAILUKAUSI)) : ta, par);
+  const taViite = sv ? taydennetty(sv, ilmastonormaali(sv, VERTAILUKAUSI)) : ta;
+  const ka = keskimaarainenVuosi(taViite, par);
   const nyt = vuodenTila(ta, 1983, par);
+  const pm = maanParametrit(par);
+  const maa = { nyt: vuodenTila(ta, 1983, pm), ka: keskimaarainenVuosi(taViite, pm) };
   const tapahtumat = {
     jaidenlahto1983: nyt.jaidenlahto == null ? null : iso(nyt.jaidenlahto),
     jaidenlahtoKeskim: ka.jaidenlahto,
@@ -82,7 +85,7 @@ export function historiatesti() {
     const laji = lajit.find((x) => x.id === id);
     if (!laji) throw new Error(`Lajia ${id} ei ole datassa`);
     const sarjat = ls.flatMap((l) => Object.values(l.saaliit));
-    const ikkunat = lajinIkkunat(laji, kohde, nyt, ka, par);
+    const ikkunat = lajinIkkunat(laji, kohde, nyt, ka, par, undefined, maa);
     const hav = havaitut(obs.jaksot, sarjat, ikkunat.length);
     ikkunat.forEach((ik, i) => {
       const h = hav[i];
