@@ -156,11 +156,22 @@ test('kuvadata: elinvaiheet, jäljiteltävä vaihe ensin ja saatavuus', () => {
     if (kv.inaturalist == null) assert.ok(!kv.vaiheet.some((v) => v.saatavuus === 'laji'), l.id);
     assert.ok(kv.jaljiteltavaPeruste, l.id);
   }
-  assert.equal(avoimet, 8); // tulkinnanvaraiset, kysytty 9.12.2026
+  assert.equal(avoimet, 0); // kahdeksan tulkinnanvaraista päätettiin 9.12.2026
   assert.equal(L('L21').kuvat.vaiheet[0].vaihe, 'aikuinen');
   assert.equal(L('L40').kuvat.vaiheet[0].vaihe, 'kotelo');
   assert.equal(L('L40').kuvat.vaiheet[0].saatavuus, 'ei kuvaa');
-  assert.deepEqual(L('L4').kuvat.vaiheet.map((v) => v.vaihe), ['toukka', 'subimago', 'aikuinen']);
+  assert.deepEqual(L('L4').kuvat.vaiheet.map((v) => v.vaihe), ['subimago', 'toukka', 'aikuinen']);
+  assert.equal(L('L45').kuvat.jaljiteltava, 'kotelo');
+});
+
+test('subimagojen saatavuus (sarake 12c) vastaa iNaturalist-tarkistusta 9.12.2026', () => {
+  const { tulokset } = JSON.parse(lue('tests/tulokset/kuvasaatavuus.json'));
+  assert.equal(tulokset.length, 14);
+  for (const t of tulokset) {
+    const v = L(`L${t.lajilistanRivi}`).kuvat.vaiheet.find((x) => x.vaihe === 'subimago');
+    assert.equal(v.saatavuus, t.tulos, t.laji);
+  }
+  assert.ok(!lajit.some((l) => l.kuvat.vaiheet.some((v) => v.saatavuus === 'tarkistamatta')));
 });
 
 test('läpikäynnin jono ohittaa lukitut ja ei kuvaa -vaiheet', () => {
@@ -206,7 +217,8 @@ test('lajikortti: kuvat, kuvaaja, lisenssi ja linkki; puuttuva kuva näkyy', () 
     }
   }
   assert.ok(kuvaOsio(L('L40'), {}).includes('nipun edustajasta Limnephilus rhombicus'));
-  assert.ok(kuvaOsio(L('L4'), {}).includes('Jäljiteltävää vaihetta ei ole vielä määritetty'));
+  const avoin = { ...L('L4'), kuvat: { ...L('L4').kuvat, jaljiteltava: null } };
+  assert.ok(kuvaOsio(avoin, {}).includes('Jäljiteltävää vaihetta ei ole vielä määritetty'));
   const r = ruudukkoNakyma(l, 'toukka', { haku: { tasot: [{ ehdokkaat: [k] }] }, valinta: { lukittu: true, kuva: k }, taksonit: T });
   assert.ok(r.includes('class="rk-kuva valittu"'));
   assert.ok(r.includes('Palauta automaattinen valinta'));

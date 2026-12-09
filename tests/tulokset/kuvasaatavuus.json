@@ -1,0 +1,21 @@
+{
+ "huom": "Subimagojen (Lajikortit-sarake 12c) saatavuus iNaturalistissa, haettu sivulla tests/kuvasaatavuus.html (GitHub Pages). Määrät = elinvaiheella merkityt tutkimustason havainnot, joissa CC-lisensoitu kuva. Tulos = ensimmäinen taso, jolla vähintään 3 (laji → suku EU → suku → heimo EU). Kirjattu sarakkeeseen 12c 9.12.2026.",
+ "haettu": "2026-12-09T08:50:03.591Z",
+ "kynnys": 3,
+ "tulokset": [
+  { "lajilistanRivi": 2, "laji": "Ephemera danica", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 22, "suku EU": 52, "suku": 64, "heimo EU": 52 }, "tulos": "laji" },
+  { "lajilistanRivi": 3, "laji": "Ephemera vulgata", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 13, "suku EU": 52, "suku": 64, "heimo EU": 52 }, "tulos": "laji" },
+  { "lajilistanRivi": 4, "laji": "Siphlonurus alternatus", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 4, "suku EU": 4, "suku": 4, "heimo EU": 4 }, "tulos": "laji" },
+  { "lajilistanRivi": 5, "laji": "Ephemerella aurivillii", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "suku EU": 0, "suku": 25, "heimo EU": 3 }, "tulos": "suku" },
+  { "lajilistanRivi": 6, "laji": "Ephemerella mucronata", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "suku EU": 0, "suku": 25, "heimo EU": 3 }, "tulos": "suku" },
+  { "lajilistanRivi": 7, "laji": "Serratella ignita", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 3, "suku EU": 3, "suku": 3, "heimo EU": 3 }, "tulos": "laji" },
+  { "lajilistanRivi": 8, "laji": "Baetis rhodani", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 4, "suku EU": 15, "suku": 16, "heimo EU": 75 }, "tulos": "laji" },
+  { "lajilistanRivi": 9, "laji": "Nigrobaetis niger", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 0, "suku EU": 15, "suku": 16, "heimo EU": 75 }, "tulos": "suku" },
+  { "lajilistanRivi": 10, "laji": "Centroptilum luteolum", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 0, "suku EU": 0, "suku": 0, "heimo EU": 75 }, "tulos": "heimo" },
+  { "lajilistanRivi": 11, "laji": "Heptagenia sulphurea", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 4, "suku EU": 4, "suku": 5, "heimo EU": 22 }, "tulos": "laji" },
+  { "lajilistanRivi": 12, "laji": "Kageronia fuscogrisea", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 0, "suku EU": 0, "suku": 0, "heimo EU": 22 }, "tulos": "heimo" },
+  { "lajilistanRivi": 13, "laji": "Leptophlebia marginata", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "laji": 1, "suku EU": 2, "suku": 4, "heimo EU": 9 }, "tulos": "suku" },
+  { "lajilistanRivi": 14, "laji": "Ameletus alpinus", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "suku EU": 0, "suku": 0, "heimo EU": 2 }, "tulos": "ei kuvaa" },
+  { "lajilistanRivi": 15, "laji": "Caenis horaria", "vaihe": "subimago", "sarake": "tarkistamatta", "maarat": { "suku EU": 1, "suku": 1, "heimo EU": 1 }, "tulos": "ei kuvaa" }
+ ]
+}

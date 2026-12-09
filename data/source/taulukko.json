@@ -1,6 +1,6 @@
 {
  "lähde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
- "revisio": 108,
+ "revisio": 109,
  "luettu": "2026-12-09",
  "huom": "Tilannevedos Claude Docs -taulukosta. Lajilista A1:J113 ja Lajikortit A1:AN73 luettu readCells-kutsuilla; Vesimalli-välilehdeltä parametri-, jäidenlähtö- ja testikohderivit (kohdat 7–8, Open-Meteo-tarkistus ja historiatesti, vain taulukossa ja hakemistossa tests/tulokset/). Kaavasolut on tallennettu arvoinaan. Päivitä vedos taulukon muuttuessa ja aja scripts/generate.mjs.",
  "Lajilista": {
@@ -1430,7 +1430,7 @@
    "'452500",
    "laji",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.6.–10.7.",
@@ -2354,7 +2354,7 @@
    "'501242",
    "suku",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.6.–30.6.",
@@ -2396,7 +2396,7 @@
    "'231037",
    "suku",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.6.–31.7.",
@@ -2409,8 +2409,8 @@
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Ruotsin Lappi (Ammarnäs) 'valopyydyksiin runsaasti 15.–25.7.1964' → 15.7.–25.7. F: vain yksittäisiä havaintoja (24.–25.7.2010, 26.–27.8.1998) → PUUTTUU.",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'ruskeanharmaa kuivaperho, spent-spinneri ja hoikka uiva nymfi'; 3: 'dun ei siksi aina ole kalan saatavilla'"
+   "subimago",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): kuivaperho jäljittelee dunia. 5: 'ruskeanharmaa kuivaperho, spent-spinneri ja hoikka uiva nymfi'; 3: 'dun ei siksi aina ole kalan saatavilla'"
   ],
   "26": [
    5.0,
@@ -2438,7 +2438,7 @@
    "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
    "suku",
    null,
-   "tarkistamatta",
+   "suku",
    "suku",
    null,
    "–",
@@ -2480,7 +2480,7 @@
    "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
    "suku",
    null,
-   "tarkistamatta",
+   "suku",
    "suku",
    null,
    "1.7.–31.7.",
@@ -2493,8 +2493,8 @@
    null,
    "E: 2a PUUTTUU lentoaika → lajilista 'heinä' → 1.7.–31.7. L: vain maininta (Vindelälven) → PUUTTUU. F: yksittäisiä havaintoja (12.6., 24.7.2010) → PUUTTUU.",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Lajikohtaisia perhoja ei löytynyt'; 3: 'Aikuiset: käyttäytyminen ja merkitys taimenelle PUUTTUU'"
+   "subimago",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): kortilla ei tietoa, joten kuten E. aurivillii -kortissa (dun ensin). 5: 'Lajikohtaisia perhoja ei löytynyt'"
   ],
   "28": [
    7.0,
@@ -2522,7 +2522,7 @@
    "'416524",
    "laji",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.7.–31.8.",
@@ -2564,7 +2564,7 @@
    "'482029",
    "laji",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.6.–10.7.",
@@ -2606,7 +2606,7 @@
    "'546134",
    "suku",
    null,
-   "tarkistamatta",
+   "suku",
    "suku",
    null,
    "1.6.–30.6.",
@@ -2648,7 +2648,7 @@
    "'482032",
    "heimo",
    null,
-   "tarkistamatta",
+   "heimo",
    "heimo",
    null,
    "1.6.–30.6.",
@@ -2690,7 +2690,7 @@
    "'482035",
    "laji",
    null,
-   "tarkistamatta",
+   "laji",
    "laji",
    null,
    "1.6.–31.7.",
@@ -2732,7 +2732,7 @@
    "'1010650",
    "heimo",
    null,
-   "tarkistamatta",
+   "heimo",
    "heimo",
    null,
    "1.7.–31.7.",
@@ -2774,7 +2774,7 @@
    "'482042",
    "heimo",
    null,
-   "tarkistamatta",
+   "suku",
    "laji",
    null,
    "1.5.–30.6.",
@@ -2816,7 +2816,7 @@
    "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
    "suku",
    null,
-   "tarkistamatta",
+   "ei kuvaa",
    "ei kuvaa",
    null,
    "–",
@@ -2858,7 +2858,7 @@
    "'546137",
    "suku",
    null,
-   "tarkistamatta",
+   "ei kuvaa",
    "suku",
    null,
    "1.6.–31.7.",
@@ -3081,8 +3081,8 @@
    null,
    "E: lajilista 'elo–loka' → 1.8.–31.10. (Keski-Suomi: L. fusca marraskuun alkuun). L: Oulanka 'valtalajit kuoriutuivat elo–syyskuussa' → 1.8.–30.9.",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Dark Spanish Needle -märkäperho' ja 'Needle stonefly -nymfi ja -aikuinen'"
+   "aikuinen",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): märkä- ja kuivaperho jäljittelevät aikuista. 5: 'Dark Spanish Needle -märkäperho'; 3: 'Munivia naaraita voi jäljitellä kuivalla'"
   ],
   "42": [
    29.0,
@@ -3123,8 +3123,8 @@
    null,
    "E: lajilista 'touko–heinä (huippu kesäkuu)' → 1.5.–31.7. L: 'PUUTTUU kuukaudet'.",
    "selvä",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Little Brown Stonefly -nymfi ja -aikuinen'; 3: 'näyttöä pintaruokailusta ei löytynyt'"
+   "toukka",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): pintaruokailusta ei näyttöä. 5: 'Little Brown Stonefly -nymfi ja -aikuinen'; 3: 'Pohjoismaista näyttöä pintaruokailusta ei löytynyt'"
   ],
   "43": [
    30.0,
@@ -3627,8 +3627,8 @@
    null,
    "E: 2a Siikakoski 1983 'Hätsi siis touko–kesäkuussa ja ohi heinäkuun alussa' → 1.5.–10.7. (yksi vuosi, sama aineisto kuin historiatestissä; lajilista 'touko–kesä').",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Pat Russellin Grannom #14' ensin, mutta 3: 'taimen syö kuoriutuvia koteloita'"
+   "kotelo",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): 3: 'taimen syö kuoriutuvia koteloita, joten aikuisen mukaan sidottu ruskea perho voi jäädä vähemmälle'"
   ],
   "55": [
    47.0,
@@ -3711,8 +3711,8 @@
    null,
    "Otettu sovellukseen (päätös 8.12.2026; lajilistassa aiemmin 'Harkinta'). L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Lule lappmark 21.6.–22.8. lajeittain).",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Pieni harmaa, #14–16 (Trysil). Malli PUUTTUU.'"
+   "aikuinen",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): koko viittaa aikuiseen (Trysil). 5: 'Pieni harmaa, #14–16 (Trysil). Malli PUUTTUU.'"
   ],
   "57": [
    51.0,
@@ -3921,8 +3921,8 @@
    null,
    "E: lajilista 'touko–elo, huippu kesä–heinä' → 1.5.–31.8. L: Pohjois-Ruotsin joet (myös Tornionjoki) 'lentävät toukokuusta ... purevia kesä–elokuussa' → 1.5.–31.8. F: Tenojoki 1995 toukat ja aikuiset taimenen ravintona 'heinäkuussa' → 1.7.–31.7.",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Two Flies in One' ensin, mutta 3: 'Toukat ovat tärkeää lohikalojen ravintoa'"
+   "toukka",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): 3: 'Toukat ovat tärkeää lohikalojen ravintoa (Norja, Ruotsi)'"
   ],
   "62": [
    58.0,
@@ -4173,8 +4173,8 @@
    null,
    "E: 2a PUUTTUU → lajilista 'elo–loka' → 1.8.–31.10. L ja F: 'PUUTTUU'.",
    "selvä (päätökset 8.12.2026)",
-   "?",
-   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Silver tai Pearl Corixa' ja 'Kapok Corixa … kun aikuisia on ajautunut rantaan'"
+   "aikuinen",
+   "Päätös 9.12.2026 (ehdotus hyväksytty): Corixa-perhot jäljittelevät aikuista. 5: 'Silver tai Pearl Corixa' ja 'Kapok Corixa … kun aikuisia on ajautunut rantaan'"
   ],
   "68": [
    72.0,
