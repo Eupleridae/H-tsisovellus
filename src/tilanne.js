@@ -104,6 +104,8 @@ export function laskeTilanne({ kohde, ilma, vm, lajit, viite, paiva, saa = {} })
       : null,
     terminenKevat: nyt.terminenKevat,
     lamposumma: { arvo: h, alku: nyt.lamposummaAlku, edella },
+    // Järvillä ja koskilla maahyönteisten lämpösumma 1.3. alkaen (havaintolokiin); joilla sama kuin lamposumma
+    lamposummaMaa: maa?.nyt.lamposumma ? maa.nyt.lamposumma[i] : null,
     rivit,
   };
 }

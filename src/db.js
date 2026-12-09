@@ -1,8 +1,10 @@
 // Laitteen tallennus (IndexedDB): kohteet, säädatan välimuisti, asetukset ja kuvat.
 // Versio 2 (vaihe 3): kuvat (tallennetut kuvatiedostot), kuvavalinnat (valinta ja lukitus elinvaiheittain)
-// ja kuvahaut (iNaturalist-hakujen tulokset ja taksonit). Vaihe 4 lisää lokin (versio nostetaan silloin).
+// ja kuvahaut (iNaturalist-hakujen tulokset ja taksonit).
+// Versio 3 (vaihe 4): loki (havaintolokin merkinnät) ja omatKuvat (merkintöjen kuvat).
 const NIMI = 'hatsisovellus';
-const VERSIO = 2;
+const VERSIO = 3;
+export const VARASTOT = ['kohteet', 'saa', 'kuvat', 'kuvavalinnat', 'kuvahaut', 'loki', 'omatKuvat'];
 let yhteys = null;
 
 function avaa() {
@@ -11,7 +13,7 @@ function avaa() {
       const r = indexedDB.open(NIMI, VERSIO);
       r.onupgradeneeded = () => {
         const db = r.result;
-        for (const s of ['kohteet', 'saa', 'kuvat', 'kuvavalinnat', 'kuvahaut']) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
+        for (const s of VARASTOT) if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' });
         if (!db.objectStoreNames.contains('asetukset')) db.createObjectStore('asetukset');
       };
       r.onsuccess = () => {

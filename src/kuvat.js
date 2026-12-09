@@ -353,6 +353,7 @@ export async function vapauta(lajiId, vaihe) {
  * jos se ei onnistu, Cache Storageen, josta service worker palvelee kuvan offline-tilassa.
  */
 export async function tallennaKuva(url) {
+  if (onOmaKuva(url)) return 'laite';
   if (await db.hae('kuvat', url)) return 'laite';
   try {
     const r = await fetch(url, { mode: 'cors', cache: 'no-store' });
@@ -378,9 +379,28 @@ export async function onTallennettu(url) {
 }
 
 const osoitteet = new Map();
-/** Näytettävä osoite: laitteelle tallennettu kuva objektiosoitteena, muuten alkuperäinen (service worker tai verkko). */
+/** Oma kuva (havaintoloki): 'oma:<id>' tai esikatselukuva 'oma:<id>:pieni'. */
+export const onOmaKuva = (url) => String(url).startsWith('oma:');
+
+/**
+ * Näytettävä osoite: laitteelle tallennettu kuva objektiosoitteena, muuten alkuperäinen (service worker tai verkko).
+ * Omat kuvat ovat aina laitteella (IndexedDB omatKuvat); jos kuva on poistettu, palautetaan tyhjä osoite.
+ */
 export async function kuvanOsoite(url) {
   if (osoitteet.has(url)) return osoitteet.get(url);
+  if (onOmaKuva(url)) {
+    const [, id, koko] = url.split(':');
+    try {
+      const t = await db.hae('omatKuvat', id);
+      const blob = koko === 'pieni' ? t?.pieni ?? t?.blob : t?.blob;
+      if (blob) {
+        const o = URL.createObjectURL(blob);
+        osoitteet.set(url, o);
+        return o;
+      }
+    } catch { /* tallennustila ei käytettävissä */ }
+    return '';
+  }
   try {
     const t = await db.hae('kuvat', url);
     if (t?.blob) {
@@ -390,6 +410,14 @@ export async function kuvanOsoite(url) {
     }
   } catch { /* tallennustila ei käytettävissä */ }
   return url;
+}
+
+/** Vapauttaa poistetun oman kuvan objektiosoitteet. */
+export function unohdaOmaKuva(id) {
+  for (const u of [`oma:${id}`, `oma:${id}:pieni`]) {
+    if (osoitteet.has(u)) URL.revokeObjectURL(osoitteet.get(u));
+    osoitteet.delete(u);
+  }
 }
 
 /** Tallennettujen kuvien määrä ja koko (IndexedDB; Cache Storagen kokoa ei voi lukea). */

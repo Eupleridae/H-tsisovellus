@@ -2,9 +2,12 @@
 import { dayNum, iso, yearOf, fi } from './dates.js';
 import { laskeTilanne } from './tilanne.js';
 import { nytNakyma, aikajanaNakyma, lajikortti, kohteetNakyma, sijaintiTeksti, esc, kuvaOsio, ruudukkoNakyma, lapikayntiNakyma, kuvatAsetukset, RYHMAT } from './nakymat.js';
+import { lokiNakyma, lomakeNakyma, lomakkeenTila, lomakkeenKuvat, vaiheValinta, kuvaKatselu, varmuuskopioOsio } from './lokinakymat.js';
 import * as kuvat from './kuvat.js';
+import * as loki from './loki.js';
 import * as db from './db.js';
-import { kohteenSaa, haePaikka, haeKoordinaateista, arvaaAlue, lueKoordinaatit, tanaan, testiAineisto } from './saa.js';
+import { kohteenSaa, haePaikka, haeKoordinaateista, arvaaAlue, lueKoordinaatit, tanaan, testiAineisto, koostaIlma } from './saa.js';
+import { jaottele } from './tilanne.js';
 import { Kartta } from './kartta.js';
 
 const S = {
@@ -33,6 +36,13 @@ const S = {
   korttiId: null,
   ruudukko: null, // {lajiId, vaihe, sivuja, lataa, virhe, haku, lapikaynnista}
   lapikaynti: null, // {jono: [{lajiId, vaihe}], i}
+  // Havaintoloki (vaihe 4)
+  loki: [],
+  omatKuvat: new Map(), // id → {id, lokiId, koko, leveys, korkeus}; kuvadata on IndexedDB:ssä
+  lokiSuodatin: 'kaikki',
+  lomake: null, // merkinnän lomake lajikortin paikalla
+  katselu: null, // {kuvaId}: oman kuvan katselu
+  varmuus: { viime: null, pysyva: false, tyo: '', viesti: '', virhe: '', tuonti: null },
   kuvat: {
     taksonit: null,
     valinnat: new Map(),
@@ -114,7 +124,7 @@ function otsake() {
       ${S.paiva !== S.tanaan ? '<button class="pieni-nappi" data-toiminto="tanaan">Tänään</button>' : ''}
     </div>`;
   const valilehdet = k
-    ? `<nav class="valilehdet" role="tablist">${[['nyt', 'Nyt ja seuraavaksi'], ['aikajana', 'Kauden aikajana']]
+    ? `<nav class="valilehdet" role="tablist">${[['nyt', 'Nyt ja seuraavaksi'], ['aikajana', 'Kauden aikajana'], ['loki', 'Loki']]
         .map(([id, nimi]) => `<button role="tab" data-nakyma="${id}" aria-selected="${S.nakyma === id}">${nimi}</button>`)
         .join('')}</nav>`
     : '';
@@ -134,14 +144,17 @@ function sisalto() {
       uusi: S.uusi,
       virhe: S.kohdeVirhe,
       testi: S.testikohteet,
-    }) + `<div id="kuva-asetukset">${kuvaAsetuksetHtml()}</div>` + (nykyinen() ? '<p class="paivitys"><button data-nakyma="nyt">Valmis</button></p>' : '');
+    }) + `<div id="kuva-asetukset">${kuvaAsetuksetHtml()}</div>` + varmuusHtml() + (nykyinen() ? '<p class="paivitys"><button data-nakyma="nyt">Valmis</button></p>' : '');
+  }
+  if (S.nakyma === 'loki') {
+    return banneri + lokiNakyma({ loki: S.loki, lajit: S.data.lajit, kohde: S.testi ? null : nykyinen(), suodatin: S.lokiSuodatin, varmuus: S.testi ? '' : varmuusHtml(), testi: Boolean(S.testi) });
   }
   if (!S.tilanne) {
     if (S.virhe && !S.lataa) return `${banneri}<p class="virhe iso">${esc(S.virhe)}</p><p class="paivitys"><button data-toiminto="paivita">Yritä uudelleen</button></p>`;
     return `${banneri}<p class="lataus">${esc(S.viesti || 'Ladataan…')}</p>`;
   }
   if (S.nakyma === 'aikajana') return banneri + aikajanaNakyma(S.tilanne, S.suodatin, S.tanaan);
-  const paivita = S.testi ? '' : `<p class="paivitys"><button data-toiminto="paivita" ${S.lataa ? 'disabled' : ''}>${S.lataa ? esc(S.viesti) : 'Päivitä sää'}</button></p>`;
+  const paivita = S.testi ? '' : `<p class="paivitys"><button data-toiminto="uusi-havainto">Kirjaa havainto</button> <button data-toiminto="paivita" ${S.lataa ? 'disabled' : ''}>${S.lataa ? esc(S.viesti) : 'Päivitä sää'}</button></p>`;
   return banneri + nytNakyma(S.tilanne, S.saa) + paivita;
 }
 
@@ -150,6 +163,7 @@ function render() {
   $('#sisalto').innerHTML = sisalto();
   document.documentElement.style.setProperty('--otsake', `${$('#otsake').offsetHeight}px`);
   liitaKartta();
+  taytaKuvat($('#sisalto'));
 }
 
 // ---------------------------------------------------------------------------
@@ -217,25 +231,32 @@ async function taytaKuvat(juuri) {
 function piirraKortti() {
   const art = $('#kortti .kortti');
   const r = S.ruudukko;
-  if (r) {
+  if (S.lomake) {
+    art.innerHTML = lomakeNakyma({ lomake: S.lomake, kohteet: S.kohteet, lajit: S.data.lajit, nyt: lomakkeenNytLajit(), tanaan: S.tanaan });
+  } else if (S.katselu) {
+    const m = S.loki.find((x) => x.kuvat?.includes(S.katselu.kuvaId));
+    if (!m) return suljePeitto();
+    art.innerHTML = kuvaKatselu({ kuvaId: S.katselu.kuvaId, merkinta: m, laji: loki.merkinnanLaji(m, S.data.lajit), valinnat: S.kuvat.valinnat });
+  } else if (r) {
     const laji = lajiIdlla(r.lajiId);
     art.innerHTML = ruudukkoNakyma(laji, r.vaihe, {
       haku: r.haku, valinta: S.kuvat.valinnat.get(`${r.lajiId}:${r.vaihe}`), taksonit: S.kuvat.taksonit?.taksonit?.[r.lajiId],
-      sivuja: r.sivuja, lataa: r.lataa, virhe: r.virhe, verkossa: S.verkossa,
+      sivuja: r.sivuja, lataa: r.lataa, virhe: r.virhe, verkossa: S.verkossa, omat: omatKuvatRuudukkoon(laji, r.vaihe),
     });
   } else if (S.lapikaynti) {
     const lk = S.lapikaynti;
     const { lajiId, vaihe } = lk.jono[lk.i];
     art.innerHTML = lapikayntiNakyma(lajiIdlla(lajiId), vaihe, { valinta: S.kuvat.valinnat.get(`${lajiId}:${vaihe}`), taksonit: S.kuvat.taksonit?.taksonit?.[lajiId], tila: kuvaTila(), i: lk.i, n: lk.jono.length });
   } else if (S.korttiId) {
-    art.innerHTML = lajikortti(lajiIdlla(S.korttiId), S.tilanne, kuvaArgs(S.korttiId));
+    const laji = lajiIdlla(S.korttiId);
+    art.innerHTML = lajikortti(laji, S.tilanne, kuvaArgs(S.korttiId), omatArgs(laji));
   }
   taytaKuvat(art);
 }
 
 /** Piirtää vain kortin kuvaosion, jotta luettava kohta ei hyppää. */
 function piirraKortinKuvat() {
-  if (S.ruudukko) return;
+  if (S.ruudukko || S.lomake || S.katselu) return;
   if (S.lapikaynti) return piirraKortti();
   const el = document.getElementById('kortin-kuvat');
   if (!el || !S.korttiId) return;
@@ -246,7 +267,8 @@ function piirraKortinKuvat() {
 function avaaKortti(id, lisaaHistoriaan = true) {
   const laji = lajiIdlla(id);
   if (!laji) return;
-  Object.assign(S, { korttiId: id, ruudukko: null, lapikaynti: null });
+  Object.assign(S, { korttiId: id, ruudukko: null, lapikaynti: null, katselu: null });
+  if (S.lomake) lopetaLomake();
   piirraKortti();
   const art = $('#kortti .kortti');
   $('#kortti').hidden = false;
@@ -258,13 +280,41 @@ function avaaKortti(id, lisaaHistoriaan = true) {
 }
 
 function suljeKortti() {
-  Object.assign(S, { korttiId: null, ruudukko: null, lapikaynti: null });
+  if (S.lomake) lopetaLomake();
+  Object.assign(S, { korttiId: null, ruudukko: null, lapikaynti: null, katselu: null });
   $('#kortti').hidden = true;
   document.body.classList.remove('kortti-auki');
 }
 
+/** Sulkee päällimmäisen näkymän (lomake, katselu, ruudukko tai kortti) selaimen historian kautta. */
+function suljePeitto() {
+  if (history.state?.lomake || history.state?.katselu || history.state?.kortti || history.state?.lapikaynti) history.back();
+  else suljeKortti();
+}
+
 window.addEventListener('popstate', (e) => {
   const st = e.state;
+  // Lomake ja kuvan katselu ovat päällimmäisinä: takaisin sulkee ne ja palaa alla olevaan näkymään
+  // (katselu, lajikortti tai päänäkymä).
+  if (st?.lomake) return;
+  let suljettiin = false;
+  if (S.lomake) {
+    lopetaLomake();
+    suljettiin = true;
+  }
+  if (st?.katselu) {
+    if (suljettiin) piirraKortti();
+    return;
+  }
+  if (S.katselu) {
+    S.katselu = null;
+    suljettiin = true;
+  }
+  if (suljettiin) {
+    if (S.nakyma === 'loki' || S.nakyma === 'kohteet') render();
+    if (st?.kortti && S.korttiId === st.kortti && !st.ruudukko) return piirraKortti();
+    if (!st) return suljeKortti();
+  }
   if (st?.lapikaynti) {
     S.ruudukko = null;
     if (S.lapikaynti) piirraKortti();
@@ -297,7 +347,7 @@ function varmistaTaksonit() {
 
 /** Tallentaa valitun kuvan laitteelle taustalla. */
 function tallennaTaustalla(kuva) {
-  if (!kuva || S.kuvat.laitteella.has(kuva.kuva) || !S.verkossa) return Promise.resolve();
+  if (!kuva || kuva.oma || S.kuvat.laitteella.has(kuva.kuva) || !S.verkossa) return Promise.resolve();
   return kuvat
     .tallennaKuva(kuva.kuva)
     .then(() => {
@@ -479,7 +529,7 @@ async function lataaKuvat() {
           v = await kuvat.varmistaValinta(laji, vaihe, S.kuvat.taksonit?.taksonit?.[laji.id] ?? null);
           if (v) S.kuvat.valinnat.set(k, v);
         }
-        if (v?.kuva && !S.kuvat.laitteella.has(v.kuva.kuva)) {
+        if (v?.kuva && !v.kuva.oma && !S.kuvat.laitteella.has(v.kuva.kuva)) {
           await kuvat.tallennaKuva(v.kuva.kuva);
           S.kuvat.laitteella.add(v.kuva.kuva);
         }
@@ -512,6 +562,333 @@ async function alustaKuvat() {
     S.kuvat.taksonit = (await db.hae('kuvahaut', '_taksonit')) ?? null;
   } catch { /* tallennustila ei käytettävissä: kuvat haetaan verkosta */ }
   paivitaKuvaAsetukset();
+}
+
+// ---------------------------------------------------------------------------
+// Havaintoloki (vaihe 4): merkinnät, omat kuvat, vienti ja tuonti. Logiikka: src/loki.js, HTML: src/lokinakymat.js.
+
+const merkintaIdlla = (id) => S.loki.find((m) => m.id === id);
+
+/** Lajikortin omat havainnot ja lokista kootut luonnon merkit. */
+function omatArgs(laji) {
+  return {
+    havainnot: loki.lajinHavainnot(S.loki, laji, S.data.lajit),
+    merkit: loki.samanaikaisetMerkit(S.loki, laji, S.data.lajit),
+    rajat: loki.SAMANAIKAISET,
+    kirjaa: !S.testi,
+  };
+}
+
+/** Vaihda kuva -ruudukon omat kuvat: lajin merkintöjen kuvat, ruudukon elinvaiheen kuvat ensin. */
+function omatKuvatRuudukkoon(laji, vaihe) {
+  return loki
+    .lajinHavainnot(S.loki, laji, S.data.lajit)
+    .flatMap((m) => (m.kuvat ?? []).map((id) => ({ kuva: loki.omaKuvaValinnaksi(m, id, vaihe), vaihe: m.vaihe })))
+    .sort((a, b) => (b.vaihe === vaihe) - (a.vaihe === vaihe));
+}
+
+/** Lomakkeen lajivalinnan ensimmäinen ryhmä: valitun kohteen käynnissä olevat ja alkavat lajit. */
+function lomakkeenNytLajit() {
+  if (!S.tilanne || S.lomake?.luonnos.kohdeId !== S.kohdeId) return [];
+  const j = jaottele(S.tilanne);
+  const lajit = [...j.kaynnissa, ...j.alkamassa].map((x) => x.laji);
+  return lajit.filter((l, i) => lajit.indexOf(l) === i);
+}
+
+function avaaPeitto() {
+  $('#kortti').hidden = false;
+  document.body.classList.add('kortti-auki');
+}
+
+function avaaLomake(m = null, { lajiId = null } = {}) {
+  if (S.testi) return alert('Testitilassa havaintoja ei tallenneta. Poistu testitilasta ja lisää oma kohde.');
+  if (!S.kohteet.length) return alert('Lisää ensin kohde.');
+  const lajiNyt = m ? loki.merkinnanLaji(m, S.data.lajit) : null;
+  const luonnos = m
+    ? { paiva: m.paiva, kohdeId: m.kohde.id, teksti: m.teksti ?? '', lajiId: lajiNyt?.id ?? '', vaihe: m.vaihe ?? '', vesiTeksti: m.vesiMitattu == null ? '' : String(m.vesiMitattu).replace('.', ',') }
+    : { paiva: iso(S.tanaan), kohdeId: nykyinen()?.id ?? S.kohteet[0].id, teksti: '', lajiId: lajiId ?? '', vaihe: '', vesiTeksti: '' };
+  S.lomake = {
+    id: m?.id ?? null, alkuperainen: m, luonnos, kuvat: (m?.kuvat ?? []).map((id) => ({ id })), uudet: new Map(), poistetut: [],
+    malli: m ? m.malli ?? null : null, laskee: false, tilaVirhe: '', virhe: '', kasittelee: 0, lupaus: null,
+  };
+  avaaPeitto();
+  history.pushState({ lomake: true, kortti: S.korttiId ?? undefined, katselu: undefined }, '', location.hash || '#loki');
+  piirraKortti();
+  $('#kortti .kortti').scrollTop = 0;
+  if (!m) laskeLomakkeenMalli();
+}
+
+/** Lopettaa lomakkeen: vapauttaa tallentamattomien kuvien esikatselut. */
+function lopetaLomake() {
+  for (const k of S.lomake?.uudet.values() ?? []) URL.revokeObjectURL(k.osoite);
+  S.lomake = null;
+}
+
+function paivitaLomakkeenTila() {
+  const L = S.lomake;
+  const el = document.getElementById('lk-tila');
+  if (!L || !el) return;
+  const kohde = S.kohteet.find((k) => k.id === L.luonnos.kohdeId) ?? L.alkuperainen?.kohde;
+  el.innerHTML = lomakkeenTila({ malli: L.malli, laskee: L.laskee, virhe: L.tilaVirhe, kohde });
+}
+
+function paivitaLomakkeenKuvat() {
+  const el = document.getElementById('lk-kuvat');
+  if (!el || !S.lomake) return;
+  el.innerHTML = lomakkeenKuvat(S.lomake.kuvat.map((k) => ({ id: k.id, osoite: S.lomake.uudet.get(k.id)?.osoite })), S.lomake.kasittelee);
+  taytaKuvat(el);
+}
+
+let malliNro = 0;
+/** Mallin arvot merkinnän päivälle ja kohteelle (kohteen säädata laitteelta). */
+function laskeLomakkeenMalli() {
+  const L = S.lomake;
+  if (!L) return;
+  const nro = ++malliNro;
+  L.laskee = true;
+  L.tilaVirhe = '';
+  paivitaLomakkeenTila();
+  L.lupaus = (async () => {
+    let malli = null;
+    let virhe = '';
+    try {
+      const kohde = S.kohteet.find((k) => k.id === L.luonnos.kohdeId);
+      if (!kohde) throw new Error('kohdetta ei ole tallennettu');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(L.luonnos.paiva)) throw new Error('päivä puuttuu');
+      const paiva = dayNum(L.luonnos.paiva);
+      let saa = kohde.id === S.kohdeId && S.saa ? S.saa : null;
+      if (!saa) {
+        const t = await db.hae('saa', kohde.id);
+        if (!t?.arkisto) throw new Error('kohteen säätietoja ei ole vielä haettu; avaa kohde kerran verkossa');
+        saa = koostaIlma(t);
+      }
+      if (paiva > (saa.ennusteAsti ?? saa.havaittuAsti ?? -Infinity)) throw new Error('säätiedot eivät ulotu tähän päivään; päivitä sää');
+      const t = laskeTilanne({ kohde, ilma: saa.ilma, vm: S.data.vm, lajit: S.data.lajit, viite: S.data.viite, paiva, saa });
+      malli = loki.tilannekuva(t, { taulukko: S.data.meta.revisio });
+    } catch (e) {
+      virhe = e.message;
+    }
+    if (nro !== malliNro || S.lomake !== L) return;
+    Object.assign(L, { malli, laskee: false, tilaVirhe: virhe, lupaus: null });
+    paivitaLomakkeenTila();
+  })();
+}
+
+async function lisaaKuvat(tiedostot) {
+  const L = S.lomake;
+  if (!L || !tiedostot.length) return;
+  L.kasittelee += tiedostot.length;
+  paivitaLomakkeenKuvat();
+  const virheet = [];
+  for (const f of tiedostot) {
+    try {
+      const k = await loki.valmisteleKuva(f);
+      if (S.lomake !== L) return;
+      L.uudet.set(k.id, { ...k, osoite: URL.createObjectURL(k.pieni) });
+      L.kuvat.push({ id: k.id });
+    } catch (e) {
+      virheet.push(`${f.name}: ${e.message}`);
+    }
+    L.kasittelee -= 1;
+    paivitaLomakkeenKuvat();
+  }
+  if (virheet.length) {
+    L.virhe = virheet.join(' ');
+    const el = document.getElementById('lk-virhe');
+    if (el) el.textContent = L.virhe;
+  }
+}
+
+function poistaLomakkeenKuva(id) {
+  const L = S.lomake;
+  L.kuvat = L.kuvat.filter((k) => k.id !== id);
+  const uusi = L.uudet.get(id);
+  if (uusi) {
+    URL.revokeObjectURL(uusi.osoite);
+    L.uudet.delete(id);
+  } else L.poistetut.push(id);
+  paivitaLomakkeenKuvat();
+}
+
+/** Päivittää tilan tallennuksen tai poiston jälkeen. */
+function lokiMuuttui({ merkinta = null, poistettu = null, uudetKuvat = [], poistetutKuvat = [], vapautetut = [] }) {
+  if (poistettu) S.loki = S.loki.filter((m) => m.id !== poistettu);
+  if (merkinta) S.loki = [...S.loki.filter((m) => m.id !== merkinta.id), merkinta];
+  for (const k of uudetKuvat) S.omatKuvat.set(k.id, { id: k.id, lokiId: merkinta?.id, koko: k.koko, leveys: k.leveys, korkeus: k.korkeus });
+  for (const id of poistetutKuvat) {
+    S.omatKuvat.delete(id);
+    kuvat.unohdaOmaKuva(id);
+  }
+  for (const v of vapautetut) S.kuvat.valinnat.delete(v);
+}
+
+async function tallennaLomake() {
+  const L = S.lomake;
+  if (!L) return;
+  const naytaVirhe = (v) => {
+    L.virhe = v;
+    const el = document.getElementById('lk-virhe');
+    if (el) el.textContent = v;
+  };
+  if (L.kasittelee) return naytaVirhe('Odota, kuvia käsitellään vielä.');
+  if (L.lupaus) await L.lupaus;
+  const lu = L.luonnos;
+  const alkup = L.alkuperainen;
+  const kohde = S.kohteet.find((k) => k.id === lu.kohdeId);
+  const laji = lajiIdlla(lu.lajiId);
+  const nyt = new Date().toISOString();
+  const m = {
+    id: L.id ?? loki.uusiId('h'),
+    luotu: alkup?.luotu ?? nyt,
+    muokattu: nyt,
+    paiva: lu.paiva,
+    kohde: kohde ? loki.kohdeMerkintaan(kohde) : alkup?.kohde.id === lu.kohdeId ? alkup.kohde : null,
+    teksti: lu.teksti.trim(),
+    laji: laji ? loki.lajiMerkintaan(laji) : lu.lajiId === '__vanha' ? alkup?.laji ?? null : null,
+    vaihe: laji && lu.vaihe ? lu.vaihe : lu.lajiId === '__vanha' ? alkup?.vaihe ?? null : null,
+    vesiMitattu: loki.lueLuku(lu.vesiTeksti),
+    kuvat: L.kuvat.map((k) => k.id),
+    malli: L.malli,
+  };
+  const kohteet = alkup ? [...S.kohteet, alkup.kohde] : S.kohteet;
+  const virheet = loki.tarkistaMerkinta(m, { tanaan: S.tanaan, kohteet, lajit: S.data.lajit });
+  if (virheet.length) return naytaVirhe(virheet.join(' '));
+  const uudetKuvat = L.kuvat.map((k) => L.uudet.get(k.id)).filter(Boolean).map(({ osoite, ...k }) => k);
+  try {
+    const { vapautetut } = await loki.tallennaMerkinta(m, { uudetKuvat, poistetutKuvat: L.poistetut });
+    lokiMuuttui({ merkinta: m, uudetKuvat, poistetutKuvat: L.poistetut, vapautetut });
+  } catch (e) {
+    return naytaVirhe(`Tallennus epäonnistui: ${e.message}`);
+  }
+  if (!S.varmuus.pysyva) loki.pyydaPysyva().then((p) => (S.varmuus.pysyva = p));
+  suljePeitto();
+}
+
+async function poistaHavainto() {
+  const m = merkintaIdlla(S.lomake?.id);
+  if (!m) return;
+  const n = m.kuvat?.length ?? 0;
+  if (!confirm(`Poistetaanko havainto ${m.paiva.split('-').reverse().join('.')}${n ? ` ja sen ${n} kuva${n > 1 ? 'a' : ''}` : ''}?`)) return;
+  const vapautetut = await loki.poistaMerkinta(m);
+  lokiMuuttui({ poistettu: m.id, poistetutKuvat: m.kuvat ?? [], vapautetut });
+  suljePeitto();
+}
+
+function avaaKatselu(kuvaId) {
+  S.katselu = { kuvaId };
+  avaaPeitto();
+  history.pushState({ katselu: true, kortti: S.korttiId ?? undefined }, '', location.hash || '#loki');
+  piirraKortti();
+  $('#kortti .kortti').scrollTop = 0;
+}
+
+/** Asettaa katseltavan oman kuvan lajikortin elinvaiheen kuvaksi (lukittu valinta). */
+async function asetaOmaKuva(vaihe) {
+  const m = S.loki.find((x) => x.kuvat?.includes(S.katselu?.kuvaId));
+  const laji = m && loki.merkinnanLaji(m, S.data.lajit);
+  if (!laji) return;
+  const v = await kuvat.lukitse(laji.id, vaihe, loki.omaKuvaValinnaksi(m, S.katselu.kuvaId, vaihe));
+  S.kuvat.valinnat.set(v.id, v);
+  piirraKortti();
+}
+
+async function valitseOmaRuudusta(i) {
+  const r = S.ruudukko;
+  const x = omatKuvatRuudukkoon(lajiIdlla(r.lajiId), r.vaihe)[i];
+  if (!x) return;
+  const v = await kuvat.lukitse(r.lajiId, r.vaihe, x.kuva);
+  S.kuvat.valinnat.set(v.id, v);
+  if (r.lapikaynnista) {
+    S.ruudukko = null;
+    return seuraavaLapikaynnissa();
+  }
+  suljeRuudukko();
+}
+
+// Varmuuskopio
+
+function varmuusHtml() {
+  const V = S.varmuus;
+  const tavua = [...S.omatKuvat.values()].reduce((s, k) => s + (k.koko ?? 0), 0);
+  const muuttuneet = V.viime ? S.loki.filter((m) => (m.muokattu ?? '') > V.viime.aika).length : 0;
+  return varmuuskopioOsio({
+    maara: S.loki.length, kuvia: S.omatKuvat.size, tavua, viime: V.viime, muuttuneet, pysyva: V.pysyva, jaa: loki.voiJakaa(),
+    tyo: V.tyo, viesti: V.viesti, virhe: V.virhe, tuonti: V.tuonti,
+  });
+}
+
+function paivitaVarmuus() {
+  const el = document.getElementById('varmuuskopio');
+  if (el) el.outerHTML = varmuusHtml();
+}
+
+const varmuusTila = (o) => {
+  Object.assign(S.varmuus, { viesti: '', virhe: '', ...o });
+  paivitaVarmuus();
+};
+
+async function vieVarmuuskopio(jaa = false) {
+  varmuusTila({ tyo: 'Kootaan varmuuskopiota…', tuonti: null });
+  try {
+    const { blob, maara } = await loki.teeVarmuuskopio({ taulukko: S.data.meta.revisio });
+    const nimi = `hatsisovellus-varmuuskopio-${iso(tanaan())}.json`;
+    if (jaa) await loki.jaaTiedosto(blob, nimi);
+    else loki.lataaTiedosto(blob, nimi);
+    const viime = { aika: new Date().toISOString(), loki: maara.loki, kuvat: maara.kuvat };
+    await db.tallenna('asetukset', viime, 'viimeVienti');
+    S.varmuus.viime = viime;
+    const mt = (blob.size / 1e6).toLocaleString('fi-FI', { maximumFractionDigits: 1 });
+    varmuusTila({ tyo: '', viesti: `Varmuuskopio ${nimi} (${blob.size < 1e5 ? '< 0,1' : mt} Mt): ${maara.loki} merkintää, ${maara.kuvat} kuvaa, ${maara.kohteet} kohdetta. Tallenna tiedosto laitteen ulkopuolelle.` });
+  } catch (e) {
+    varmuusTila({ tyo: '', virhe: e.name === 'AbortError' ? 'Jakaminen peruttiin.' : `Varmuuskopion teko epäonnistui: ${e.message}` });
+  }
+}
+
+function vieCsv() {
+  const nimi = `hatsisovellus-loki-${iso(tanaan())}.csv`;
+  loki.lataaTiedosto(new Blob([loki.lokiCsv(S.loki, S.data.lajit)], { type: 'text/csv;charset=utf-8' }), nimi);
+  varmuusTila({ viesti: `Loki ladattu taulukkona (${nimi}).` });
+}
+
+async function valmisteleTuonti(tiedosto) {
+  if (!tiedosto) return;
+  varmuusTila({ tyo: 'Luetaan varmuuskopiota…', tuonti: null });
+  const { virheet, kopio } = await loki.lueVarmuuskopio(tiedosto);
+  if (virheet.length) return varmuusTila({ tyo: '', virhe: virheet.join(' ') });
+  const s = loki.tuontiSuunnitelma({ loki: S.loki, kohteet: S.kohteet, kuvaIdt: new Set(S.omatKuvat.keys()), valinnat: S.kuvat.valinnat }, kopio);
+  varmuusTila({ tyo: '', tuonti: { luotu: kopio.luotu, s } });
+  document.getElementById('varmuuskopio')?.querySelector('.tuonti')?.scrollIntoView({ block: 'nearest' });
+}
+
+async function vahvistaTuonti() {
+  const t = S.varmuus.tuonti;
+  if (!t) return;
+  varmuusTila({ tyo: 'Tuodaan…', tuonti: null });
+  try {
+    const n = await loki.tuo(t.s, { edistys: (v) => varmuusTila({ tyo: `Tuodaan… ${v}` }) });
+    await alustaLoki();
+    S.kohteet = await db.kaikki('kohteet');
+    S.kuvat.valinnat = await kuvat.valinnat();
+    if (!S.varmuus.pysyva) S.varmuus.pysyva = await loki.pyydaPysyva();
+    Object.assign(S.varmuus, { tyo: '', virhe: '', viesti: `Tuotu ${n.loki} merkintää, ${n.kuvat} kuvaa, ${n.kohteet} kohdetta ja ${n.valinnat} kuvavalintaa.` });
+    if (!nykyinen() && S.kohteet.length) {
+      const nakyma = S.nakyma;
+      await valitseKohde(S.kohteet[0].id);
+      S.nakyma = nakyma;
+    }
+  } catch (e) {
+    Object.assign(S.varmuus, { tyo: '', virhe: `Tuonti keskeytyi: ${e.message}. Jo tuodut tiedot säilyvät; voit tuoda saman tiedoston uudelleen.` });
+  }
+  render();
+}
+
+async function alustaLoki() {
+  try {
+    S.loki = await db.kaikki('loki');
+    S.omatKuvat = await loki.omienKuvienTiedot();
+    S.varmuus.viime = (await db.hae('asetukset', 'viimeVienti')) ?? null;
+    S.varmuus.pysyva = await loki.onPysyva();
+  } catch { /* tallennustila ei käytettävissä: virhe näytetään kohteiden latauksessa */ }
 }
 
 // ---------------------------------------------------------------------------
@@ -553,7 +930,8 @@ async function tallennaKohde(lomake) {
 
 async function poistaKohde(id) {
   const k = S.kohteet.find((x) => x.id === id);
-  if (!k || !confirm(`Poistetaanko kohde ${k.nimi}?`)) return;
+  const n = S.loki.filter((m) => m.kohde?.id === id).length;
+  if (!k || !confirm(`Poistetaanko kohde ${k.nimi}?${n ? ` Sen ${n} havaintoa säilyvät lokissa.` : ''}`)) return;
   await db.poista('kohteet', id);
   await db.poista('saa', id);
   S.kohteet = S.kohteet.filter((x) => x.id !== id);
@@ -609,12 +987,34 @@ document.addEventListener('click', async (e) => {
   const el = e.target.closest('button, a, .kortti-tausta');
   if (!el) return;
   if (el.id === 'kortti') {
-    if (e.target === el && !S.lapikaynti && !S.ruudukko) history.state?.kortti ? history.back() : suljeKortti();
+    if (e.target === el && !S.lapikaynti && !S.ruudukko && !S.lomake) suljePeitto();
     return;
   }
   const d = el.dataset;
+  // Havaintoloki
+  if (d.toiminto === 'uusi-havainto') return avaaLomake();
+  if (d.toiminto === 'kirjaa-laji') return avaaLomake(null, { lajiId: S.korttiId });
+  if (d.loki) {
+    const m = merkintaIdlla(d.loki);
+    return m ? avaaLomake(m) : null;
+  }
+  if (d.toiminto === 'sulje-lomake' || d.toiminto === 'sulje-katselu') return suljePeitto();
+  if (d.toiminto === 'poista-havainto') return poistaHavainto();
+  if (d.poistaKuva) return poistaLomakkeenKuva(d.poistaKuva);
+  if (d.omaKuva) return avaaKatselu(d.omaKuva);
+  if (d.asetaVaihe) return asetaOmaKuva(d.asetaVaihe);
+  if (d.omaValitse != null) return valitseOmaRuudusta(Number(d.omaValitse));
+  if (d.lokiSuodatin) {
+    S.lokiSuodatin = d.lokiSuodatin;
+    return render();
+  }
+  if (d.toiminto === 'vie-varmuuskopio') return vieVarmuuskopio(false);
+  if (d.toiminto === 'jaa-varmuuskopio') return vieVarmuuskopio(true);
+  if (d.toiminto === 'vie-csv') return vieCsv();
+  if (d.toiminto === 'vahvista-tuonti') return vahvistaTuonti();
+  if (d.toiminto === 'peru-tuonti') return varmuusTila({ tuonti: null });
   if (d.laji) return avaaKortti(d.laji);
-  if (d.toiminto === 'sulje-kortti') return history.state?.kortti ? history.back() : suljeKortti();
+  if (d.toiminto === 'sulje-kortti') return suljePeitto();
   if (d.ruudukko) return avaaRuudukko(d.ruudukko);
   if (d.valitse != null) return valitseRuudusta(Number(d.valitse));
   if (d.toiminto === 'sulje-ruudukko') return suljeRuudukko();
@@ -675,6 +1075,7 @@ document.addEventListener('click', async (e) => {
 document.addEventListener('submit', async (e) => {
   const f = e.target;
   e.preventDefault();
+  if (f.dataset.lomake === 'loki') return tallennaLomake();
   if (f.dataset.lomake === 'haku') await hae(String(new FormData(f).get('q') ?? ''));
   if (f.dataset.lomake === 'kohde') await tallennaKohde(f);
   render();
@@ -682,6 +1083,31 @@ document.addEventListener('submit', async (e) => {
 
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.matches('input[data-tuo]')) {
+    valmisteleTuonti(el.files?.[0]);
+    el.value = '';
+    return;
+  }
+  if (el.form?.dataset.lomake === 'loki' && S.lomake) {
+    const lu = S.lomake.luonnos;
+    if (el.name === 'paiva' || el.name === 'kohde') {
+      if (el.name === 'paiva') lu.paiva = el.value;
+      else lu.kohdeId = el.value;
+      laskeLomakkeenMalli();
+    } else if (el.name === 'laji') {
+      lu.lajiId = el.value;
+      const laji = lajiIdlla(el.value);
+      if (!laji?.kuvat.vaiheet.some((v) => v.vaihe === lu.vaihe)) lu.vaihe = '';
+      const rivi = document.getElementById('lk-vaihe');
+      rivi.hidden = !laji;
+      rivi.querySelector('select').innerHTML = vaiheValinta(laji, lu.vaihe);
+    } else if (el.name === 'vaihe') lu.vaihe = el.value;
+    else if (el.name === 'kuvat') {
+      lisaaKuvat([...el.files]);
+      el.value = '';
+    }
+    return;
+  }
   if (el.id === 'paiva' && el.value) {
     S.paiva = dayNum(el.value);
     laske();
@@ -696,6 +1122,12 @@ document.addEventListener('change', (e) => {
 });
 
 document.addEventListener('input', (e) => {
+  const el = e.target;
+  if (el.form?.dataset.lomake === 'loki' && S.lomake) {
+    if (el.name === 'teksti') S.lomake.luonnos.teksti = el.value;
+    if (el.name === 'vesi') S.lomake.luonnos.vesiTeksti = el.value;
+    return;
+  }
   if (e.target.name === 'nimi' && S.uusi) S.uusi = { ...S.uusi, nimi: e.target.value };
 });
 
@@ -725,7 +1157,7 @@ async function aloita() {
   alustaKuvat();
   const p = new URLSearchParams(location.search);
   if (/^\d{4}-\d{2}-\d{2}$/.test(p.get('paiva') ?? '')) S.paiva = dayNum(p.get('paiva'));
-  if (p.get('nakyma') === 'aikajana') S.nakyma = 'aikajana';
+  if (['aikajana', 'loki'].includes(p.get('nakyma'))) S.nakyma = p.get('nakyma');
   if (p.get('testi')) {
     const a = await testiAineisto(p.get('testi'));
     Object.assign(S, { testi: a.kohde, kohteet: [a.kohde], kohdeId: a.kohde.id, saa: a.saa, testikohteet: a.testikohteet });
@@ -735,6 +1167,7 @@ async function aloita() {
   try {
     S.kohteet = await db.kaikki('kohteet');
     S.kohdeId = await db.hae('asetukset', 'valittu');
+    await alustaLoki();
   } catch (e) {
     S.kohdeVirhe = `Laitteen tallennustila ei ole käytettävissä (${e.message}).`;
   }

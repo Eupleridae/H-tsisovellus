@@ -17,6 +17,7 @@
   --r: 12px;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 body.kortti-auki { overflow: hidden; }
@@ -49,7 +50,8 @@ h3 { font-size: 15px; margin: 0 0 6px; }
 .paivavalinta input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; cursor: pointer; }
 .pieni-nappi { font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--accent); background: none; color: var(--accent); }
 .valilehdet { display: flex; max-width: 760px; margin: 6px auto 0; }
-.valilehdet button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 4px 9px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.valilehdet button { flex: 1 1 auto; white-space: nowrap; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 4px 9px; font-weight: 600; color: var(--muted); cursor: pointer; }
+@media (max-width: 400px) { .valilehdet button { font-size: 15px; padding-left: 2px; padding-right: 2px; } }
 .valilehdet button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 
 .sisalto { max-width: 760px; margin: 0 auto; padding: 12px 12px calc(40px + env(safe-area-inset-bottom)); }
@@ -215,3 +217,50 @@ input[type="search"], .kohdelomake input:not([type="radio"]), select { display: 
 .napit button:not(.ensisijainen):not([type="submit"]) { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; cursor: pointer; }
 .napit button:disabled { opacity: .5; cursor: default; }
 progress { vertical-align: middle; width: 40%; }
+
+/* Havaintoloki (vaihe 4) */
+.loki-otsake { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.loki-otsake h2 { margin: 0; }
+.loki-vuosi { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; display: flex; gap: 6px; align-items: center; }
+.loki { list-style: none; margin: 0; padding: 0; }
+.merkinta { background: var(--pinta); border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 8px; overflow: hidden; }
+.mk-paa { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 8px 12px; cursor: pointer; }
+.mk-paa > span { display: block; }
+.mk-pvm { font-size: 13px; color: var(--muted); }
+.mk-laji { font-weight: 700; }
+.mk-teksti { white-space: pre-wrap; overflow-wrap: anywhere; }
+.mk-arvot { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.mk-kuvat { display: flex; gap: 6px; padding: 0 12px 8px; overflow-x: auto; }
+.mk-kuva { flex: none; width: 72px; height: 72px; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: light-dark(#ecebe6, #24272c); cursor: pointer; }
+.mk-kuva img, .lk-kuva img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mk-linkit { margin: 0; padding: 0 12px 8px; font-size: 14px; }
+.omat { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.omat-otsake { margin: 0 0 4px; display: flex; gap: 6px; align-items: center; }
+.kortti-sisalto ul.omat-lista { list-style: none; padding-left: 0; margin: 0 0 8px; }
+.kortti-sisalto .omat-lista li { font-size: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.omat-kuvat { margin-bottom: 14px; }
+.paivitys button + button { margin-left: 6px; }
+
+.lokilomake label { display: block; font-weight: 600; margin: 10px 0; }
+.lokilomake input:not([type="file"]), .lokilomake select, .lokilomake textarea { display: block; width: 100%; margin-top: 4px; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--pinta); color: var(--ink); }
+.lokilomake textarea { resize: vertical; min-height: 4.5em; }
+.lk-rivi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; }
+.lk-rivi label { margin-bottom: 4px; }
+.kortti-sisalto .lk-tila { font-size: 14px; background: var(--accent-soft); border-radius: 8px; padding: 7px 10px; margin: 4px 0 8px; }
+.lokilomake fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 6px 10px 10px; }
+.lokilomake legend { font-weight: 600; padding: 0 4px; }
+.lk-kuvat { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 6px 0 8px; }
+.lk-kuva { position: relative; margin: 0; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: light-dark(#ecebe6, #24272c); }
+.lk-poista { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border-radius: 16px; border: 0; background: rgb(0 0 0 / .6); color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.tiedostonappi { display: inline-block; border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 9px 14px; font-weight: 600; cursor: pointer; }
+.lokilomake label.tiedostonappi { display: inline-block; margin: 4px 0 8px; }
+.napit .tiedostonappi { border-color: var(--line); color: var(--ink); font-weight: 400; padding: 10px 16px; }
+.tiedostonappi:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tiedostonappi.pois { opacity: .5; pointer-events: none; }
+.napit .vaarallinen { color: var(--bad); border-color: var(--bad) !important; margin-left: auto; }
+.ok { color: var(--ok); }
+.katselu { background: light-dark(#ecebe6, #24272c); border-radius: 8px; overflow: hidden; display: flex; justify-content: center; }
+.katselu img { max-width: 100%; max-height: 70vh; object-fit: contain; display: block; }
+.napit button.valittu { border-color: var(--accent) !important; color: var(--accent); font-weight: 600; }
+.tuonti { border: 1px solid var(--accent); border-radius: 10px; padding: 8px 12px; margin: 10px 0; background: var(--pinta); }
+.tuonti ul { margin: 4px 0; padding-left: 18px; }

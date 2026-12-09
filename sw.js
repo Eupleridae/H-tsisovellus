@@ -1,8 +1,8 @@
-// Service worker: sovellus ja sen data laitteelle offline-käyttöä varten (vaihe 3).
+// Service worker: sovellus ja sen data laitteelle offline-käyttöä varten (vaihe 3; vaihe 4 lisää lokin moduulit).
 // Sovelluksen tiedostot: verkko ensin (tuore versio aina, kun yhteys toimii), hitaalla yhteydellä tai
 // ilman verkkoa laitteen kopio. Kuvat: ne, jotka sovellus on tallentanut Cache Storageen (src/kuvat.js),
 // palvellaan laitteelta. Säädata, iNaturalist-haut ja karttatiilet kulkevat suoraan verkkoon.
-const VERSIO = 'hatsi-v3';
+const VERSIO = 'hatsi-v4';
 const SOVELLUS = `${VERSIO}-sovellus`;
 const KUVAT = 'hatsi-kuvat-v1'; // sama kuin KUVA_VALIMUISTI tiedostossa src/kuvat.js
 const TIEDOSTOT = [
@@ -18,6 +18,8 @@ const TIEDOSTOT = [
   'src/db.js',
   'src/kartta.js',
   'src/kuvat.js',
+  'src/loki.js',
+  'src/lokinakymat.js',
   'src/model.js',
   'src/nakymat.js',
   'src/saa.js',

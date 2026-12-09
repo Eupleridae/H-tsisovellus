@@ -1,7 +1,7 @@
 // Näkymien HTML: Nyt ja seuraavaksi, Kauden aikajana, lajikortti ja kohteet.
 // Puhtaita funktioita tilanteesta (src/tilanne.js) merkkijonoon; tapahtumat käsitellään tiedostossa src/app.js.
-import { dateOf, ymd, fi } from './dates.js';
-import { VESITYYPIT } from './model.js';
+import { dateOf, ymd, fi, dayNum } from './dates.js';
+import { VESITYYPIT, MAARYHMAT } from './model.js';
 import { jaottele, aikajanaVali, merkitTeksti, nimiOsat, LAHIPAIVAT } from './tilanne.js';
 import { LISENSSIT, vaiheNimi, tarkkuusTeksti, tarkkuusLyhyt, ruudukonKuvat, KYNNYS } from './kuvat.js';
 
@@ -22,6 +22,8 @@ export function suhde(paiva, d) {
   return n > 0 ? `${n} vrk päästä` : `${-n} vrk sitten`;
 }
 const pieni = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
+/** 'YYYY-MM-DD' → '12.6.2026' */
+export const fiPv = (s) => (s ? fi(dayNum(s)) : '');
 
 /** Ryhmien järjestys aikajanalla ja suodattimissa. */
 export const RYHMAT = ['Päivänkorennot', 'Koskikorennot', 'Vesiperhoset', 'Kaksisiipiset', 'Muut vesihyönteiset', 'Maahyönteiset', 'Syöttikalat', 'Muut ravintokohteet'];
@@ -302,6 +304,7 @@ const ulos = (href, teksti) => `<a href="${esc(href)}" target="_blank" rel="noop
 
 /** Kuvaaja, lisenssi ja linkki havaintoon. */
 export function kuvaTekija(kuva, linkki = 'iNaturalist-havainto') {
+  if (kuva.oma) return `Kuvattu ${esc(fiPv(kuva.pvm) || '–')}${kuva.kohde ? ` · ${esc(kuva.kohde)}` : ''} · <button class="linkki" data-loki="${esc(kuva.lokiId)}">havainto</button>`;
   const l = LISENSSIT[kuva.lisenssi];
   const nimi = kuva.tekija ? `${kuva.lisenssi === 'cc0' ? '' : '© '}${esc(kuva.tekija)}` : 'Kuvaaja ei tiedossa';
   return `${nimi} · ${l ? ulos(l.url, l.lyhyt) : esc(kuva.lisenssi)} · ${ulos(kuva.havainto, linkki)}`;
@@ -331,8 +334,8 @@ export function kuvaKortti(laji, v, { valinta, taksonit, tila = {}, jaljiteltava
       <div class="kv-kuva kv-tyhja"><span>${haetaan ? 'Haetaan…' : 'Ei kuvaa'}</span></div>
       <p class="kv-teksti">${esc(syy)}</p>${haetaan ? '' : nappi}</figure>`;
   }
-  const laitteella = tila.laitteella ? (tila.laitteella.has(kuva.kuva) ? '' : ' · <span class="v-heikko">ei vielä laitteella</span>') : '';
-  const merkinta = kuva.vaihe ? '' : ' · elinvaihetta ei ole merkitty iNaturalistissa';
+  const laitteella = tila.laitteella && !kuva.oma ? (tila.laitteella.has(kuva.kuva) ? '' : ' · <span class="v-heikko">ei vielä laitteella</span>') : '';
+  const merkinta = kuva.vaihe || kuva.oma ? '' : ' · elinvaihetta ei ole merkitty iNaturalistissa';
   return `<figure class="kuva">${otsake}
     <div class="kv-kuva"><img data-kuva="${esc(kuva.kuva)}" alt="${esc(`${vaiheNimi(v.vaihe, laji.ryhma)}: ${kuva.taksoni ?? laji.tieteellinen}`)}"></div>
     <p class="kv-teksti">${esc(tarkkuusTeksti(kuva, taksonit))}${esc(merkinta)}</p>
@@ -351,7 +354,52 @@ export function kuvaOsio(laji, { valinnat = new Map(), taksonit = null, tila = {
   return `<section class="kuvaosio"><h3>Kuvat</h3>${huom.map((h) => `<p class="huom">${esc(h)}</p>`).join('')}<div class="kuvanauha">${kortit}</div></section>`;
 }
 
-export function lajikortti(laji, t, kuvat = {}) {
+/** Merkinnän mallin arvot ja oma mittaus lyhyesti. Maahyönteisille lämpösumma 1.3. alkaen, jos se on tallennettu. */
+export function mallinArvot(m, laji = null) {
+  const a = m.malli;
+  const osat = [];
+  if (!a) osat.push('mallin arvot puuttuvat');
+  else {
+    const maa = laji && MAARYHMAT.includes(laji.ryhma) && a.lamposummaMaa != null;
+    const ls = maa ? a.lamposummaMaa : a.lamposumma;
+    if (ls != null) osat.push(`lämpösumma ${Math.round(ls)}\u00a0°Cvrk${maa ? ' (1.3. alkaen)' : ''}`);
+    if (a.vesi != null) osat.push(`vesi arvio ${luku(a.vesi)}\u00a0°C`);
+    else if (m.kohde?.vesityyppi && m.kohde.vesityyppi !== 'pieni_joki' && a.jaidenlahto == null) osat.push('jäässä (arvio)');
+  }
+  if (m.vesiMitattu != null) osat.push(`mitattu ${luku(m.vesiMitattu)}\u00a0°C`);
+  return osat.join(' · ');
+}
+
+const lyhenna = (s, n = 90) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+
+function omaRivi(m, laji) {
+  const vaihe = m.vaihe ? ` · ${vaiheNimi(m.vaihe, laji.ryhma)}` : '';
+  const kuvia = m.kuvat?.length ? ` · ${m.kuvat.length} kuva${m.kuvat.length > 1 ? 'a' : ''}` : '';
+  const teksti = m.teksti ? `<br>${esc(lyhenna(m.teksti))}` : '';
+  return `<li><button class="linkki" data-loki="${esc(m.id)}">${esc(fiPv(m.paiva))}</button> ${esc(m.kohde?.nimi ?? '')}${esc(vaihe)}${esc(kuvia)}<br><span class="pieni">${esc(mallinArvot(m, laji))}</span>${teksti}</li>`;
+}
+
+/** Lajikortin omat havainnot (havaintoloki): kolme uusinta näkyvissä, loput avattavina. */
+function omatHavainnot(laji, omat) {
+  if (!omat) return '';
+  const h = omat.havainnot ?? [];
+  const nappi = omat.kirjaa ? '<button class="toissijainen pieni-nappi" data-toiminto="kirjaa-laji">Kirjaa havainto</button>' : '';
+  if (!h.length) return `<div class="omat"><p class="pieni">Ei omia havaintoja lokissa.</p>${nappi}</div>`;
+  const nako = h.slice(0, 3).map((m) => omaRivi(m, laji)).join('');
+  const loput = h.length > 3 ? `<details><summary>Kaikki ${h.length} havaintoa</summary><ul class="omat-lista">${h.slice(3).map((m) => omaRivi(m, laji)).join('')}</ul></details>` : '';
+  return `<div class="omat"><p class="omat-otsake"><strong>Omat havainnot</strong> <span class="lkm">${h.length}</span></p><ul class="omat-lista">${nako}</ul>${loput}${nappi}</div>`;
+}
+
+/** Luonnon merkit omasta lokista: lajin havaintojen kanssa samaan aikaan ja lähellä kirjatut merkinnät. */
+function omatMerkit(omat) {
+  const m = omat?.merkit ?? [];
+  if (!m.length) return '';
+  const r = omat.rajat ?? {};
+  return `<p class="pieni">Omasta lokista: lajin omien havaintojen kanssa ±${r.paivia ?? '?'} vrk:n sisällä ja alle ${r.km ?? '?'} km:n päässä kirjatut merkinnät.</p>
+    <ul class="omat-lista">${m.map((x) => `<li><button class="linkki" data-loki="${esc(x.id)}">${esc(fiPv(x.paiva))}</button> ${esc(x.kohde?.nimi ?? '')}: ${esc(lyhenna(x.teksti, 140))}</li>`).join('')}</ul>`;
+}
+
+export function lajikortti(laji, t, kuvat = {}, omat = null) {
   const k = laji.kortti ?? {};
   const rivi = t?.rivit.find((r) => r.laji.id === laji.id);
   const alue = t?.kohde?.alue;
@@ -386,7 +434,7 @@ export function lajikortti(laji, t, kuvat = {}) {
     <div class="kortti-sisalto">
       ${nimiOsat(laji.nimi).tarkennus ? `<p class="kortti-nimet">${esc(nimiOsat(laji.nimi).tarkennus)}</p>` : ''}
       ${t ? `<p class="huom">${esc(t.kohde?.nimi ?? '')}, ${fi(t.paiva)}</p>` : ''}
-      ${osa('Ajoitus', ikkunat)}
+      ${osa('Ajoitus', `${ikkunat}${omatHavainnot(laji, omat)}`)}
       <div id="kortin-kuvat">${kuvaOsio(laji, kuvat)}</div>
       ${osa('Tunnistus ja koko', kappaleet(k.tunnistus))}
       ${osa('Perhot ja koukkukoko', kappaleet(k.perhot))}
@@ -394,7 +442,7 @@ export function lajikortti(laji, t, kuvat = {}) {
       ${osa('Laukaisija, kynnys ja perustelu', `<p><strong>${esc(laji.laukaisija)}.</strong> ${esc(laji.kynnysTeksti)}</p>${kappaleet(k.perustelu)}`)}
       ${osa('Vuorokaudenaika ja sää', kappaleet(k.vuorokausi))}
       ${osa('Presentaatio', kappaleet(k.presentaatio))}
-      ${osa('Luonnon merkit', kappaleet(merkitTeksti(laji) || 'Ei lähteistä; täydennetään havaintolokista.'))}
+      ${osa('Luonnon merkit', `${kappaleet(merkitTeksti(laji) || (omat?.merkit?.length ? '' : 'Ei lähteistä. Kirjaa lajin havainto ja samaan aikaan näkyvät luonnon merkit lokiin ilman lajia, niin ne näkyvät tässä.'))}${omatMerkit(omat)}`)}
       ${osa('Varmuus, lähteet ja puutteet', `<p class="varmuudet">${varmuudet}</p>${k.puuttuvat ? `<p><strong>Puuttuu:</strong> ${esc(k.puuttuvat)}</p>` : ''}${lahteet(k.lahteet)}`)}
     </div>`;
 }
@@ -414,9 +462,15 @@ function korttiOtsake(laji, yla, takaisin) {
 }
 
 /** Ruudukko: 9 kuvaa kerrallaan, merkityt ensin. haku = kuvahakujen tulos laitteelta. */
-export function ruudukkoNakyma(laji, vaihe, { haku, valinta, taksonit, sivuja = 1, lataa = false, virhe = '', verkossa = true, takaisin = 'sulje-ruudukko' }) {
+export function ruudukkoNakyma(laji, vaihe, { haku, valinta, taksonit, sivuja = 1, lataa = false, virhe = '', verkossa = true, takaisin = 'sulje-ruudukko', omat = [] }) {
   const { kuvat, lisaa } = ruudukonKuvat(haku, sivuja);
   const valittu = valinta?.lukittu ? valinta.kuva?.id : null;
+  const omatHtml = omat.length
+    ? `<section class="omat-kuvat"><h3>Omat kuvat</h3><p class="huom">Havaintolokin kuvat tästä lajista. Valittu kuva lukittuu.</p><ul class="ruudukko">${omat
+        .map((x, i) => `<li><button class="rk-kuva${x.kuva.id === valittu ? ' valittu' : ''}" data-oma-valitse="${i}" aria-label="Valitse oma kuva ${i + 1}" aria-pressed="${x.kuva.id === valittu}"><img data-kuva="${esc(x.kuva.pieni)}" alt=""></button>
+          <p class="rk-tiedot">${esc(fiPv(x.kuva.pvm))}${x.vaihe ? ` · ${esc(vaiheNimi(x.vaihe, laji.ryhma))}` : ''}<br>${esc(x.kuva.kohde ?? '')}</p></li>`)
+        .join('')}</ul></section>`
+    : '';
   const ruudut = kuvat
     .map((kuva, i) => `<li><button class="rk-kuva${kuva.id === valittu ? ' valittu' : ''}" data-valitse="${i}" aria-label="Valitse kuva ${i + 1}" aria-pressed="${kuva.id === valittu}">
         <img src="${esc(kuva.pieni)}" alt="" loading="lazy"></button>
@@ -428,6 +482,8 @@ export function ruudukkoNakyma(laji, vaihe, { haku, valinta, taksonit, sivuja = 
   else if (!kuvat.length) tilaRivi = `<p class="tyhja">${verkossa ? 'Sopivia kuvia ei löytynyt.' : 'Kuvan vaihtaminen tarvitsee verkkoyhteyden.'}</p>`;
   return `${korttiOtsake(laji, `Vaihda kuva · ${vaiheNimi(vaihe, laji.ryhma)}`, takaisin)}
     <div class="kortti-sisalto">
+      ${omatHtml}
+      ${omatHtml ? '<h3>iNaturalist</h3>' : ''}
       <p class="huom">Ensin kuvat, joihin elinvaihe on merkitty iNaturalistissa (laji, sitten suku ja heimo; EU = Euroopasta), sitten kuvat ilman merkintää. Valitsemasi kuva lukittuu. Vain CC-lisensoituja tutkimustason kuvia.</p>
       ${ruudut ? `<ul class="ruudukko">${ruudut}</ul>` : ''}
       ${tilaRivi}
