@@ -107,3 +107,20 @@ test('kohteet-näkymä', () => {
   const lomake = kohteetNakyma({ kohteet: [], uusi: { nimi: 'Siuronkoski', lat: 61.5, lon: 23.6, alue: 'E-Suomi', tarkenne: 'Nokia' } });
   assert.ok(lomake.includes('data-lomake="kohde"'));
 });
+
+test('kartta: Web Mercator -muunnos ja takaisin', async () => {
+  const { maailmaksi, koordinaateiksi, TIILI } = await import('../src/kartta.js');
+  for (const [lat, lon, z] of [[61.5, 23.8, 10], [70.07, 27.0, 14], [-33.9, 151.2, 3], [0, 0, 0]]) {
+    const p = maailmaksi(lat, lon, z);
+    const q = koordinaateiksi(p.x, p.y, z);
+    assert.ok(Math.abs(q.lat - lat) < 1e-9 && Math.abs(q.lon - lon) < 1e-9, `${lat},${lon}`);
+  }
+  // Nollapiste on maailman keskellä; pituuspiiri kiertää ympäri
+  assert.deepEqual(maailmaksi(0, 0, 1), { x: TIILI, y: TIILI });
+  assert.ok(Math.abs(koordinaateiksi(-10, TIILI, 1).lon - (180 - (10 / (2 * TIILI)) * 360)) < 1e-9);
+});
+
+test('alueen arvaus ei sekoita Lapinlahtea Lappiin', () => {
+  assert.equal(arvaaAlue({ maa: 'FI', tarkenne: 'Lapinlahti, Pohjois-Savo, Suomi' }), 'E-Suomi');
+  assert.equal(arvaaAlue({ maa: 'FI', tarkenne: 'Enontekiö, Lapin maakunta, Suomi' }), 'Lappi');
+});

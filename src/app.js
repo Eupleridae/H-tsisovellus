@@ -1,9 +1,10 @@
 // Sovelluksen tila ja tapahtumat. Laskenta: src/tilanne.js, HTML: src/nakymat.js, säädata: src/saa.js.
 import { dayNum, iso, yearOf, fi } from './dates.js';
 import { laskeTilanne } from './tilanne.js';
-import { nytNakyma, aikajanaNakyma, lajikortti, kohteetNakyma, esc } from './nakymat.js';
+import { nytNakyma, aikajanaNakyma, lajikortti, kohteetNakyma, sijaintiTeksti, esc } from './nakymat.js';
 import * as db from './db.js';
-import { kohteenSaa, haePaikka, arvaaAlue, lueKoordinaatit, tanaan, testiAineisto } from './saa.js';
+import { kohteenSaa, haePaikka, haeKoordinaateista, arvaaAlue, lueKoordinaatit, tanaan, testiAineisto } from './saa.js';
+import { Kartta } from './kartta.js';
 
 const S = {
   data: null,
@@ -25,6 +26,8 @@ const S = {
   testi: null,
   testikohteet: null,
   hakuNro: 0,
+  kartta: null,
+  karttaNakyma: null,
 };
 
 const $ = (s) => document.querySelector(s);
@@ -128,6 +131,54 @@ function render() {
   $('#otsake').innerHTML = otsake();
   $('#sisalto').innerHTML = sisalto();
   document.documentElement.style.setProperty('--otsake', `${$('#otsake').offsetHeight}px`);
+  liitaKartta();
+}
+
+// ---------------------------------------------------------------------------
+// Kartta kohdelomakkeessa. Näkymä säilyy uudelleenpiirrossa (S.karttaNakyma).
+
+function liitaKartta() {
+  S.kartta?.tuhoa();
+  S.kartta = null;
+  const el = document.getElementById('kartta');
+  if (!el || !S.uusi) return;
+  const k = S.testi ? null : nykyinen();
+  const v = S.karttaNakyma
+    ?? (S.uusi.lat != null ? { lat: S.uusi.lat, lon: S.uusi.lon, zoom: 12 } : k ? { lat: k.lat, lon: k.lon, zoom: 9 } : { lat: 65.5, lon: 25.5, zoom: 4 });
+  S.kartta = new Kartta(el, {
+    ...v,
+    merkki: S.uusi.lat != null ? { lat: S.uusi.lat, lon: S.uusi.lon } : null,
+    valitse: kartaltaValittu,
+    liikkui: (n) => {
+      S.karttaNakyma = n;
+    },
+  });
+}
+
+let kaannosNro = 0;
+async function kartaltaValittu(lat, lon) {
+  S.uusi = { ...S.uusi, lat, lon, tarkenne: 'Kartalta valittu' };
+  S.karttaNakyma = S.kartta?.nakyma() ?? S.karttaNakyma;
+  const paivitaTeksti = () => {
+    const el = document.getElementById('kt-sijainti');
+    if (el) el.innerHTML = sijaintiTeksti(S.uusi);
+  };
+  paivitaTeksti();
+  const nro = ++kaannosNro;
+  let p = null;
+  try {
+    p = await haeKoordinaateista(lat, lon);
+  } catch { /* ei verkkoa: alue arvataan koordinaateista */ }
+  if (nro !== kaannosNro || !S.uusi) return;
+  const alue = arvaaAlue(p ?? { maa: null, lat, lon });
+  S.uusi = { ...S.uusi, alue, tarkenne: p?.tarkenne || 'Kartalta valittu' };
+  if (p?.nimi && (!S.uusi.nimi || S.uusi.nimi === S.uusi.nimiEhdotus)) S.uusi = { ...S.uusi, nimi: p.nimi, nimiEhdotus: p.nimi };
+  const f = document.querySelector('form[data-lomake="kohde"]');
+  if (f) {
+    f.elements.nimi.value = S.uusi.nimi;
+    f.elements.alue.value = alue;
+  }
+  paivitaTeksti();
 }
 
 // ---------------------------------------------------------------------------
@@ -173,6 +224,7 @@ async function tallennaKohde(lomake) {
   const f = new FormData(lomake);
   const vesityyppi = f.get('vesityyppi');
   const ylajarvi = f.get('ylajarvi');
+  if (S.uusi.lat == null) return void (S.kohdeVirhe = 'Valitse kohteen paikka kartalta.');
   if (!vesityyppi) return void (S.kohdeVirhe = 'Valitse vesityyppi.');
   if (vesityyppi === 'koski' && !ylajarvi) return void (S.kohdeVirhe = 'Valitse yläpuolisen järven koko.');
   const k = {
@@ -187,7 +239,7 @@ async function tallennaKohde(lomake) {
   };
   await db.tallenna('kohteet', k);
   S.kohteet.push(k);
-  Object.assign(S, { uusi: null, tulokset: null, haku: '', kohdeVirhe: '' });
+  Object.assign(S, { uusi: null, tulokset: null, haku: '', kohdeVirhe: '', karttaNakyma: null });
   await valitseKohde(k.id);
 }
 
@@ -213,6 +265,7 @@ async function hae(q) {
   const k = lueKoordinaatit(q);
   if (k) {
     S.uusi = { nimi: '', ...k, tarkenne: 'Koordinaatit', alue: arvaaAlue({ ...k, maa: null }) };
+    S.karttaNakyma = null;
     return;
   }
   if (q.trim().length < 2) return void (S.kohdeVirhe = 'Kirjoita vähintään kaksi merkkiä.');
@@ -272,7 +325,11 @@ document.addEventListener('click', async (e) => {
   }
   if (d.toiminto === 'paivita') return lataaSaa(true);
   if (d.toiminto === 'peru-lisays') {
-    S.uusi = null;
+    Object.assign(S, { uusi: null, karttaNakyma: null, kohdeVirhe: '' });
+    return render();
+  }
+  if (d.toiminto === 'kartalta') {
+    Object.assign(S, { uusi: { nimi: '', lat: null, lon: null, alue: 'E-Suomi', tarkenne: '' }, karttaNakyma: null, kohdeVirhe: '' });
     return render();
   }
   if (d.kohde) return valitseKohde(d.kohde);
@@ -280,6 +337,7 @@ document.addEventListener('click', async (e) => {
   if (d.tulos != null) {
     const p = S.tulokset[Number(d.tulos)];
     S.uusi = { ...p, alue: arvaaAlue(p) };
+    S.karttaNakyma = null;
     return render();
   }
 });
@@ -304,6 +362,11 @@ document.addEventListener('change', (e) => {
     el.form.querySelector('.ylajarvi').hidden = el.value !== 'koski';
   }
   if (el.name === 'ylajarvi') S.uusi = { ...S.uusi, ylajarvi: el.value };
+  if (el.name === 'alue' && S.uusi) S.uusi = { ...S.uusi, alue: el.value };
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.name === 'nimi' && S.uusi) S.uusi = { ...S.uusi, nimi: e.target.value };
 });
 
 window.addEventListener('resize', () => document.documentElement.style.setProperty('--otsake', `${$('#otsake').offsetHeight}px`));

@@ -13,6 +13,7 @@ export const RAJAT = { arkistoTunteja: 12, ennusteTunteja: 3, ennustePaivia: 16,
 const ARKISTO = 'https://archive-api.open-meteo.com/v1/archive';
 const ENNUSTE = 'https://api.open-meteo.com/v1/forecast';
 const PAIKAT = 'https://geocoding-api.open-meteo.com/v1/search';
+const KAANTEINEN = 'https://nominatim.openstreetmap.org/reverse';
 const TUNTI = 3600e3;
 
 /** Laitteen kalenteripäivä päivänumerona. */
@@ -165,12 +166,27 @@ export async function haePaikka(nimi) {
 }
 
 /**
+ * Kartalta valitun paikan nimi ja hallinnollinen alue (OpenStreetMap Nominatim, käänteinen haku).
+ * Kutsutaan vain napautuksesta (palvelun käyttöehdot: enintään yksi haku sekunnissa).
+ */
+export async function haeKoordinaateista(lat, lon) {
+  const j = await haeJson(`${KAANTEINEN}?format=jsonv2&lat=${lat.toFixed(5)}&lon=${lon.toFixed(5)}&zoom=14&accept-language=fi`);
+  if (j.error) return null;
+  const a = j.address ?? {};
+  return {
+    nimi: j.name || a.village || a.hamlet || a.town || a.city || a.municipality || '',
+    maa: a.country_code ? a.country_code.toUpperCase() : null,
+    tarkenne: [a.municipality ?? a.city ?? a.town, a.state, a.country].filter(Boolean).join(', '),
+  };
+}
+
+/**
  * Alueen arvaus paikasta: Norja → Finnmark, Lapin maakunta → Lappi, muuten E-Suomi.
  * Käyttäjä tarkistaa valinnan tallennettaessa.
  */
 export function arvaaAlue(p) {
   if (p.maa === 'NO') return 'Finnmark';
-  if (/lappi|lapland/i.test(p.tarkenne ?? '')) return 'Lappi';
+  if (/\bLappi\b|Lapin maakunta|Lapland/i.test(p.tarkenne ?? '')) return 'Lappi';
   if (p.maa == null && p.lat >= 66) return 'Lappi';
   return 'E-Suomi';
 }

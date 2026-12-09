@@ -348,6 +348,12 @@ export function lajikortti(laji, t) {
 // Kohteet
 
 export const ALUEET = ['E-Suomi', 'Lappi', 'Finnmark'];
+
+/** Kohdelomakkeen sijaintirivi. */
+export function sijaintiTeksti(uusi) {
+  if (uusi.lat == null) return 'Napauta kohteen paikka kartalta. Raahaa siirtääksesi, nipistä tai käytä painikkeita zoomataksesi.';
+  return `${esc(uusi.tarkenne || 'Valittu paikka')} (${luku(uusi.lat, 4)}, ${luku(uusi.lon, 4)}). Napauta karttaa siirtääksesi.`;
+}
 const VESITYYPPI_OHJE = {
   pieni_jarvi: 'keskisyvyys alle 5 m tai pinta-ala alle 2 km²',
   iso_jarvi: 'keskisyvyys vähintään 5 m ja pinta-ala vähintään 2 km²',
@@ -367,7 +373,9 @@ export function kohteetNakyma({ kohteet, valittu, haku, tulokset, uusi, virhe, t
   let lisays;
   if (uusi) {
     lisays = `<form class="kohdelomake" data-lomake="kohde">
-      <p class="huom">${esc(uusi.tarkenne || '')} (${luku(uusi.lat, 3)}, ${luku(uusi.lon, 3)})</p>
+      <h2>Uusi kohde</h2>
+      <div id="kartta" class="kartta"></div>
+      <p class="huom" id="kt-sijainti">${sijaintiTeksti(uusi)}</p>
       <label>Nimi <input name="nimi" required maxlength="60" value="${esc(uusi.nimi)}"></label>
       <fieldset><legend>Vesityyppi</legend>
         ${Object.entries(VESITYYPIT).map(([id, v]) => `<label class="valinta"><input type="radio" name="vesityyppi" value="${id}" ${uusi.vesityyppi === id ? 'checked' : ''} required> <span><strong>${esc(v.nimi)}</strong><br><span class="pieni">${esc(VESITYYPPI_OHJE[id])}</span></span></label>`).join('')}
@@ -385,6 +393,7 @@ export function kohteetNakyma({ kohteet, valittu, haku, tulokset, uusi, virhe, t
       <label>Lisää kohde <input name="q" type="search" placeholder="Paikan nimi tai koordinaatit (61.5, 23.8)" value="${esc(haku ?? '')}" autocomplete="off"></label>
       <button type="submit" class="ensisijainen">Hae</button>
     </form>
+    <p><button type="button" class="toissijainen" data-toiminto="kartalta">Valitse kartalta</button></p>
     ${tulokset ? (tulokset.length ? `<ul class="tulokset">${tulokset.map((p, i) => `<li><button data-tulos="${i}"><strong>${esc(p.nimi)}</strong><span>${esc(p.tarkenne)}</span></button></li>`).join('')}</ul>` : '<p class="tyhja">Ei osumia. Kokeile toista nimeä tai anna koordinaatit.</p>') : ''}`;
   }
   return `<section class="osio"><h2>Kohteet</h2>${lista}</section>
