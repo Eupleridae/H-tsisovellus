@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { parseSaanto, parseKalenteri, parseAlueet, parseVesityyppi, parseLuku } from './parse.mjs';
+import { parseSaanto, parseKalenteri, parseAlueet, parseVesityyppi, parseLuku, parseKuvat } from './parse.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = JSON.parse(readFileSync(join(root, 'data/source/taulukko.json'), 'utf8'));
@@ -21,6 +21,7 @@ const KORTTI_SARAKKEET = {
   kToukka: [23, '12a '], kKotelo: [24, '12b '], kSubimago: [25, '12c '], kAikuinen: [26, '12d '], kPoikanen: [27, '12e '],
   e1: [28, '13a '], l1: [29, '13b '], f1: [30, '13c '], e2: [31, '13d '], l2: [32, '13e '], f2: [33, '13f '],
   s1: [34, '13g '], s2: [35, '13h '], jalki: [36, '13i '], tila: [37, '13j '],
+  jaljiteltava: [38, '14a '], jaljiteltavaPeruste: [39, '14b '],
 };
 const LISTA_SARAKKEET = {
   ryhma: [0, 'Ryhmä'], nimi: [1, 'Suomenkielinen nimi'], tieteellinen: [2, 'Tieteellinen nimi'], ehdotus: [3, 'Ehdotus'],
@@ -83,11 +84,11 @@ for (const [n, row] of rivit(src.Lajikortit)) {
         elinvaiheet: k.elinvaiheet, vuorokausi: k.vuorokausi, perhot: k.perhot, presentaatio: k.presentaatio,
         tunnistus: k.tunnistus, merkit: k.merkit, lahteet: k.lahteet, puuttuvat: k.puuttuvat,
       },
-      kuvat: {
-        edustaja: k.edustaja, perustelu: k.edustajaPerustelu,
-        inaturalist: k.inat == null ? null : String(k.inat).replace(/^'/, ''),
+      kuvat: parseKuvat({
+        edustaja: k.edustaja, perustelu: k.edustajaPerustelu, inat: k.inat,
         saatavuus: { toukka: k.kToukka, kotelo: k.kKotelo, subimago: k.kSubimago, aikuinen: k.kAikuinen, poikanen: k.kPoikanen },
-      },
+        jaljiteltava: k.jaljiteltava, peruste: k.jaljiteltavaPeruste,
+      }),
     });
   } catch (e) {
     virheet.push(`Lajikortit rivi ${n} (lajilista ${k.rivi}, ${k.laji}): ${e.message}`);

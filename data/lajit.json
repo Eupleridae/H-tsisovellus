@@ -1,7 +1,7 @@
 {
  "meta": {
   "lahde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
-  "revisio": 107,
+  "revisio": 108,
   "luettu": "2026-12-09"
  },
  "lajit": [
@@ -66,14 +66,24 @@
    "kuvat": {
     "edustaja": "Ephemera danica",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "452500",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 452500,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: LCB Danica, French Partridge, Grey Wulff; #8'"
    }
   },
   {
@@ -143,14 +153,20 @@
    "kuvat": {
     "edustaja": "Taeniopteryx nebulosa",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "482059",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482059,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Vastakuoriutunut aikuinen … tärkein jäljiteltävä vaihe'"
    }
   },
   {
@@ -222,14 +238,16 @@
    "kuvat": {
     "edustaja": "Osmerus eperlanus",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "108016",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 108016,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -304,14 +322,16 @@
    "kuvat": {
     "edustaja": "Coregonus albula",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "98434",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 98434,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -381,14 +401,16 @@
    "kuvat": {
     "edustaja": "Coregonus lavaretus",
     "perustelu": "Rivin ainoa laji. iNaturalist ei erottele siian muotoja, joten kuvat voivat olla myös isoista siioista eivätkä vain pienistä ulappamuodoista (reeska).",
-    "inaturalist": "98461",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 98461,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -485,14 +507,16 @@
    "kuvat": {
     "edustaja": "Phoxinus phoxinus",
     "perustelu": "Rivin ainoa laji. iNaturalistissa mudulla on myös muita lajinimiä (esim. Phoxinus marsilii), jotka GBIF yhdistää P. phoxinukseen. Tunniste ja kuvamäärät ovat iNaturalistin P. phoxinus -taksonin (aikuinen 53, poikanen 25; GBIF 3.12.2026).",
-    "inaturalist": "109315",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 109315,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -563,14 +587,20 @@
    "kuvat": {
     "edustaja": "Cottus gobio",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (C. gobio 143, C. poecilopus 122; 3.12.2026). Suurin osa Suomen Cottus-havainnoista (yhteensä 5 256) ei ole lajiin määritettyjä, ja aineistossa on myös C. koshewnikowi (103), joka ei ole rivillä. C. poecilopuksella ei ole iNaturalist-kuvia GBIF:ssä.",
-    "inaturalist": "47635",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": "laji"
-    }
+    "inaturalist": 47635,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Muddler Minnow (klassinen simppujäljitelmä)'"
    }
   },
   {
@@ -642,14 +672,16 @@
    "kuvat": {
     "edustaja": "Rutilus rutilus",
     "perustelu": "Toiminnallinen ryhmä: tyypillinen esimerkki. Särki valittu, koska kortin tieto poikasten elinympäristöstä koskee särkeä (sarake 3, Saarlampi) (oletus 3.12.2026); kuvat eivät näytä muiden särkikalojen poikasia. iNaturalistissa särjellä on myös nimi Rutilus lacustris, jonka GBIF yhdistää R. rutilukseen; tunniste ja kuvamäärät ovat R. rutilus -taksonin (poikanen 48; GBIF 3.12.2026).",
-    "inaturalist": "69989",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": null,
-     "poikanen": "laji"
-    }
+    "inaturalist": 69989,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "poikanen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -721,14 +753,16 @@
    "kuvat": {
     "edustaja": "Perca fluviatilis",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "109062",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": null,
-     "poikanen": "laji"
-    }
+    "inaturalist": 109062,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "poikanen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -798,14 +832,16 @@
    "kuvat": {
     "edustaja": "Rutilus rutilus",
     "perustelu": "Rivin ainoa laji. iNaturalistissa särjellä on myös nimi Rutilus lacustris, jonka GBIF yhdistää R. rutilukseen; tunniste ja kuvamäärät ovat R. rutilus -taksonin (aikuinen 147; GBIF 3.12.2026).",
-    "inaturalist": "69989",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 69989,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -879,14 +915,16 @@
    "kuvat": {
     "edustaja": "Perca fluviatilis",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "109062",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 109062,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -952,14 +990,16 @@
    "kuvat": {
     "edustaja": "Alburnus alburnus",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "93611",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 93611,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1028,14 +1068,16 @@
    "kuvat": {
     "edustaja": "Gasterosteus aculeatus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (G. aculeatus 1 314, P. pungitius 237; 3.12.2026). Kuvat näyttävät kolmipiikin; kymmenpiikki on hoikempi (lajilista).",
-    "inaturalist": "48403",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 48403,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1107,14 +1149,16 @@
    "kuvat": {
     "edustaja": "Salmo trutta",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "47518",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": null,
-     "poikanen": "laji"
-    }
+    "inaturalist": 47518,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "poikanen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1186,14 +1230,16 @@
    "kuvat": {
     "edustaja": "Thymallus thymallus",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "114127",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": null,
-     "poikanen": "laji"
-    }
+    "inaturalist": 114127,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "poikanen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1262,14 +1308,16 @@
    "kuvat": {
     "edustaja": "Salvelinus alpinus",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "111974",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": null,
-     "poikanen": "laji"
-    }
+    "inaturalist": 111974,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "poikanen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1336,14 +1384,20 @@
    "kuvat": {
     "edustaja": "Gammarus lacustris",
     "perustelu": "Rivin ainoa laji. Poikaskuvia ei ole lajilla, suvulla (Eurooppa eikä muu maailma) eikä heimolla (Eurooppa) (GBIF 3.12.2026); kortin mukaan poikaset muistuttavat aikuisia.",
-    "inaturalist": "220287",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": "ei kuvaa"
-    }
+    "inaturalist": 220287,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Katka on enintään n. 2 cm … #10–14'; 3: 'poikaset muistuttavat aikuisia'"
    }
   },
   {
@@ -1406,14 +1460,20 @@
    "kuvat": {
     "edustaja": "Gammarus pulex",
     "perustelu": "Rivin ainoa laji. Poikaskuvia ei ole lajilla, suvulla (Eurooppa eikä muu maailma) eikä heimolla (Eurooppa) (GBIF 3.12.2026). Poikasten ulkonäköä kortti ei kuvaa; Katkat-rivin mukaan poikaset muistuttavat aikuisia.",
-    "inaturalist": "59805",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": "ei kuvaa"
-    }
+    "inaturalist": 59805,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Katkajäljitelmä #10–16'"
    }
   },
   {
@@ -1477,14 +1537,20 @@
    "kuvat": {
     "edustaja": "Lepidurus arcticus",
     "perustelu": "Rivin ainoa laji. Lajilla on 44 kuvaa, mutta yhdelläkään ei ole elinvaihemerkintää, joten aikuinen ja poikanen ovat suvun tasolla (Eurooppa: aikuinen 40, poikanen 4; GBIF 3.12.2026), ja kuvat voivat olla mitä tahansa Lepidurus-lajia. Lajin omat merkitsemättömät kuvat voi valita Vaihda kuva -ruudukosta. Kortin 'toukat' (sarake 3) on kirjattu poikaseksi, koska GBIF:n iNaturalist-aineistossa suvulla on vain elinvaiheet aikuinen ja poikanen (oletus 3.12.2026). Suvun nimellä haku antaa GBIF:ssä nollan, joten suku haettu avaimella (taxonKey 2235049).",
-    "inaturalist": "60404",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": "suku"
-    }
+    "inaturalist": 60404,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'täysikasvuinen naaras 25–30 mm … jäljitelmä #8–10'"
    }
   },
   {
@@ -1551,14 +1617,20 @@
    "kuvat": {
     "edustaja": "Asellus aquaticus",
     "perustelu": "Rivin ainoa laji. Poikaskuvia on lajilla, suvulla (Eurooppa ja muu maailma) ja heimolla (Eurooppa) vain 1 (GBIF 3.12.2026); kortin mukaan nuoret muistuttavat aikuisia.",
-    "inaturalist": "434576",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": "ei kuvaa"
-    }
+    "inaturalist": 434576,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "poikanen",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Siirajäljitelmä (hoglouse)'"
    }
   },
   {
@@ -1627,14 +1699,16 @@
    "kuvat": {
     "edustaja": "Lemmus lemmus",
     "perustelu": "Toiminnallinen ryhmä: tyypillinen esimerkki. Sopuli valittu, koska se on rivin pääryhmä ja kortin näyttö taimenen ravinnosta koskee pääosin sopuleita (Øvre Heimdalsvatn: sopuli kuudella taimenella, lapinmyyrä ja peltomyyrä yhdellä) (oletus 3.12.2026). Kuvat eivät näytä myyriä.",
-    "inaturalist": "45083",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 45083,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1698,14 +1772,16 @@
    "kuvat": {
     "edustaja": "Dendrobaena octaedra",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan, kun yleisin Eiseniella tetraedra (1 250) ohitetaan, koska se elää myös vedessä (puoliksi vedessä elävä liero: Uudessa-Seelannissa pääosin hitaissa puroissa, Britannian havainnot pohjaeläinnäytteistä), ja kortin mukaan rivi koskee maaeläimiä, joita taimen saa vain veteen joutuneina (oletus 3.12.2026). Seuraavat: D. octaedra 822, Lumbricus rubellus 367 (3.12.2026).",
-    "inaturalist": "199394",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 199394,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -1769,14 +1845,24 @@
    "kuvat": {
     "edustaja": "Ephemera vulgata",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "501242",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 501242,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Vulgata (A. Larsson): Ahrex FW538 #12'"
    }
   },
   {
@@ -1849,14 +1935,24 @@
    "kuvat": {
     "edustaja": "Siphlonurus alternatus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (S. alternatus 425, S. aestivalis 267, S. lacustris 263; 2.12.2026).",
-    "inaturalist": "231037",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 231037,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'ruskeanharmaa kuivaperho, spent-spinneri ja hoikka uiva nymfi'; 3: 'dun ei siksi aina ole kalan saatavilla'"
    }
   },
   {
@@ -1925,14 +2021,24 @@
    "kuvat": {
     "edustaja": "Ephemerella aurivillii",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Yleiset oliivinruskeat dun-, nymfi- ja spinnerimallit'"
    }
   },
   {
@@ -2004,14 +2110,24 @@
    "kuvat": {
     "edustaja": "Ephemerella mucronata",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Lajikohtaisia perhoja ei löytynyt'; 3: 'Aikuiset: käyttäytyminen ja merkitys taimenelle PUUTTUU'"
    }
   },
   {
@@ -2079,14 +2195,24 @@
    "kuvat": {
     "edustaja": "Serratella ignita",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "416524",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 416524,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Dun: tärkeä'; 5: 'Dun: Greenwell's Glory #16'"
    }
   },
   {
@@ -2180,14 +2306,24 @@
    "kuvat": {
     "edustaja": "Baetis rhodani",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (B. rhodani 12 808, B. vernus 1 712, B. subalpinus 1 339; 2.12.2026).",
-    "inaturalist": "482029",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482029,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Dun: alkukaudesta tärkein vesihyönteinen kudusta toipuville taimenille'"
    }
   },
   {
@@ -2280,14 +2416,24 @@
    "kuvat": {
     "edustaja": "Nigrobaetis niger",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (N. niger 7 123, A. muticus 2 861, B. fuscatus 1 486; 2.12.2026). Kuvat näyttävät tumman lajin, eivät B. fuscatus -ryhmän vaaleaa väriä. iNaturalistissa nimellä Baetis niger, joten sukutason kuvat tulevat Baetis-suvusta.",
-    "inaturalist": "546134",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 546134,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Iron Blue Dun (P. Russell) tai yleinen tumma malli'"
    }
   },
   {
@@ -2359,14 +2505,24 @@
    "kuvat": {
     "edustaja": "Centroptilum luteolum",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (C. luteolum 3 177, C. dipterum 684, B. macani 448, P. bifidum 358, C. simile 100; 2.12.2026).",
-    "inaturalist": "482032",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 482032,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Nymfi: hoikka oliivinymfi pintakalvossa hätsin aikana'"
    }
   },
   {
@@ -2438,14 +2594,24 @@
    "kuvat": {
     "edustaja": "Heptagenia sulphurea",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (H. sulphurea 8 733, H. dalecarlica 5 981; 2.12.2026).",
-    "inaturalist": "482035",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482035,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Thorax Hackle Dun tai Sparkle Dun'"
    }
   },
   {
@@ -2517,14 +2683,24 @@
    "kuvat": {
     "edustaja": "Kageronia fuscogrisea",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "1010650",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 1010650,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Ruskea Heptagenia-tyyppinen dun ja spent'"
    }
   },
   {
@@ -2602,14 +2778,24 @@
    "kuvat": {
     "edustaja": "Leptophlebia marginata",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (L. marginata 4 702, L. vespertina 3 536; 2.12.2026).",
-    "inaturalist": "482042",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482042,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Vespertina (Guideline) #16–18'"
    }
   },
   {
@@ -2678,14 +2864,24 @@
    "kuvat": {
     "edustaja": "Ameletus alpinus",
     "perustelu": "Nippu: lajilistan mukaan Suomen aineisto sopii paremmin A. alpinukseen; valittu käyttäjän päätöksellä 2.12.2026. GBIF:n Suomen aineistossa on vain nimi A. inopinatus (1 843 havaintoa).",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "ei kuvaa",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 5: 'Toukka on tärkein vaihe'"
    }
   },
   {
@@ -2749,14 +2945,24 @@
    "kuvat": {
     "edustaja": "Caenis horaria",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (C. horaria 7 619, C. luctuosa 2 931, C. rivulorum 1 948; 2.12.2026).",
-    "inaturalist": "546137",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": "tarkistamatta",
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 546137,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "subimago",
+      "saatavuus": "tarkistamatta"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "subimago",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Valkoinen tai kermanvärinen dun'"
    }
   },
   {
@@ -2829,14 +3035,20 @@
    "kuvat": {
     "edustaja": "Diura nanseni",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "173849",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 173849,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'tumma painotettu koskikorentonymfi n. #8–12'"
    }
   },
   {
@@ -2909,14 +3121,20 @@
    "kuvat": {
     "edustaja": "Diura bicaudata",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "173847",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 173847,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'tumma painotettu koskikorentonymfi n. #8–12'"
    }
   },
   {
@@ -2989,14 +3207,20 @@
    "kuvat": {
     "edustaja": "Isoperla difformis",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (I. difformis 1 325, I. obscura 308, I. grammatica 190; 2.12.2026). Suurin osa Suomen Isoperla-havainnoista (yhteensä 8 362) on määritetty vain sukuun. Molemmat elinvaiheet ovat suvun tasolla (Eurooppa), joten kuvat voivat olla mitä tahansa Isoperla-lajia ja aikuisen väri vaihtelee.",
-    "inaturalist": "993156",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 993156,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Nymfi: Isoperla-nymfi'; 3: 'ei nosta kaloja pintaan'"
    }
   },
   {
@@ -3065,14 +3289,20 @@
    "kuvat": {
     "edustaja": "Arcynopteryx compacta",
     "perustelu": "Rivin ainoa laji. iNaturalistissa nimellä Arcynopteryx dichroa, ja tunniste on sen; sukutason kuvat tulevat Arcynopteryx-suvusta. GBIF:n taksonomia ohjaa nimen A. compacta lajiin Skwala compacta, joten GBIF-haku nimellä A. compacta antaa nollan. Oletus, että iNaturalistin A. dichroa kattaa Pohjois-Euroopan A. compactan; tarkistamatta, koska iNaturalist ei aukea.",
-    "inaturalist": "453626",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 453626,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'iso tumma koskikorentonymfi kuten Diuralla'"
    }
   },
   {
@@ -3145,14 +3375,20 @@
    "kuvat": {
     "edustaja": "Leuctra fusca",
     "perustelu": "Nippu: valittu käyttäjän päätöksellä 2.12.2026, koska lajilla on lajitason aikuiskuvia (8) ja L. digitatalla ei yhtään elinvaiheella merkittyä kuvaa. Suomen havaintomäärät lähes samat (L. digitata 732, L. fusca 725; GBIF 2.12.2026); L. fusca on Konkkojoen valtalaji.",
-    "inaturalist": "498591",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 498591,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Dark Spanish Needle -märkäperho' ja 'Needle stonefly -nymfi ja -aikuinen'"
    }
   },
   {
@@ -3224,14 +3460,20 @@
    "kuvat": {
     "edustaja": "Nemoura cinerea",
     "perustelu": "Toiminnallinen ryhmä: tyypillinen esimerkki. Valittu käyttäjän päätöksellä 2.12.2026, koska lajilla on iNaturalist-kuvia (aikuisia 6) ja ryhmän yleisimmällä lajilla A. borealiksella ei ole. GBIF:n Suomen havainnot: A. borealis 4 641, N. avicularis 3 257, P. meyeri 2 578, N. cinerea 2 442, N. flexuosa 1 456 (2.12.2026). N. cinerea on Keski-Suomessa purojen valtalajeja (lajilista).",
-    "inaturalist": "482163",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482163,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Little Brown Stonefly -nymfi ja -aikuinen'; 3: 'näyttöä pintaruokailusta ei löytynyt'"
    }
   },
   {
@@ -3297,14 +3539,20 @@
    "kuvat": {
     "edustaja": "Capnia atra",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "ei kuvaa",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Little Black Stonefly -kuiva' ensin; 3: 'ensimmäiset kuivaperhomahdollisuudet'"
    }
   },
   {
@@ -3377,14 +3625,24 @@
    "kuvat": {
     "edustaja": "Rhyacophila nubila",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (R. nubila 12 828, R. fasciata 1 172, R. obliterata 167; 2.12.2026). Toukka ja aikuinen suvun tasolla (Eurooppa), joten kuvat voivat olla mitä tahansa Rhyacophila-lajia.",
-    "inaturalist": "471921",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 471921,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: vihreä painotettu Rhyacophila-toukka #10–12'"
    }
   },
   {
@@ -3457,14 +3715,24 @@
    "kuvat": {
     "edustaja": "Hydropsyche pellucidula",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (H. pellucidula 8 853, H. siltalai 7 727, H. angustipennis 4 708; 2.12.2026).",
-    "inaturalist": "546193",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 546193,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: ruskea, tumman oliivinruskea tai vihreä verkkoseittitoukka'"
    }
   },
   {
@@ -3533,14 +3801,24 @@
    "kuvat": {
     "edustaja": "Arctopsyche ladogensis",
     "perustelu": "Rivin ainoa laji. Toukka ja aikuinen heimon tasolla (Hydropsychidae, Eurooppa): heimon 197 kuvasta 167 on Hydropsyche-suvusta (GBIF 2.12.2026), joten kuvat ovat useimmiten Hydropsychea eivätkä näytä lajien eroa.",
-    "inaturalist": "214105",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 214105,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'kuten Hydropsyche (ruskea tai oliivi verkkoseittitoukka, kelluva sedge)'"
    }
   },
   {
@@ -3613,14 +3891,24 @@
    "kuvat": {
     "edustaja": "Polycentropus flavomaculatus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (P. flavomaculatus 13 586, N. bimaculata 5 582; 2.12.2026).",
-    "inaturalist": "505410",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 505410,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni ruskea tai beige sedge ja hoikka kodaton toukka'"
    }
   },
   {
@@ -3692,14 +3980,24 @@
    "kuvat": {
     "edustaja": "Phryganea bipunctata",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (P. bipunctata 1 038, P. grandis 871; 2.12.2026).",
-    "inaturalist": "546239",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 546239,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Aikuinen: Håkan Karsnäserin Grandis'; 3: 'saavat isotkin kalat syömään'"
    }
   },
   {
@@ -3772,14 +4070,24 @@
    "kuvat": {
     "edustaja": "Agrypnia obsoleta",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (A. obsoleta 868, A. varia 668, A. pagetana 294; 2.12.2026).",
-    "inaturalist": "212885",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 212885,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'sama sedge-tyyppi kuin Phryganealla'"
    }
   },
   {
@@ -3872,14 +4180,24 @@
    "kuvat": {
     "edustaja": "Limnephilus rhombicus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan, kun suvun yleisin laji L. sparsus (1 245) ohitetaan, koska kortin mukaan nippu ei kata tilapäisten lampien lajeja (oletus 2.12.2026). Seuraavat: L. rhombicus 1 197, L. borealis 1 124, L. coenosus 1 035 (2.12.2026).",
-    "inaturalist": "223751",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 223751,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "kotelo",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'vesiperhosen kotelo heti pintakalvon alla on aina hyvä ensivalinta (Kuhmo)'"
    }
   },
   {
@@ -3947,14 +4265,24 @@
    "kuvat": {
     "edustaja": "Potamophylax latipennis",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (P. latipennis 832, P. cingulatus 594, P. nigricornis 546; 2.12.2026).",
-    "inaturalist": "482047",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 482047,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Cinnamon Sedge #12 ja G&H Sedge #10'"
    }
   },
   {
@@ -4026,14 +4354,24 @@
    "kuvat": {
     "edustaja": "Halesus radiatus",
     "perustelu": "Nippu: valittu käyttäjän päätöksellä 2.12.2026, koska lajilla on lajitason aikuiskuvia (103) ja yleisimmällä H. tesselatuksella vain 1. Suomen havaintomäärät lähes samat (H. tesselatus 790, H. radiatus 777, H. digitatus 626; GBIF 2.12.2026).",
-    "inaturalist": "334223",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 334223,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Aikuinen: G&H Sedge #12'"
    }
   },
   {
@@ -4106,14 +4444,24 @@
    "kuvat": {
     "edustaja": "Athripsodes cinereus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (Athripsodes cinereus 2 566, Mystacides azureus 2 198, Ceraclea annulicornis 1 638; 2.12.2026). Toukka suvun tasolla, mutta kuvat ovat pääosin Euroopan ulkopuolelta (Euroopassa 2 toukkakuvaa, koko maailmassa 32).",
-    "inaturalist": "546201",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 546201,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni tumma tai ruskea sedge'"
    }
   },
   {
@@ -4177,14 +4525,24 @@
    "kuvat": {
     "edustaja": "Brachycentrus subnubilus",
     "perustelu": "Rivin ainoa laji. iNaturalistissa nimellä Brachycentrus subnubilis, ja tunniste on sen; GBIF:n iNaturalist-haku nimellä B. subnubilus antaa nollan.",
-    "inaturalist": "1005701",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 1005701,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Pat Russellin Grannom #14' ensin, mutta 3: 'taimen syö kuoriutuvia koteloita'"
    }
   },
   {
@@ -4256,14 +4614,24 @@
    "kuvat": {
     "edustaja": "Lepidostoma hirtum",
     "perustelu": "Rivin ainoa laji.",
-    "inaturalist": "208049",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 208049,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni harmaanruskea sedge noin #14–16'"
    }
   },
   {
@@ -4332,14 +4700,24 @@
    "kuvat": {
     "edustaja": "Apatania stigmatella",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (A. stigmatella 721, A. zonella 599, A. wallengreni 366; 2.12.2026). Lajilistassa Harkinta; kuvat kirjattu, koska kortti on olemassa.",
-    "inaturalist": "213882",
-    "saatavuus": {
-     "toukka": "ei kuvaa",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": 213882,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Pieni harmaa, #14–16 (Trysil). Malli PUUTTUU.'"
    }
   },
   {
@@ -4421,14 +4799,24 @@
    "kuvat": {
     "edustaja": "Chironomidae (heimo)",
     "perustelu": "Toiminnallinen ryhmä: lähteistä ei löytynyt lajia, joka edustaisi kevään surviaisia, joten edustajana on heimo (oletus 3.12.2026). Kuvat ovat mitä tahansa surviaissääskiä, joten väri ja koko tarkistetaan paikan päällä (lajilista). Heimon kuvat Euroopassa: toukka 6, aikuinen 819, kotelo 0 (koko maailmassa 3) (GBIF 3.12.2026).",
-    "inaturalist": "53275",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 53275,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "kotelo",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: buzzer #14–18'"
    }
   },
   {
@@ -4492,14 +4880,24 @@
    "kuvat": {
     "edustaja": "Chironomus plumosus",
     "perustelu": "Nippu: rivin nimetty laji (C. plumosus -ryhmä). Rivin 'ym.'-jäseniä ei ole nimetty, joten yleisintä lajia ei voi laskea (oletus 3.12.2026). GBIF:n Suomen aineistossa suvun yleisin laji on C. anthracinus (6 732 havaintoa; C. plumosus 234; 3.12.2026); kummallakaan ei ole iNaturalist-kuvia GBIF:ssä. Toukka suvun tasolla, mutta kuvat ovat Euroopan ulkopuolelta (Euroopassa 0, koko maailmassa 6). Aikuinen suvun tasolla (Eurooppa 38). Kotelokuvia ei ole suvulla eikä heimolla Euroopassa (heimolla koko maailmassa 3).",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "suku",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "kotelo",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: iso buzzer #10–12'"
    }
   },
   {
@@ -4571,14 +4969,24 @@
    "kuvat": {
     "edustaja": "Chironomidae (heimo)",
     "perustelu": "Toiminnallinen ryhmä: lähteistä ei löytynyt lajia, joka edustaisi kesän pieniä ja keskikokoisia surviaisia, joten edustajana on heimo (oletus 3.12.2026). Kuvat ovat mitä tahansa surviaissääskiä, joten väri ja koko tarkistetaan paikan päällä (lajilista). Heimon kuvat Euroopassa: toukka 6, aikuinen 819, kotelo 0 (koko maailmassa 3) (GBIF 3.12.2026).",
-    "inaturalist": "53275",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 53275,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "kotelo",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: buzzer #14–20'"
    }
   },
   {
@@ -4650,14 +5058,24 @@
    "kuvat": {
     "edustaja": "Chironomidae (heimo)",
     "perustelu": "Toiminnallinen ryhmä: lähteistä ei löytynyt lajia, joka edustaisi syksyn surviaisia, joten edustajana on heimo (oletus 3.12.2026). Kuvat ovat mitä tahansa surviaissääskiä, joten väri ja koko tarkistetaan paikan päällä (lajilista: syksyllä usein pieniä ja tummia). Heimon kuvat Euroopassa: toukka 6, aikuinen 819, kotelo 0 (koko maailmassa 3) (GBIF 3.12.2026).",
-    "inaturalist": "53275",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": 53275,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "kotelo",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Black Buzzer #10–16'"
    }
   },
   {
@@ -4731,14 +5149,24 @@
    "kuvat": {
     "edustaja": "Metacnephia lyra",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (M. lyra 472, Simulium ornatum 142, M. bilineata 75; 3.12.2026). Suurin osa Suomen mäkärähavainnoista (yhteensä 14 606) ei ole lajiin määritettyjä. Lajilla ja Metacnephia-suvulla ei ole iNaturalist-kuvia, joten toukka ja aikuinen ovat heimon tasolla (Eurooppa: toukka 8, aikuinen 8); kotelokuvia ei ole (Eurooppa 0). Vaihto S. ornatumiin ei toisi lajitason kuvia (vain 2 toukkakuvaa).",
-    "inaturalist": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": "ei kuvaa",
-     "subimago": null,
-     "aikuinen": "heimo",
-     "poikanen": null
-    }
+    "inaturalist": null,
+    "inaturalistHuom": "PUUTTUU (ei iNaturalist-kuvia GBIF:ssä)",
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "kotelo",
+      "saatavuus": "ei kuvaa"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Two Flies in One' ensin, mutta 3: 'Toukat ovat tärkeää lohikalojen ravintoa'"
    }
   },
   {
@@ -4810,14 +5238,20 @@
    "kuvat": {
     "edustaja": "Coenagrion hastulatum",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (C. hastulatum 5 243, C. pulchellum 3 253, Enallagma cyathigerum 3 062; 3.12.2026). Nymfi suvun tasolla (Eurooppa 4; lajilla 0).",
-    "inaturalist": "98273",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 98273,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimenelle kiinnostavin hetki on kypsien toukkien vaellus'"
    }
   },
   {
@@ -4881,14 +5315,20 @@
    "kuvat": {
     "edustaja": "Lestes sponsa",
     "perustelu": "Rivin ainoa laji. Nymfi suvun tasolla (Eurooppa 4; lajilla 2). Suvun nimi on GBIF:ssä homonyymi, joten suku haettu avaimella (taxonKey 1423980).",
-    "inaturalist": "130408",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 130408,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'oliivi tai vaaleanruskea hoikka damsel-nymfi #8–12'"
    }
   },
   {
@@ -4952,14 +5392,20 @@
    "kuvat": {
     "edustaja": "Calopteryx virgo",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (C. virgo 4 089, C. splendens 2 383; 3.12.2026). Suvun nimellä haku antaa GBIF:ssä nollan, joten lajit haettu yksitellen.",
-    "inaturalist": "61536",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 61536,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimen syö paljon enemmän toukkia kuin aikuisia'"
    }
   },
   {
@@ -5023,14 +5469,20 @@
    "kuvat": {
     "edustaja": "Aeshna grandis",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (A. grandis 7 138, A. juncea 3 941, A. cyanea 2 421; 3.12.2026).",
-    "inaturalist": "82106",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 82106,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: iso sudenkorentonymfi'; 3: 'Aikuinen: vähäinen merkitys'"
    }
   },
   {
@@ -5094,14 +5546,20 @@
    "kuvat": {
     "edustaja": "Libellula quadrimaculata",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan rivin suvuista (L. quadrimaculata 6 051, Cordulia aenea 4 391, Somatochlora metallica 3 572; 3.12.2026). Ruskohukankorento on myös kortin taimenvesien lajeissa (sarake 3). Syyskorennot (Sympetrum) eivät kuulu riviin, vaikka S. danae ja S. vulgatum ovat Suomen aineistossa seuraavaksi yleisimmät.",
-    "inaturalist": "57443",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 57443,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Tanakka sudenkorentonymfi, esim. MOP Dragon'"
    }
   },
   {
@@ -5173,14 +5631,20 @@
    "kuvat": {
     "edustaja": "Hesperocorixa sahlbergi",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (H. sahlbergi 664, Callicorixa praeusta 612, Sigara semistriata 552; 3.12.2026). Nymfi heimon tasolla (Eurooppa 3); lajilla ja Hesperocorixa-suvulla ei ole nymfikuvia Euroopassa eikä muualla.",
-    "inaturalist": "554458",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 554458,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": null,
+    "jaljiteltavaPeruste": "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Silver tai Pearl Corixa' ja 'Kapok Corixa … kun aikuisia on ajautunut rantaan'"
    }
   },
   {
@@ -5252,14 +5716,16 @@
    "kuvat": {
     "edustaja": "Lasius niger",
     "perustelu": "Nippu: valittu käyttäjän päätöksellä 3.12.2026, koska rivin otsikkolaji on pihamauriainen ja useimmat kortin perhot ovat mustia. GBIF:n Suomen havainnot: Myrmica rubra 1 763, M. ruginodis 1 624, Lasius niger 1 140, Formica fusca 854 (3.12.2026). iNaturalistin elinvaihe ei erottele siivekkäitä työläisistä, joten aikuiskuvista monet ovat todennäköisesti työläisiä (oma johdos); siivekkään kuvan voi valita Vaihda kuva -ruudukosta.",
-    "inaturalist": "55213",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 55213,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -5331,14 +5797,16 @@
    "kuvat": {
     "edustaja": "Camponotus herculeanus",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (Camponotus herculeanus 1 419, Formica aquilonia 533, F. rufa 309, F. lugubris 204; 3.12.2026). Pidetty käyttäjän päätöksellä 3.12.2026. Kuvat näyttävät hevosmuurahaisen, vaikka rivin pääryhmä ovat kekomuurahaiset, ja hevosmuurahainen on selvästi isompi (kuningatar 15–17 mm, kekomuurahaiset n. 1 cm); tupsukekomuurahaisella on 7 lajitason aikuiskuvaa (GBIF 3.12.2026). Suurin osa Suomen Formica-havainnoista (yhteensä 27 132) ei ole lajiin määritettyjä. iNaturalistin elinvaihe ei erottele siivekkäitä työläisistä (oma johdos).",
-    "inaturalist": "215974",
-    "saatavuus": {
-     "toukka": null,
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 215974,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Kortilla on yksi kuvattava vaihe."
    }
   },
   {
@@ -5411,14 +5879,20 @@
    "kuvat": {
     "edustaja": "Bibio pomonae",
     "perustelu": "Rivin ainoa laji. Toukka suvun tasolla, mutta kuvat ovat pääosin Euroopan ulkopuolelta (Euroopassa 1 toukkakuva, koko maailmassa 61; GBIF 3.12.2026).",
-    "inaturalist": "326631",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 326631,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: toukka 'ei kalojen ulottuvilla'; 5: 'Foam Heather Fly … #14'"
    }
   },
   {
@@ -5490,14 +5964,20 @@
    "kuvat": {
     "edustaja": "Tipula paludosa",
     "perustelu": "Nippu: kortissa nimetyistä lajeista yleisin Suomessa GBIF:n havaintojen mukaan (T. paludosa 431, T. subcunctans 103; 3.12.2026). Rivin muita vaaksiaisia ei ole nimetty, joten koko heimon yleisintä lajia ei laskettu (oletus 3.12.2026). Toukka suvun tasolla, mutta kuvat ovat pääosin Euroopan ulkopuolelta (Euroopassa 2 toukkakuvaa, koko maailmassa 85; GBIF 3.12.2026). Suvun nimellä haku antaa GBIF:ssä nollan, joten suku haettu avaimella (taxonKey 1446543).",
-    "inaturalist": "61917",
-    "saatavuus": {
-     "toukka": "suku",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 61917,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "suku"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Daddy-malli 2–2,5 cm'"
    }
   },
   {
@@ -5565,14 +6045,20 @@
    "kuvat": {
     "edustaja": "Phyllopertha horticola",
     "perustelu": "Toiminnallinen ryhmä: tyypillinen esimerkki. Tarhaturilas valittu käyttäjän päätöksellä 3.12.2026, koska kortin perhot (Coch-y-Bonddu #12–14) ja näyttö kalojen syönnöksestä (Wales) koskevat sitä. GBIF:n Suomen havainnot: kesäturilas (Melolontha hippocastani) 692, juhannusturilas (Amphimallon solstitiale) 426, tarhaturilas 329 (3.12.2026). Toukka heimon tasolla (Scarabaeidae, Eurooppa 472), joten kuvat voivat olla minkä tahansa heimon lajin toukkia; lajilla ja suvulla ei ole toukkakuvia. Kesäturilaalla sekä toukka (9) että aikuinen (503) olisivat lajitasolla. Lapin muita kovakuoriaisia kuvat eivät edusta.",
-    "inaturalist": "51662",
-    "saatavuus": {
-     "toukka": "heimo",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 51662,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "toukka",
+      "saatavuus": "heimo"
+     }
+    ],
+    "jaljiteltava": "aikuinen",
+    "jaljiteltavaPeruste": "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Coch-y-Bonddu #12–14'; 3: 'Aikuiset putoavat rantapuista'"
    }
   },
   {
@@ -5641,14 +6127,20 @@
    "kuvat": {
     "edustaja": "Epirrita autumnata",
     "perustelu": "Nippu: yleisin laji Suomessa GBIF:n havaintojen mukaan (E. autumnata 36 530, O. brumata 16 216; 3.12.2026).",
-    "inaturalist": "173571",
-    "saatavuus": {
-     "toukka": "laji",
-     "kotelo": null,
-     "subimago": null,
-     "aikuinen": "laji",
-     "poikanen": null
-    }
+    "inaturalist": 173571,
+    "inaturalistHuom": null,
+    "vaiheet": [
+     {
+      "vaihe": "toukka",
+      "saatavuus": "laji"
+     },
+     {
+      "vaihe": "aikuinen",
+      "saatavuus": "laji"
+     }
+    ],
+    "jaljiteltava": "toukka",
+    "jaljiteltavaPeruste": "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimenelle kiinnostava on veteen putoava toukka'"
    }
   }
  ]

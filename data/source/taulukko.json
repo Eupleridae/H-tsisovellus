@@ -1,8 +1,8 @@
 {
  "lähde": "https://claude.ai/artifact/6SryU5d3teA7E8eQF3gPhM",
- "revisio": 107,
+ "revisio": 108,
  "luettu": "2026-12-09",
- "huom": "Tilannevedos Claude Docs -taulukosta. Lajilista A1:J113 ja Lajikortit A1:AL73 luettu readCells-kutsuilla; Vesimalli-välilehdeltä parametri-, jäidenlähtö- ja testikohderivit (kohdat 7–8, Open-Meteo-tarkistus ja historiatesti, vain taulukossa ja hakemistossa tests/tulokset/). Kaavasolut on tallennettu arvoinaan. Päivitä vedos taulukon muuttuessa ja aja scripts/generate.mjs.",
+ "huom": "Tilannevedos Claude Docs -taulukosta. Lajilista A1:J113 ja Lajikortit A1:AN73 luettu readCells-kutsuilla; Vesimalli-välilehdeltä parametri-, jäidenlähtö- ja testikohderivit (kohdat 7–8, Open-Meteo-tarkistus ja historiatesti, vain taulukossa ja hakemistossa tests/tulokset/). Kaavasolut on tallennettu arvoinaan. Päivitä vedos taulukon muuttuessa ja aja scripts/generate.mjs.",
  "Lajilista": {
   "1": [
    "Ryhmä",
@@ -1400,7 +1400,9 @@
    "13g Laskentasääntö ikkuna 1",
    "13h Laskentasääntö ikkuna 2",
    "13i Muunnoksen jälki (lähdeteksti → tulkinta)",
-   "13j Muunnoksen tila"
+   "13j Muunnoksen tila",
+   "14a Jäljiteltävä vaihe (kuvien järjestys)",
+   "14b Jäljiteltävän vaiheen peruste (lähdeteksti → tulkinta)"
   ],
   "2": [
    2.0,
@@ -1440,7 +1442,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Kesäkuu–heinäkuun alku (lajilistan arvio)' → 1.6.–10.7.",
-   "selvä"
+   "selvä",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: LCB Danica, French Partridge, Grey Wulff; #8'"
   ],
   "3": [
    21.0,
@@ -1480,7 +1484,9 @@
    "terminen kevät + ? vrk",
    null,
    "Sääntö 1b: terminen kevät + viive, viive puuttuu. E: 2a 'Huhtikuu.' → 1.4.–30.4. (Keski-Suomen purot: lento toukokuun alkuun asti). L: 2b 'Puuttuu.' Viive puuttuu → sovellus näyttää puutteen (päätös 8.12.2026).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Vastakuoriutunut aikuinen … tärkein jäljiteltävä vaihe'"
   ],
   "4": [
    82.0,
@@ -1520,7 +1526,9 @@
    "järvi: jäidenlähtö + 7 vrk, kesto 7 vrk | joki: vesi nousee 4 °C, kesto 14 vrk",
    null,
    "Säännöt 1b: järvet '+7–10 vrk jäidenlähdöstä', joet 'veden lämpötila 4 °C'. Kestot ovat oletuksia ('huippu kestää vain muutaman päivän; kylmänä keväänä pidempään'). E: 2a 'Huhti–toukokuu' → 1.4.–31.5. (koko alueen vaihtelu). Kestot tarkistettu tutkimusprojektissa 8.12.2026: jäävät arvioiksi (1b, varmuus heikko).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "5": [
    83.0,
@@ -1560,7 +1568,9 @@
    "vesi laskee 7 °C → 3 °C",
    null,
    "Sääntö 1b: '6–7 °C laskevassa vedessä (kutuvaellus). Kutu 3–6 °C:ssa' → ikkuna alkaa, kun vesi laskee 7 °C:een, ja päättyy, kun se laskee 3 °C:een; kalenteria ei tarvita. E: 2a 'Loka–marraskuu' → 1.10.–30.11. (vertailuun). L ja F: 'PUUTTUU kutuaika'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "6": [
    84.0,
@@ -1600,7 +1610,9 @@
    "vesi laskee ? °C",
    null,
    "Sääntö 1b: 'PUUTTUU kynnys'. L ja F: 'PUUTTUU kutuaika'. Ikkunaa ei voi laskea.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "7": [
    85.0,
@@ -1640,7 +1652,9 @@
    "vesi nousee ? °C",
    "kiinteä",
    "Ikkuna 1 (kutu): kynnys puuttuu. E: 2a 'Ikkuna 1: touko–kesäkuu (lajilistan arvio)' → 1.5.–30.6. L ja F: 'Ikkuna 1: PUUTTUU'. Ikkuna 2 (syönnös) kiinteä: kaikki alueet 'elo–syyskuu' → 1.8.–30.9. (L ja F 'oletus Norjan aineistosta'). Ikkunan 1 kynnys puuttuu → ikkunaa 1 ei näytetä (päätös 8.12.2026).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "8": [
    86.0,
@@ -1680,7 +1694,9 @@
    "koko kausi",
    null,
    "Kaikki alueet: 2a–2c 'Koko avovesikausi' → koko kausi.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Muddler Minnow (klassinen simppujäljitelmä)'"
   ],
   "9": [
    87.0,
@@ -1720,7 +1736,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Heinä–syyskuu (lajilistan arvio)' → 1.7.–30.9. L ja F: 'PUUTTUU'.",
-   "selvä"
+   "selvä",
+   "poikanen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "10": [
    88.0,
@@ -1760,7 +1778,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Heinä–syyskuu (lajilistan arvio)' → 1.7.–30.9. L ja F: 'PUUTTUU'.",
-   "selvä"
+   "selvä",
+   "poikanen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "11": [
    89.0,
@@ -1800,7 +1820,9 @@
    "vesi nousee 6 °C, kesto 21 vrk",
    null,
    "Sääntö 1b: '6–7 °C nousevassa vedessä' → 6 °C. E: 2a 'Toukokuun alusta'; lajilista 'touko' → 1.5.–31.5. (pituus 31 vrk). L: 'PUUTTUU lajikohtainen tieto'. Kesto: 1b 'Kesto: n. 21 vrk' (tutkimusprojekti 8.12.2026) → kesto 21 vrk.",
-   "selvä (8.12.2026)"
+   "selvä (8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "12": [
    90.0,
@@ -1840,7 +1862,9 @@
    "vesi nousee 8 °C, kesto 9 vrk",
    null,
    "Sääntö 1b: '8 °C nousevassa vedessä'. E: 2a 'Toukokuu–kesäkuun alku' → 1.5.–10.6. (pituus 41 vrk). L ja F: 'Puuttuu'. Kesto: 1b 'Kesto: n. 9 vrk sekä järvillä että joilla' (tutkimusprojekti 8.12.2026) → kesto 9 vrk.",
-   "selvä (8.12.2026)"
+   "selvä (8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "13": [
    91.0,
@@ -1880,7 +1904,9 @@
    "vesi nousee 10 °C",
    null,
    "Sääntö 1b: '10–12 °C nousevassa vedessä' → 10 °C. E: 2a 'Touko–kesäkuu ... streamerikalastus parhaimmillaan kesäkuun puoliväliin' → 1.5.–15.6. (pituus 46 vrk; lajilista 'kesä'). Kesto: 1b 'Kesto: PUUTTUU' (tutkimusprojekti 8.12.2026) → kalenteri-ikkunan pituus 46 vrk, merkitään arvioksi.",
-   "selvä: kesto kalenteri-ikkunan pituus (46 vrk, arvio); lähdettä ei löytynyt (8.12.2026)"
+   "selvä: kesto kalenteri-ikkunan pituus (46 vrk, arvio); lähdettä ei löytynyt (8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "14": [
    92.0,
@@ -1920,7 +1946,9 @@
    "kiinteä",
    null,
    "E: 2a 'Kesä–heinäkuu (oletus)' → 1.6.–31.7. F: 2c 'Kesä–heinäkuu (oletus; PUUTTUU Finnmarkin ajoitus)' → 1.6.–31.7.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "15": [
    93.0,
@@ -1960,7 +1988,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Kesä (lajilistan arvio)' = kesäkuu → 1.6.–30.6. L ja F: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "poikanen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "16": [
    94.0,
@@ -2000,7 +2030,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Kesä (lajilistan arvio)' = kesäkuu → 1.6.–30.6. L ja F: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "poikanen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "17": [
    95.0,
@@ -2040,7 +2072,9 @@
    "jäidenlähtö + 0 vrk, kesto 21 vrk",
    null,
    "Sääntö 1b: 'Viive 0 vrk (ikkuna alkaa jäidenlähdöstä); kesto PUUTTUU' → alku lasketaan, loppu puuttuu. L ja F: 'PUUTTUU'. Kesto: 1b 'Kesto: n. 21 vrk (oma johdos; käyttäjän päätös 8.12.2026)' → kesto 21 vrk.",
-   "selvä (8.12.2026)"
+   "selvä (8.12.2026)",
+   "poikanen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "18": [
    101.0,
@@ -2080,7 +2114,9 @@
    "koko kausi",
    null,
    "L ja F: 2b–2c 'Koko avovesikausi' → koko kausi.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Katka on enintään n. 2 cm … #10–14'; 3: 'poikaset muistuttavat aikuisia'"
   ],
   "19": [
    102.0,
@@ -2120,7 +2156,9 @@
    "koko kausi",
    null,
    "E: 2a 'Koko avovesikausi' → koko kausi.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Katkajäljitelmä #10–16'"
   ],
   "20": [
    103.0,
@@ -2160,7 +2198,9 @@
    "lämpösumma",
    null,
    "F: rivi vain Finnmarkissa → lajilista 'heinä–syys (huippu elo–syys)' → 1.7.–30.9. Kortissa 'PUUTTUU Finnmarkin ajoitus' (Hardangervidda: mahalöydöt 27.7.–2.10.).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'täysikasvuinen naaras 25–30 mm … jäljitelmä #8–10'"
   ],
   "21": [
    104.0,
@@ -2200,7 +2240,9 @@
    "koko kausi",
    null,
    "E: 2a 'Koko avovesikausi'; F: 2c 'Koko avovesikausi (oletus)' → koko kausi.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Siirajäljitelmä (hoglouse)'"
   ],
   "22": [
    107.0,
@@ -2240,7 +2282,9 @@
    "kiinteä",
    null,
    "L ja F: 1b 'Heinä–syyskuu (lajilistan arvio)' → 1.7.–30.9.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "23": [
    108.0,
@@ -2280,7 +2324,9 @@
    "kiinteä",
    null,
    "E: 2a 'Kesä–syyskuu (oletus)' → 1.6.–30.9.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "24": [
    3.0,
@@ -2320,7 +2366,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä' = kesäkuu → 1.6.–30.6. (Länsi-Ruotsi 10.–31.5. tukee, Suomessa myöhemmin).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Vulgata (A. Larsson): Ahrex FW538 #12'"
   ],
   "25": [
    4.0,
@@ -2360,7 +2408,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Ruotsin Lappi (Ammarnäs) 'valopyydyksiin runsaasti 15.–25.7.1964' → 15.7.–25.7. F: vain yksittäisiä havaintoja (24.–25.7.2010, 26.–27.8.1998) → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'ruskeanharmaa kuivaperho, spent-spinneri ja hoikka uiva nymfi'; 3: 'dun ei siksi aina ole kalan saatavilla'"
   ],
   "26": [
    5.0,
@@ -2400,7 +2450,9 @@
    "lämpösumma",
    null,
    "L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Ruotsin Lappi 'alku- ja keskikesällä' tukee). F: kortissa 'PUUTTUU aikuisten lentoaika'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Yleiset oliivinruskeat dun-, nymfi- ja spinnerimallit'"
   ],
   "27": [
    6.0,
@@ -2440,7 +2492,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU lentoaika → lajilista 'heinä' → 1.7.–31.7. L: vain maininta (Vindelälven) → PUUTTUU. F: yksittäisiä havaintoja (12.6., 24.7.2010) → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Lajikohtaisia perhoja ei löytynyt'; 3: 'Aikuiset: käyttäytyminen ja merkitys taimenelle PUUTTUU'"
   ],
   "28": [
    7.0,
@@ -2480,7 +2534,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'heinä–elo' → 1.7.–31.8. L: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Dun: tärkeä'; 5: 'Dun: Greenwell's Glory #16'"
   ],
   "29": [
    8.0,
@@ -2520,7 +2576,9 @@
    "lämpösumma",
    "lämpösumma",
    "Kaksi sukupolvea. E: 2a Siikakoski 1983 'Ensimmäinen sukupolvi siis kesäkuusta heinäkuun alkuun ja toinen heinäkuun lopulta elokuuhun' → 1.6.–10.7. ja 21.7.–31.8. (yksi vuosi, sama aineisto kuin historiatestissä). L: Ammarnäs 'lentoaika hyvin pitkä', ei päiviä → PUUTTUU. F: 2c 'aineisto pääosin 13.6.–25.7.' → ikkuna 1 13.6.–25.7., ikkuna 2 PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Dun: alkukaudesta tärkein vesihyönteinen kudusta toipuville taimenille'"
   ],
   "30": [
    9.0,
@@ -2560,7 +2618,9 @@
    "lämpösumma",
    "lämpösumma",
    "Kaksi sukupolvea. E: 2a PUUTTUU suomalainen; lajilista 'touko–loka; kaksi sukupolvea'; jako Ruotsin Gunnilboånista 'kuoriutuminen kesäkuussa ja uudelleen elo–lokakuussa' → 1.6.–30.6. ja 1.8.–31.10. L: Norrland 'kesä–heinäkuu' ei ole Ruotsin Lappia → PUUTTUU. F: yksittäisiä havaintoja → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Iron Blue Dun (P. Russell) tai yleinen tumma malli'"
   ],
   "31": [
    10.0,
@@ -2600,7 +2660,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU kuukausiajoitus → lajilista 'kesä' = kesäkuu → 1.6.–30.6. Lajilistan kahta sukupolvea (C. luteolum, C. dipterum) ei voi jakaa ilman lähdettä → yksi ikkuna. L: vain esiintyminen → PUUTTUU. F: yksi havainto 19.–20.6.2010 → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Nymfi: hoikka oliivinymfi pintakalvossa hätsin aikana'"
   ],
   "32": [
    11.0,
@@ -2640,7 +2702,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Norrland 'kesä–heinäkuu' ei ole Ruotsin Lappia → PUUTTUU. F: yksi havainto 27.7.2010 → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Thorax Hackle Dun tai Sparkle Dun'"
   ],
   "33": [
    12.0,
@@ -2680,7 +2744,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'heinä' → 1.7.–31.7. L: yksi havainto (elokuu 1964) → PUUTTUU. F: yksittäisiä havaintoja → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Ruskea Heptagenia-tyyppinen dun ja spent'"
   ],
   "34": [
    13.0,
@@ -2720,7 +2786,9 @@
    "järvi: jäidenlähtö + 21 vrk, kesto 21 vrk | joki: lämpösumma",
    null,
    "Säännöt 1b: järvet 'n. 21 vrk jäidenlähdöstä', joet lämpösumma. Järvien kesto 21 vrk 2a:n esimerkistä 'toukokuun puolivälistä kesäkuun alkuun'. E: 2a PUUTTUU → lajilista 'touko–kesä' → 1.5.–30.6. (jokien ikkuna). L: Norrland/Trysil ei käytetä → PUUTTUU. F: yksi vuosi 12.–19.6.2010 → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Dun: Vespertina (Guideline) #16–18'"
   ],
   "35": [
    14.0,
@@ -2760,7 +2828,9 @@
    "lämpösumma",
    null,
    "L ja F: rivi vain pohjoisessa → lajilista 'kesä–elo' → 1.6.–31.8. (Pohjois-Ruotsi 'kesäkuusta elokuun puoliväliin' tukee).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 5: 'Toukka on tärkein vaihe'"
   ],
   "36": [
    15.0,
@@ -2800,7 +2870,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "subimago",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Valkoinen tai kermanvärinen dun'"
   ],
   "37": [
    22.0,
@@ -2840,7 +2912,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'touko–kesä' → 1.5.–30.6. L: Oulanka 'kirjokorrien kuoriutuminen lyhyt ja samanaikainen kesäkuussa' → 1.6.–30.6.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'tumma painotettu koskikorentonymfi n. #8–12'"
   ],
   "38": [
    23.0,
@@ -2880,7 +2954,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'touko–heinä' → 1.5.–31.7. (Keski-Suomen purot 1982: toukokuun puolivälistä heinäkuun puoliväliin). L: Oulanka 'kirjokorrien kuoriutuminen ... kesäkuussa' → 1.6.–30.6.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'tumma painotettu koskikorentonymfi n. #8–12'"
   ],
   "39": [
    24.0,
@@ -2920,7 +2996,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'touko–heinä' → 1.5.–31.7. (Keski-Suomi 1982–87: lajit toukokuun lopulta heinä–elokuulle). L: Oulanka 'kirjokorrien kuoriutuminen ... kesäkuussa' → 1.6.–30.6.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Nymfi: Isoperla-nymfi'; 3: 'ei nosta kaloja pintaan'"
   ],
   "40": [
    25.0,
@@ -2960,7 +3038,9 @@
    "lämpösumma",
    null,
    "L ja F: rivi vain pohjoisessa → lajilista 'touko–kesä' → 1.5.–30.6. Kortissa PUUTTUU esiintyminen ja ajoitus.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'iso tumma koskikorentonymfi kuten Diuralla'"
   ],
   "41": [
    28.0,
@@ -3000,7 +3080,9 @@
    "kiinteä",
    null,
    "E: lajilista 'elo–loka' → 1.8.–31.10. (Keski-Suomi: L. fusca marraskuun alkuun). L: Oulanka 'valtalajit kuoriutuivat elo–syyskuussa' → 1.8.–30.9.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Dark Spanish Needle -märkäperho' ja 'Needle stonefly -nymfi ja -aikuinen'"
   ],
   "42": [
    29.0,
@@ -3040,7 +3122,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'touko–heinä (huippu kesäkuu)' → 1.5.–31.7. L: 'PUUTTUU kuukaudet'.",
-   "selvä"
+   "selvä",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Little Brown Stonefly -nymfi ja -aikuinen'; 3: 'näyttöä pintaruokailusta ei löytynyt'"
   ],
   "43": [
    30.0,
@@ -3080,7 +3164,9 @@
    "terminen kevät + ? vrk",
    null,
    "Sääntö 1b: kuten hankikorri, viive puuttuu. L: lajilista 'jäiden lähtiessä (Lappi touko–kesä)' → 1.5.–30.6. Viive puuttuu → sovellus näyttää puutteen (päätös 8.12.2026).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Little Black Stonefly -kuiva' ensin; 3: 'ensimmäiset kuivaperhomahdollisuudet'"
   ],
   "44": [
    34.0,
@@ -3120,7 +3206,9 @@
    "kiinteä",
    null,
    "E: lajilista 'lento kesä–syys' → 1.6.–30.9. (Siikakoski 1983: 22.6.–28.9.+). L: Ruotsin Lappi, Lule lappmark 1951–55 'R. nubila -aikuisia 10.6.–4.10.' → 10.6.–4.10. Toukka koko kauden (1b) ei ole oma ikkuna.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: vihreä painotettu Rhyacophila-toukka #10–12'"
   ],
   "45": [
    35.0,
@@ -3160,7 +3248,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'kesä–elo' → 1.6.–31.8. (Siikakoski 1983: 6.6.–30.8.). L: Lule lappmark 1951–55 'H. newae 8.7.–18.8.' (muut lajit sen sisällä) → 8.7.–18.8.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: ruskea, tumman oliivinruskea tai vihreä verkkoseittitoukka'"
   ],
   "46": [
    36.0,
@@ -3200,7 +3290,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: Lule lappmark 1954–55 'aikuisia 8.7.–22.8.' → 8.7.–22.8. (Teno 13.7.1996 sen sisällä).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'kuten Hydropsyche (ruskea tai oliivi verkkoseittitoukka, kelluva sedge)'"
   ],
   "47": [
    37.0,
@@ -3240,7 +3332,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'kesä–syys' → 1.6.–30.9. (Siikakoski 1983: 6.6.–28.9.). L: Lule lappmark 1951–55 'N. bimaculata 7.6.–29.8.' → 7.6.–29.8.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni ruskea tai beige sedge ja hoikka kodaton toukka'"
   ],
   "48": [
    38.0,
@@ -3280,7 +3374,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–heinä' → 1.6.–31.7. L: yksi havainto 22.7. → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Aikuinen: Håkan Karsnäserin Grandis'; 3: 'saavat isotkin kalat syömään'"
   ],
   "49": [
    39.0,
@@ -3320,7 +3416,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–syys' → 1.6.–30.9. L: Lule lappmark 1951–55 'A. obsoleta 20.7.–3.8., A. pagetana 9.7.' → 9.7.–3.8.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'sama sedge-tyyppi kuin Phryganealla'"
   ],
   "50": [
    40.0,
@@ -3360,7 +3458,9 @@
    "lämpösumma",
    "kiinteä",
    "Kaksi ikkunaa (1b): 1 kuoriutuminen lämpösummalla, 2 muninta ja myöhäiset lajit kiinteänä. E: lajilista 'kesä–loka'; jako Konnevesi–Siikakoski 1983 'toinen kuoriutumishuippu elokuussa' → 1.6.–31.7. ja 1.8.–31.10. L: Lule lappmark 9.7.–3.10., mutta 'aineistosta ei voi erottaa, kumpaan ikkunaan' → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "kotelo",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'vesiperhosen kotelo heti pintakalvon alla on aina hyvä ensivalinta (Kuhmo)'"
   ],
   "51": [
    41.0,
@@ -3400,7 +3500,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'heinä–elo' → 1.7.–31.8. L: kaksi yksittäistä päivää (22.7., 11.8.) → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Cinnamon Sedge #12 ja G&H Sedge #10'"
   ],
   "52": [
    42.0,
@@ -3440,7 +3542,9 @@
    "kiinteä",
    null,
    "E: lajilista 'elo–loka' → 1.8.–31.10. (Siikakoski 1983: vasta 14.–28.9.). L: yksi lyhyt jakso 20.–24.8. → PUUTTUU.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Aikuinen: G&H Sedge #12'"
   ],
   "53": [
    44.0,
@@ -3480,7 +3584,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU päivämäärät → lajilista 'kesä–elo' → 1.6.–31.8. L: Lule lappmark 1951–55 'Mystacides 10.7.–20.8., Athripsodes 8.7.–20.8., Oecetis 2.8.–1.9.' → 8.7.–1.9.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni tumma tai ruskea sedge'"
   ],
   "54": [
    45.0,
@@ -3520,7 +3626,9 @@
    "lämpösumma",
    null,
    "E: 2a Siikakoski 1983 'Hätsi siis touko–kesäkuussa ja ohi heinäkuun alussa' → 1.5.–10.7. (yksi vuosi, sama aineisto kuin historiatestissä; lajilista 'touko–kesä').",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Pat Russellin Grannom #14' ensin, mutta 3: 'taimen syö kuoriutuvia koteloita'"
   ],
   "55": [
    47.0,
@@ -3560,7 +3668,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–elo' → 1.6.–31.8. L: Kuusela 1984 -yleissääntöä (+1 kk) ei sovellettu → PUUTTUU.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'pieni harmaanruskea sedge noin #14–16'"
   ],
   "56": [
    48.0,
@@ -3600,7 +3710,9 @@
    "lämpösumma",
    null,
    "Otettu sovellukseen (päätös 8.12.2026; lajilistassa aiemmin 'Harkinta'). L ja F: rivi vain pohjoisessa → lajilista 'kesä–heinä' → 1.6.–31.7. (Lule lappmark 21.6.–22.8. lajeittain).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Pieni harmaa, #14–16 (Trysil). Malli PUUTTUU.'"
   ],
   "57": [
    51.0,
@@ -3640,7 +3752,9 @@
    "järvi: jäidenlähtö + 0 vrk | joki: terminen kevät + ? vrk",
    null,
    "Säännöt 1b: järvet '+ n. 0–10 vrk jäidenlähdöstä', joet terminen kevät + viive (puuttuu). E: lajilista 'huhti–touko' → 1.4.–31.5. L ja F: lajilista 'pohjoisessa kesä' → 1.6.–30.6. (Veittijärvi: pääosa touko–kesäkuun vaihteessa). Jokien viive puuttuu → joilla sovellus näyttää puutteen (päätös 8.12.2026). Järvien kesto: 1b 'Kesto: PUUTTUU' (tutkimusprojekti 8.12.2026) → kalenteri-ikkunan pituus, merkitään arvioksi.",
-   "selvä: järvien kesto kalenteri-ikkunan pituus (61 vrk E-Suomi, 29 vrk pohjoinen; arvio); lähdettä ei löytynyt (8.12.2026)"
+   "selvä: järvien kesto kalenteri-ikkunan pituus (61 vrk E-Suomi, 29 vrk pohjoinen; arvio); lähdettä ei löytynyt (8.12.2026)",
+   "kotelo",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: buzzer #14–18'"
   ],
   "58": [
    52.0,
@@ -3680,7 +3794,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU järvihavainto → lajilista 'touko–syys' → 1.5.–30.9. (rannikko: toukokuun puolivälistä syyskuulle).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "kotelo",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: iso buzzer #10–12'"
   ],
   "59": [
    53.0,
@@ -3720,7 +3836,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'kesä–elo' → 1.6.–31.8. L: vain Etelä-Norjan tunturijärvi → PUUTTUU. F: ei päiviä → PUUTTUU.",
-   "selvä"
+   "selvä",
+   "kotelo",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Kotelo: buzzer #14–20'"
   ],
   "60": [
    54.0,
@@ -3760,7 +3878,9 @@
    "kiinteä",
    null,
    "E: 2a PUUTTUU → lajilista 'syys–loka' → 1.9.–31.10. L ja F: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "kotelo",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Black Buzzer #10–16'"
   ],
   "61": [
    55.0,
@@ -3800,7 +3920,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'touko–elo, huippu kesä–heinä' → 1.5.–31.8. L: Pohjois-Ruotsin joet (myös Tornionjoki) 'lentävät toukokuusta ... purevia kesä–elokuussa' → 1.5.–31.8. F: Tenojoki 1995 toukat ja aikuiset taimenen ravintona 'heinäkuussa' → 1.7.–31.7.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Aikuinen: Two Flies in One' ensin, mutta 3: 'Toukat ovat tärkeää lohikalojen ravintoa'"
   ],
   "62": [
    58.0,
@@ -3840,7 +3962,9 @@
    "lämpösumma",
    null,
    "E: 2a 'Lentoaika Suomessa: ... pääasiassa kesäkuussa'; lajilista 'kesä' → 1.6.–30.6. L: Vittangi 1972 yksi kuoriutumishuippu juhannuksena (yksi vuosi) → PUUTTUU. F: 'PUUTTUU ajoitus'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimenelle kiinnostavin hetki on kypsien toukkien vaellus'"
   ],
   "63": [
    59.0,
@@ -3880,7 +4004,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'heinä' → 1.7.–31.7. (Nokia 10.–12.7.2019).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'oliivi tai vaaleanruskea hoikka damsel-nymfi #8–12'"
   ],
   "64": [
    60.0,
@@ -3920,7 +4046,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU → lajilista 'kesä–elo (aikuiset)' → 1.6.–31.8.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimen syö paljon enemmän toukkia kuin aikuisia'"
   ],
   "65": [
    62.0,
@@ -3960,7 +4088,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'kuoriutuminen kesä–heinä' → 1.6.–31.7. Toukat koko kauden ei ole oma ikkuna.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 2 (perhot-sarakkeen ensimmäinen elinvaihe; dun = subimago): 5: 'Toukka: iso sudenkorentonymfi'; 3: 'Aikuinen: vähäinen merkitys'"
   ],
   "66": [
    63.0,
@@ -4000,7 +4130,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU kuoriutumispäivät → lajilista 'kuoriutuminen touko–kesä' → 1.5.–30.6. (lento alkaa toukokuun lopussa).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Tanakka sudenkorentonymfi, esim. MOP Dragon'"
   ],
   "67": [
    67.0,
@@ -4040,7 +4172,9 @@
    "kiinteä",
    null,
    "E: 2a PUUTTUU → lajilista 'elo–loka' → 1.8.–31.10. L ja F: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "?",
+   "Tulkinnanvarainen, kysytty 9.12.2026. 5: 'Silver tai Pearl Corixa' ja 'Kapok Corixa … kun aikuisia on ajautunut rantaan'"
   ],
   "68": [
    72.0,
@@ -4080,7 +4214,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU lentopäivät → lajilista 'heinä–syys' → 1.7.–30.9. L ja F: 'PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "69": [
    73.0,
@@ -4120,7 +4256,9 @@
    "lämpösumma",
    null,
    "E: lajilista 'touko–heinä (huippu kesä)' → 1.5.–31.7. (Helsinki: toukokuun lopusta kesäkuun alkuun). L ja F: 'PUUTTUU'.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Kortilla on yksi kuvattava vaihe."
   ],
   "70": [
    74.0,
@@ -4160,7 +4298,9 @@
    "kiinteä",
    null,
    "E ja L: 2a/2b 'koko maa 29.6.–30.9. (Haarto 2012)' → 29.6.–30.9. F: vain Etelä-Norjan tunturit → PUUTTUU.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: toukka 'ei kalojen ulottuvilla'; 5: 'Foam Heather Fly … #14'"
   ],
   "71": [
    76.0,
@@ -4200,7 +4340,9 @@
    "kiinteä",
    null,
    "E: lajilista 'elo–syys' → 1.8.–30.9. L ja F: 'PUUTTUU'.",
-   "selvä"
+   "selvä",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Daddy-malli 2–2,5 cm'"
   ],
   "72": [
    77.0,
@@ -4240,7 +4382,9 @@
    "lämpösumma",
    null,
    "E: 2a PUUTTUU lentoajat → lajilista 'kesä–heinä' → 1.6.–31.7. L: 'lajit ja ajoitus PUUTTUU'.",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "aikuinen",
+   "Sääntö 3 (perhon tyyppi: nymfi = toukka, buzzer = kotelo, sedge ja kuivaperho = aikuinen): 5: 'Coch-y-Bonddu #12–14'; 3: 'Aikuiset putoavat rantapuista'"
   ],
   "73": [
    79.0,
@@ -4280,7 +4424,9 @@
    "lämpösumma",
    null,
    "L ja F: rivi vain pohjoisessa → lajilista 'kesä' = kesäkuu → 1.6.–30.6. (Pohjois-Skandinavia: munat kuoriutuvat toukokuun puolivälissä, toukat täysikasvuisia kesä–heinäkuun vaihteessa).",
-   "selvä (päätökset 8.12.2026)"
+   "selvä (päätökset 8.12.2026)",
+   "toukka",
+   "Sääntö 1 (kortti nimeää tärkeimmän vaiheen): 3: 'Taimenelle kiinnostava on veteen putoava toukka'"
   ]
  },
  "Vesimalli": {

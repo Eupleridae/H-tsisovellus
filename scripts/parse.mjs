@@ -101,3 +101,44 @@ export function parseVesityyppi(t) {
   if (!v) throw new Error(`Tuntematon vesityyppi '${t}'`);
   return v;
 }
+
+// ---------------------------------------------------------------------------
+// Kuvat (Lajikortit-välilehden sarakkeet 11a–12e ja 14a–14b)
+
+/** Elinvaiheet elinkierron järjestyksessä; avain = sarake 12a–12e. */
+export const ELINVAIHEET = ['toukka', 'kotelo', 'subimago', 'aikuinen', 'poikanen'];
+const TASOT = ['laji', 'suku', 'heimo', 'ei kuvaa', 'tarkistamatta'];
+
+/**
+ * Kuvasarakkeet → { edustaja, perustelu, inaturalist (luku tai null), inaturalistHuom,
+ *   vaiheet: [{vaihe, saatavuus}] jäljiteltävä vaihe ensin, sitten elinkierron järjestys,
+ *   jaljiteltava (vaihe tai null = tulkinnanvarainen), jaljiteltavaPeruste }.
+ * Tyhjä 12-sarake = vaihetta ei kuvata kortilla.
+ */
+export function parseKuvat({ edustaja, perustelu, inat, saatavuus, jaljiteltava, peruste }) {
+  const vaiheet = [];
+  for (const v of ELINVAIHEET) {
+    const s = saatavuus[v];
+    if (s == null) continue;
+    if (!TASOT.includes(s)) throw new Error(`Tuntematon kuvien saatavuus '${s}' (${v})`);
+    vaiheet.push({ vaihe: v, saatavuus: s });
+  }
+  if (!vaiheet.length) throw new Error('Kuvasarakkeissa 12a–12e ei ole yhtään elinvaihetta');
+  const t = inat == null ? '' : String(inat).replace(/^'/, '').trim();
+  let inaturalist = null;
+  let inaturalistHuom = null;
+  if (/^\d+$/.test(t)) inaturalist = Number(t);
+  else if (t.startsWith('PUUTTUU')) inaturalistHuom = t;
+  else throw new Error(`iNaturalist-tunniste ei ole luku eikä PUUTTUU: '${t}'`);
+  if (!edustaja) throw new Error('Edustajalaji (11a) puuttuu');
+  if (inaturalist == null && vaiheet.some((x) => x.saatavuus === 'laji')) throw new Error('Lajitason kuvat, mutta iNaturalist-tunniste puuttuu');
+  const j = jaljiteltava == null ? '' : String(jaljiteltava).trim();
+  let jalj = null;
+  if (j !== '?') {
+    if (!vaiheet.some((x) => x.vaihe === j)) throw new Error(`Jäljiteltävä vaihe '${j}' ei ole kortin elinvaiheissa`);
+    jalj = j;
+  }
+  if (!peruste) throw new Error('Jäljiteltävän vaiheen peruste (14b) puuttuu');
+  if (jalj) vaiheet.sort((a, b) => (b.vaihe === jalj) - (a.vaihe === jalj));
+  return { edustaja, perustelu, inaturalist, inaturalistHuom, vaiheet, jaljiteltava: jalj, jaljiteltavaPeruste: peruste };
+}
